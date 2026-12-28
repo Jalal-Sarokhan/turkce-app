@@ -1,0 +1,108 @@
+---
+import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+
+const groups = [
+  { title: { de: 'Grundlagen', ar: 'الأساسيات' }, gens: ['numbers', 'ordinal', 'clock', 'copula', 'copula-past', 'plural'] },
+  { title: { de: 'Fälle & Besitz', ar: 'الحالات والملكية' }, gens: ['case-dat', 'case-loc', 'case-abl', 'case-acc', 'case-gen', 'case-ins', 'possess'] },
+  { title: { de: 'Zeiten & Modi', ar: 'الأزمنة والصيغ' }, gens: ['simdiki', 'gecmis', 'mis', 'gelecek', 'genis', 'emir', 'istek', 'yeterlik', 'makta'] },
+  { title: { de: 'Satzbausteine & Diathesen', ar: 'المكوّنات والأوجه' }, gens: ['participle-an', 'participle-dik', 'converb', 'causative', 'passive'] },
+];
+import { GEN_LABELS } from '../scripts/generators';
+---
+
+<Layout title="Üben · Türkçe" active="pratik">
+  <span class="eyebrow">Pratik</span>
+  <h1><T de="Üben" ar="التدريب" /></h1>
+  <p class="muted"><T de="Kurze Runden à 10–15 Aufgaben. Falsche Antworten kommen am Ende nochmal dran – genau wie im Gemini-Drill, nur mit sofortiger Korrektur." ar="جولات قصيرة من ١٠–١٥ تمريناً. الإجابات الخاطئة تتكرر في النهاية – مثل تدريبك مع Gemini، لكن مع تصحيح فوري." /></p>
+
+  <div class="grid grid-2" style="margin-top:14px">
+    <button class="mode" data-mode="mix"><span class="emo">⚡</span><span><b><T de="Schnelltraining" ar="تدريب سريع" /></b><small><T de="Gemischt aus allem, was du schon geöffnet hast" ar="خليط من كل ما فتحته من دروس" /></small></span></button>
+    <button class="mode" data-mode="mistakes"><span class="emo">🩹</span><span><b><T de="Meine Fehler" ar="أخطائي" /></b><small><T de="Deine echten Gemini-Fehler + Fehler aus der App" ar="أخطاؤك الحقيقية مع Gemini + أخطاء التطبيق" /></small></span></button>
+    <button class="mode" data-mode="listen"><span class="emo">🎧</span><span><b><T de="Hördiktat" ar="إملاء سماعي" /></b><small><T de="Hören, verstehen, richtig schreiben (wie dein Hörteil im A1-Test)" ar="استمع وافهم واكتب بشكل صحيح (مثل القسم السماعي في اختبار A1)" /></small></span></button>
+    <button class="mode" data-mode="order"><span class="emo">🧱</span><span><b><T de="Satzbau" ar="ترتيب الجمل" /></b><small><T de="Wortkacheln in die richtige Reihenfolge bringen" ar="رتّب الكلمات بالترتيب الصحيح" /></small></span></button>
+    <button class="mode" data-mode="translate"><span class="emo">🔁</span><span><b><T de="Übersetzen AR/DE → TR" ar="ترجمة من العربية إلى التركية" /></b><small><T de="Wie mit Gemini: Satz lesen, selbst auf Türkisch schreiben" ar="كما مع Gemini: اقرأ الجملة واكتبها بالتركية بنفسك" /></small></span></button>
+    <button class="mode" data-mode="level" data-level="A1"><span class="emo">🟢</span><span><b><T de="Alles aus A1" ar="كل A1" /></b><small><T de="Zufällige Aufgaben aus allen A1-Lektionen" ar="تمارين عشوائية من كل دروس A1" /></small></span></button>
+    <button class="mode" data-mode="level" data-level="A2"><span class="emo">🔵</span><span><b><T de="Alles aus A2" ar="كل A2" /></b><small><T de="Zufällige Aufgaben aus allen A2-Lektionen" ar="تمارين عشوائية من كل دروس A2" /></small></span></button>
+    <button class="mode" data-mode="level" data-level="B1"><span class="emo">🔴</span><span><b><T de="Alles aus B1" ar="كل B1" /></b><small><T de="Zufällige Aufgaben aus allen B1-Lektionen" ar="تمارين عشوائية من كل دروس B1" /></small></span></button>
+  </div>
+
+  <div class="section-title"><h2><T de="Grammatik-Trainer ∞" ar="مدرّب القواعد ∞" /></h2></div>
+  <p class="muted" style="margin-top:-6px"><T de="Diese Aufgaben erzeugt die App selbst – mit einer geprüften Grammatik-Engine (über 300 getestete Formen). Du kannst also endlos üben, ohne dass sich etwas wiederholt." ar="هذه التمارين يولّدها التطبيق بنفسه بمحرك قواعد مُختبر (أكثر من ٣٠٠ صيغة مُختبرة)، فيمكنك التدريب بلا نهاية دون تكرار." /></p>
+  {
+    groups.map((g) => (
+      <>
+        <h3 style="margin-top:18px">
+          <T de={g.title.de} ar={g.title.ar} />
+        </h3>
+        <div class="tabs">
+          {g.gens.map((id) => (
+            <button class="tab" data-gen={id}>
+              <T de={GEN_LABELS[id].de} ar={GEN_LABELS[id].ar} />
+            </button>
+          ))}
+        </div>
+      </>
+    ))
+  }
+
+  <script>
+    import { getData } from '../scripts/data';
+    import { drillItem, exampleItems, lessonItems, openSession } from '../scripts/session';
+    import { generate, GEN_LABELS, type Item } from '../scripts/generators';
+    import { load } from '../scripts/store';
+    import { shuffle } from '../scripts/ui';
+
+    async function build(mode: string, level?: string): Promise<Item[]> {
+      const { lessons, vocab } = await getData();
+      const s = load();
+      const seen = lessons.filter((l) => s.seen[l.id] || s.lessons[l.id]);
+      const scope = seen.length ? seen : lessons.filter((l) => l.level === 'A1');
+      const pool = vocab.map(({ tr, de, ar }) => ({ tr, de, ar }));
+      switch (mode) {
+        case 'mix': {
+          const items = shuffle(scope).slice(0, 6).flatMap((l) => lessonItems(l, pool, 3).slice(0, 3));
+          return shuffle(items).slice(0, 15);
+        }
+        case 'level': {
+          const ls = lessons.filter((l) => l.level === level);
+          return shuffle(ls.flatMap((l) => lessonItems(l, pool, 2).slice(0, 2))).slice(0, 15);
+        }
+        case 'listen':
+          return shuffle(scope.flatMap((l) => exampleItems(l).filter((i) => i.k === 'listen'))).slice(0, 10);
+        case 'order':
+          return shuffle(scope.flatMap((l) => exampleItems(l).filter((i) => i.k === 'order'))).slice(0, 10);
+        case 'translate':
+          return shuffle(scope.flatMap((l) => l.drills.filter((d) => d.t === 'tr').map((d) => drillItem(d, l.id)))).slice(0, 12);
+        case 'mistakes': {
+          const fixes = lessons.flatMap((l) => l.drills.filter((d) => d.t === 'fix').map((d) => drillItem(d, l.id)));
+          const own: Item[] = Object.values(s.mistakes)
+            .sort((a, b) => b.n - a.n)
+            .slice(0, 8)
+            .map((m) => ({ k: 'type', prompt: { de: 'Das hattest du falsch – jetzt richtig:', ar: 'أخطأت في هذا – اكتبه الآن صحيحاً:' }, show: m.prompt, accept: [m.answer], speak: m.answer, key: `fix:${m.answer}`, src: m.lesson }));
+          return shuffle([...own, ...shuffle(fixes).slice(0, 12 - Math.min(own.length, 6))]).slice(0, 14);
+        }
+      }
+      return [];
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-mode]').forEach((b) =>
+      b.addEventListener('click', async () => {
+        const mode = b.dataset.mode!;
+        const level = b.dataset.level;
+        openSession(await build(mode, level), { again: () => build(mode, level) });
+      }),
+    );
+    document.querySelectorAll<HTMLElement>('[data-gen]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const g = b.dataset.gen!;
+        const make = () => Array.from({ length: 12 }, () => generate(g));
+        openSession(make(), { title: GEN_LABELS[g], again: make });
+      }),
+    );
+    // Direktlink z. B. pratik/?gen=clock oder ?mode=mistakes
+    const q = new URLSearchParams(location.search);
+    if (q.get('gen')) (document.querySelector(`[data-gen="${q.get('gen')}"]`) as HTMLElement)?.click();
+    if (q.get('mode')) (document.querySelector(`[data-mode="${q.get('mode')}"]`) as HTMLElement)?.click();
+  </script>
+</Layout>

@@ -1,0 +1,151 @@
+---
+import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+---
+
+<Layout title="Einstellungen · Türkçe" active="ayarlar">
+  <span class="eyebrow">Ayarlar</span>
+  <h1><T de="Einstellungen" ar="الإعدادات" /></h1>
+
+  <div class="grid grid-2" style="margin-top:14px">
+    <section class="card grid">
+      <h2><T de="Profil & Ziel" ar="الملف والهدف" /></h2>
+      <label class="field"><T de="Name (für Begrüßung & Zertifikat)" ar="الاسم (للترحيب والشهادة)" /><input type="text" id="name" /></label>
+      <label class="field"><T de="Tagesziel (XP)" ar="الهدف اليومي (XP)" />
+        <select id="goal"><option value="20">20 – locker</option><option value="50">50 – normal</option><option value="100">100 – ehrgeizig</option><option value="200">200 – Intensiv</option></select>
+      </label>
+      <label class="field"><T de="Sprache der App" ar="لغة التطبيق" />
+        <select id="lang"><option value="de">Deutsch</option><option value="ar">العربية</option></select>
+      </label>
+      <label class="field"><T de="Design" ar="المظهر" />
+        <select id="theme"><option value="auto">Auto</option><option value="light">Hell / فاتح</option><option value="dark">Dunkel / داكن</option></select>
+      </label>
+    </section>
+
+    <section class="card grid">
+      <h2><T de="Aussprache & Übungen" ar="النطق والتمارين" /></h2>
+      <label class="field"><T de="Türkische Stimme" ar="الصوت التركي" /><select id="voice"><option value="">Auto</option></select></label>
+      <p class="tiny" id="voice-hint"></p>
+      <label class="field"><T de="Sprechtempo" ar="سرعة النطق" /> <span id="rate-v"></span><input type="range" id="rate" min="0.5" max="1.3" step="0.05" /></label>
+      <button class="btn sm" id="test-voice" type="button">🔊 Merhaba! Benim adım Jalal. Türkçe öğreniyorum.</button>
+      <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="lenient" /> <T de="Fehlende Sonderzeichen (ç, ş, ı …) als „fast richtig“ zählen" ar="اعتبار نقص الحروف الخاصة (ç، ş، ı …) «شبه صحيح»" /></label>
+      <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="sound" /> <T de="Töne bei richtig/falsch" ar="أصوات عند الصح/الخطأ" /></label>
+    </section>
+
+    <section class="card grid">
+      <h2><T de="Sichern & Wiederherstellen" ar="النسخ الاحتياطي والاستعادة" /></h2>
+      <p class="muted tiny"><T de="Dein Lernstand liegt nur auf diesem Gerät (kein Konto, kein Server). Mit einer Sicherung nimmst du ihn auf Handy oder PC mit." ar="تقدّمك محفوظ على هذا الجهاز فقط (بدون حساب أو خادم). بالنسخة الاحتياطية تنقله إلى الهاتف أو الكمبيوتر." /></p>
+      <button class="btn" id="export" type="button">⬇️ <T de="Sicherung herunterladen" ar="تنزيل نسخة احتياطية" /></button>
+      <label class="btn" style="cursor:pointer">⬆️ <T de="Sicherung laden" ar="تحميل نسخة احتياطية" /><input type="file" id="import" accept="application/json,.json" hidden /></label>
+      <button class="btn danger" id="reset" type="button">🗑️ <T de="Alles zurücksetzen" ar="إعادة ضبط كل شيء" /></button>
+    </section>
+
+    <section class="card grid">
+      <h2><T de="Statistik" ar="الإحصائيات" /></h2>
+      <div class="grid grid-2">
+        <div class="stat"><b data-s="xp">0</b><span>XP</span></div>
+        <div class="stat"><b data-s="best">0</b><span><T de="längste Serie" ar="أطول سلسلة" /></span></div>
+        <div class="stat"><b data-s="lessons">0</b><span><T de="Lektionen geübt" ar="دروس تمرّنت عليها" /></span></div>
+        <div class="stat"><b data-s="cards">0</b><span><T de="Karten im Training" ar="بطاقات قيد التدريب" /></span></div>
+      </div>
+      <div id="heat" style="display:grid;grid-template-columns:repeat(15,1fr);gap:3px" aria-label="Letzte 60 Tage"></div>
+      <p class="tiny"><T de="Die letzten 60 Tage" ar="آخر ٦٠ يوماً" /></p>
+    </section>
+  </div>
+
+  <script>
+    import { load, setting, exportJson, importJson, resetAll, today } from '../scripts/store';
+    import { applyLang, speak, toast, trVoices, ttsAvailable } from '../scripts/ui';
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const s = load().settings;
+    ($('name') as HTMLInputElement).value = s.name;
+    ($('goal') as HTMLSelectElement).value = String(s.goal);
+    ($('lang') as HTMLSelectElement).value = s.lang;
+    ($('theme') as HTMLSelectElement).value = s.theme;
+    ($('rate') as HTMLInputElement).value = String(s.rate);
+    $('rate-v').textContent = `${s.rate}×`;
+    ($('lenient') as HTMLInputElement).checked = s.lenient;
+    ($('sound') as HTMLInputElement).checked = s.sound;
+
+    $('name').addEventListener('change', (e) => setting('name', (e.target as HTMLInputElement).value.trim() || 'Jalal Sarokhan'));
+    $('goal').addEventListener('change', (e) => setting('goal', Number((e.target as HTMLSelectElement).value)));
+    $('lang').addEventListener('change', (e) => applyLang((e.target as HTMLSelectElement).value as 'de'));
+    $('theme').addEventListener('change', (e) => {
+      const v = (e.target as HTMLSelectElement).value as 'auto';
+      setting('theme', v);
+      if (v === 'auto') delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = v;
+    });
+    $('rate').addEventListener('input', (e) => {
+      const v = Number((e.target as HTMLInputElement).value);
+      setting('rate', v);
+      $('rate-v').textContent = `${v}×`;
+    });
+    $('lenient').addEventListener('change', (e) => setting('lenient', (e.target as HTMLInputElement).checked));
+    $('sound').addEventListener('change', (e) => setting('sound', (e.target as HTMLInputElement).checked));
+    $('test-voice').addEventListener('click', () => speak('Merhaba! Benim adım Jalal. Türkçe öğreniyorum.'));
+
+    const fillVoices = () => {
+      const sel = $('voice') as HTMLSelectElement;
+      const vs = trVoices();
+      sel.innerHTML = '<option value="">Auto</option>' + vs.map((v) => `<option value="${v.name}">${v.name}</option>`).join('');
+      sel.value = load().settings.voice;
+      $('voice-hint').textContent = !ttsAvailable()
+        ? 'Dieser Browser unterstützt keine Sprachausgabe.'
+        : vs.length
+          ? `${vs.length} türkische Stimme(n) gefunden ✓`
+          : 'Keine türkische Stimme gefunden – Edge/Chrome nutzen oder in Windows „Einstellungen → Zeit & Sprache → Sprache → Türkçe“ hinzufügen.';
+    };
+    fillVoices();
+    setTimeout(fillVoices, 800);
+    $('voice').addEventListener('change', (e) => setting('voice', (e.target as HTMLSelectElement).value));
+
+    $('export').addEventListener('click', () => {
+      const blob = new Blob([exportJson()], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `turkce-sicherung-${today()}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    $('import').addEventListener('change', async (e) => {
+      const f = (e.target as HTMLInputElement).files?.[0];
+      if (!f) return;
+      try {
+        importJson(await f.text());
+        toast({ de: 'Sicherung geladen ✓', ar: 'تم تحميل النسخة ✓' });
+        setTimeout(() => location.reload(), 800);
+      } catch {
+        toast({ de: 'Diese Datei ist keine gültige Sicherung.', ar: 'هذا الملف ليس نسخة احتياطية صالحة.' });
+      }
+    });
+    $('reset').addEventListener('click', () => {
+      if (confirm('Wirklich den gesamten Lernstand löschen? / هل تريد حذف كل التقدم؟')) {
+        resetAll();
+        location.reload();
+      }
+    });
+
+    const stats = () => {
+      const st = load();
+      const set = (k: string, v: string | number) => (document.querySelector(`[data-s="${k}"]`)!.textContent = String(v));
+      set('xp', st.xp.toLocaleString('de-DE'));
+      set('best', st.streak.best);
+      set('lessons', Object.keys(st.lessons).length);
+      set('cards', Object.keys(st.cards).length);
+      const heat = $('heat');
+      heat.innerHTML = '';
+      const max = Math.max(1, ...Object.values(st.days));
+      for (let i = 59; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const v = st.days[today(d)] || 0;
+        const cell = document.createElement('span');
+        cell.title = `${today(d)}: ${v} XP`;
+        cell.style.cssText = `aspect-ratio:1;border-radius:4px;background:${v ? `color-mix(in oklab, var(--primary) ${20 + (v / max) * 80}%, var(--surface-2))` : 'var(--surface-2)'}`;
+        heat.append(cell);
+      }
+    };
+    stats();
+  </script>
+</Layout>

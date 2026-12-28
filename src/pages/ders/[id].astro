@@ -1,0 +1,216 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import T from '../../components/T.astro';
+import Tr from '../../components/Tr.astro';
+import { lessons, levels, allVocab } from '../../data';
+import type { Lesson } from '../../data/types';
+
+export function getStaticPaths() {
+  return lessons.map((l) => ({ params: { id: l.id }, props: { lesson: l } }));
+}
+const { lesson } = Astro.props as { lesson: Lesson };
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const lv = levels.find((x) => x.id === lesson.level)!;
+const idx = lessons.findIndex((l) => l.id === lesson.id);
+const prev = lessons[idx - 1];
+const next = lessons[idx + 1];
+const pool = allVocab().map(({ tr, de, ar }) => ({ tr, de, ar }));
+
+const AR = /[؀-ۿ]/;
+const NO_SPEAK = /^(Deutsch|العربية|Aussprache|النطق|Regel|Bedeutung|المعنى|Uhr|Abk\.|Endung|Stamm|letzter Vokal|→|Form|Nomen|mit|ohne|Stamm endet auf …|Deutsch \/ Bedeutung)$/;
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+const strip = (s: string) => s.replace(/[{}]/g, '');
+const cell = (s: string) => esc(s).replace(/\{([^}]*)\}/g, '<mark class="sx">$1</mark>');
+const sayable = (head: string | undefined, s: string) => !!s && !AR.test(s) && !NO_SPEAK.test(head || '') && /[a-zçğıöşü]/i.test(s);
+---
+
+<Layout title={`${lesson.title.tr} – ${lesson.title.de} · Türkçe`} description={lesson.summary.de} active="home">
+  <nav class="tiny no-print" style="margin-bottom:12px"><a href={`${base}#pfad`}>← <T de="Lernpfad" ar="مسار التعلّم" /></a></nav>
+
+  <header class="lesson-hero" style={`--lc:${lv.color}`}>
+    <span class="tile" aria-hidden="true">{lesson.icon}</span>
+    <div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
+        <span class={`badge lvl lvl-${lesson.level}`}>{lesson.level}</span>
+        <span class="badge" lang="tr">{lesson.title.tr}</span>
+        <span class="badge" id="best-badge" hidden></span>
+      </div>
+      <h1 style="margin:0"><T de={lesson.title.de} ar={lesson.title.ar} /></h1>
+    </div>
+  </header>
+  <p class="muted" style="font-size:1.05rem;margin-top:8px"><T de={lesson.summary.de} ar={lesson.summary.ar} /></p>
+  <div class="source">📓 <T de={lesson.source.de} ar={lesson.source.ar} /></div>
+
+  <div style={`--lc:${lv.color}`}>
+    {
+      lesson.sections.map((s) => (
+        <section class="card lsec">
+          <h2>
+            <T de={s.h.de} ar={s.h.ar} />
+          </h2>
+          {s.p && (
+            <p>
+              <T de={s.p.de} ar={s.p.ar} />
+            </p>
+          )}
+          {s.table && (
+            <div class="tbl-wrap">
+              <table class="tbl">
+                {s.table.head.some(Boolean) && (
+                  <thead>
+                    <tr>
+                      {s.table.head.map((hd) => (
+                        <th>{hd}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                )}
+                <tbody>
+                  {s.table.rows.map((r) => (
+                    <tr>
+                      {r.map((c, i) =>
+                        AR.test(c) ? (
+                          <td dir="rtl" lang="ar" class={c.length > 28 ? 'wrap' : ''}>
+                            {c}
+                          </td>
+                        ) : sayable(s.table!.head[i], c) ? (
+                          <td class={c.length > 34 ? 'wrap' : ''}>
+                            <span class="tr-wrap">
+                              <bdi lang="tr" dir="ltr" class="tr" set:html={cell(c)} />
+                              <button type="button" class="speak" style="width:26px;height:26px;font-size:.75rem" data-speak={strip(c)} aria-label="Anhören">
+                                🔊
+                              </button>
+                            </span>
+                          </td>
+                        ) : (
+                          <td class={c.length > 34 ? 'wrap' : ''} set:html={cell(c)} />
+                        ),
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {s.ex && (
+            <ul class="examples">
+              {s.ex.map((e) => (
+                <li>
+                  <button type="button" class="speak" data-speak={strip(e.tr)} aria-label="Anhören">
+                    🔊
+                  </button>
+                  <Tr text={e.tr} speak={false} />
+                  {(e.de || e.ar) && (
+                    <span class="tl">
+                      <T de={e.de} ar={e.ar} />
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+          {s.tip && (
+            <div class="tip">
+              <div>
+                <T de={s.tip.de} ar={s.tip.ar} />
+              </div>
+            </div>
+          )}
+        </section>
+      ))
+    }
+
+    <section class="card lsec">
+      <h2><T de="Wortschatz" ar="المفردات" /> <span class="badge">{lesson.vocab.length}</span></h2>
+      <div class="vocab-grid">
+        {
+          lesson.vocab.map((w) => (
+            <div class="vcard">
+              <button type="button" class="speak" data-speak={w.tr} aria-label={`Anhören: ${w.tr}`}>
+                🔊
+              </button>
+              <div>
+                <bdi lang="tr" dir="ltr" class="tr">
+                  {w.tr}
+                </bdi>
+                <small>
+                  <T de={w.de} ar={w.ar} />
+                </small>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+
+  <div class="grid grid-3 no-print" style="margin-top:18px">
+    <button type="button" class="mode" data-start="all"><span class="emo">🎯</span><span><b><T de="Lektionstraining" ar="تدريب الدرس" /></b><small><T de="Alle Aufgabentypen gemischt" ar="كل أنواع التمارين معاً" /></small></span></button>
+    <button type="button" class="mode" data-start="vocab"><span class="emo">🃏</span><span><b><T de="Nur Vokabeln" ar="المفردات فقط" /></b><small><T de="Bedeutungen sicher lernen" ar="تعلّم المعاني جيداً" /></small></span></button>
+    <button type="button" class="mode" data-start="listen"><span class="emo">🎧</span><span><b><T de="Hören & Satzbau" ar="استماع وترتيب" /></b><small><T de="Diktat und Wortkacheln" ar="إملاء وترتيب الكلمات" /></small></span></button>
+  </div>
+
+  <nav class="grid grid-2 no-print" style="margin-top:22px">
+    {
+      prev ? (
+        <a class="lesson-card" href={`${base}ders/${prev.id}/`} style={`--lc:${lv.color}`}>
+          <span class="tile">{prev.icon}</span>
+          <span class="meta">
+            <small>← <T de="Zurück" ar="السابق" /></small>
+            <b>
+              <T de={prev.title.de} ar={prev.title.ar} />
+            </b>
+          </span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      next && (
+        <a class="lesson-card" href={`${base}ders/${next.id}/`} style={`--lc:${lv.color}`}>
+          <span class="tile">{next.icon}</span>
+          <span class="meta">
+            <small>
+              <T de="Weiter" ar="التالي" /> →
+            </small>
+            <b>
+              <T de={next.title.de} ar={next.title.ar} />
+            </b>
+          </span>
+        </a>
+      )
+    }
+  </nav>
+
+  <div class="sticky-cta no-print">
+    <button type="button" class="btn primary" data-start="all">▶ <T de="Übung starten" ar="ابدأ التمرين" /></button>
+  </div>
+
+  <script type="application/json" id="lesson-data" set:html={JSON.stringify({ lesson, pool })} />
+  <script>
+    import { lessonItems, vocabItems, exampleItems, openSession } from '../../scripts/session';
+    import { load, markSeen } from '../../scripts/store';
+    import { shuffle } from '../../scripts/ui';
+    const { lesson, pool } = JSON.parse(document.getElementById('lesson-data')!.textContent!);
+    markSeen(lesson.id);
+    const showBest = () => {
+      const r = load().lessons[lesson.id];
+      const b = document.getElementById('best-badge')!;
+      if (r) {
+        b.hidden = false;
+        b.textContent = `${r.best >= 80 ? '✅' : '🟡'} ${r.best}%`;
+      }
+    };
+    showBest();
+    window.addEventListener('store', showBest);
+    const build = (kind: string) =>
+      kind === 'vocab' ? shuffle(vocabItems(lesson, pool)) : kind === 'listen' ? shuffle(exampleItems(lesson)).slice(0, 10) : lessonItems(lesson, pool);
+    document.querySelectorAll<HTMLElement>('[data-start]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const kind = b.dataset.start!;
+        openSession(build(kind), { lessonId: kind === 'all' ? lesson.id : undefined, title: lesson.title, again: () => build(kind) });
+      }),
+    );
+  </script>
+</Layout>

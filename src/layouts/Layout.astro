@@ -1,0 +1,161 @@
+---
+import '../styles/global.css';
+import T from '../components/T.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: string;
+}
+const { title, description = 'Deine persönliche Türkisch-App: A1 bis B1 – aus deinem Notizbuch und deinen Gemini-Übungen. Offline, kostenlos, ohne Konto.', active = '' } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const u = (p: string) => base + p.replace(/^\//, '');
+
+const nav = [
+  { id: 'home', href: '', icon: 'home', de: 'Start', ar: 'الرئيسية' },
+  { id: 'pratik', href: 'pratik/', icon: 'play', de: 'Üben', ar: 'تدريب' },
+  { id: 'kelimeler', href: 'kelimeler/', icon: 'cards', de: 'Vokabeln', ar: 'المفردات' },
+  { id: 'hatalar', href: 'hatalar/', icon: 'bug', de: 'Meine Fehler', ar: 'أخطائي' },
+  { id: 'araclar', href: 'araclar/', icon: 'tool', de: 'Werkzeuge', ar: 'الأدوات' },
+  { id: 'sinav', href: 'sinav/', icon: 'award', de: 'Prüfung', ar: 'الامتحان' },
+  { id: 'ozet', href: 'ozet/', icon: 'sheet', de: 'Spickzettel', ar: 'الملخص' },
+  { id: 'ayarlar', href: 'ayarlar/', icon: 'gear', de: 'Einstellungen', ar: 'الإعدادات' },
+  { id: 'hakkinda', href: 'hakkinda/', icon: 'info', de: 'Über & Quellen', ar: 'حول والمصادر' },
+] as const;
+const mobile = ['home', 'pratik', 'kelimeler', 'hatalar'];
+---
+
+<!doctype html>
+<html lang="de" data-lang="de" dir="ltr" data-base={base}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b5c5a" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c1420" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href={u('icon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={u('apple-touch-icon.png')} />
+    <link rel="manifest" href={u('manifest.webmanifest')} />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Türkçe" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      // Sprache & Design sofort setzen (kein Flackern)
+      try {
+        var s = JSON.parse(localStorage.getItem('turkce:v1') || '{}').settings || {};
+        var h = document.documentElement;
+        if (s.lang === 'ar') { h.dataset.lang = 'ar'; h.lang = 'ar'; h.dir = 'rtl'; }
+        if (s.theme === 'dark' || s.theme === 'light') h.dataset.theme = s.theme;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main"><T de="Zum Inhalt" ar="إلى المحتوى" /></a>
+    <div class="app">
+      <aside class="side" aria-label="Navigation">
+        <a class="brand" href={u('')}>
+          <img src={u('icon.svg')} alt="" width="40" height="40" />
+          <span><b>Türkçe</b><small><T de="mit Jalal" ar="مع جلال" /></small></span>
+        </a>
+        <nav>
+          {
+            nav.map((n) => (
+              <a href={u(n.href)} class:list={['nav-link', { on: active === n.id }]} aria-current={active === n.id ? 'page' : undefined}>
+                <Icon name={n.icon} />
+                <T de={n.de} ar={n.ar} />
+              </a>
+            ))
+          }
+        </nav>
+        <div class="side-foot">
+          <p class="tiny"><T de="Gemacht aus deinem Notizbuch & 389 Gemini-Dialogen." ar="صُنع من دفترك و٣٨٩ محادثة مع Gemini." /></p>
+        </div>
+      </aside>
+
+      <div class="main-col">
+        <header class="topbar">
+          <a class="brand mobile-only" href={u('')}><img src={u('icon.svg')} alt="" width="32" height="32" /><b>Türkçe</b></a>
+          <div class="chips">
+            <span class="chip-stat" title="Lernserie / سلسلة الأيام"><span aria-hidden="true">🔥</span><b data-bind="streak">0</b></span>
+            <span class="chip-stat" title="XP"><span aria-hidden="true">⭐</span><b data-bind="xp">0</b></span>
+            <button type="button" class="chip-btn" data-action="lang" aria-label="Sprache wechseln / تغيير اللغة"><span class="l-de">عربي</span><span class="l-ar">Deutsch</span></button>
+            <button type="button" class="icon-btn" data-action="theme" aria-label="Hell/Dunkel"><span class="i-sun"><Icon name="sun" size={20} /></span><span class="i-moon"><Icon name="moon" size={20} /></span></button>
+          </div>
+        </header>
+        <main id="main" tabindex="-1">
+          <slot />
+        </main>
+      </div>
+    </div>
+
+    <nav class="bottom" aria-label="Navigation">
+      {
+        nav
+          .filter((n) => mobile.includes(n.id))
+          .map((n) => (
+            <a href={u(n.href)} class:list={[{ on: active === n.id }]} aria-current={active === n.id ? 'page' : undefined}>
+              <Icon name={n.icon} />
+              <T de={n.de} ar={n.ar} />
+            </a>
+          ))
+      }
+      <details class="more">
+        <summary><Icon name="more" /><T de="Mehr" ar="المزيد" /></summary>
+        <div class="more-menu">
+          {
+            nav
+              .filter((n) => !mobile.includes(n.id))
+              .map((n) => (
+                <a href={u(n.href)} class:list={[{ on: active === n.id }]}>
+                  <Icon name={n.icon} />
+                  <T de={n.de} ar={n.ar} />
+                </a>
+              ))
+          }
+        </div>
+      </details>
+    </nav>
+
+    <script>
+      import { load, streak, setting } from '../scripts/store';
+      import { applyLang, speak } from '../scripts/ui';
+
+      const bind = () => {
+        const s = load();
+        document.querySelectorAll<HTMLElement>('[data-bind="streak"]').forEach((e) => (e.textContent = String(streak())));
+        document.querySelectorAll<HTMLElement>('[data-bind="xp"]').forEach((e) => (e.textContent = s.xp.toLocaleString('de-DE')));
+      };
+      bind();
+      window.addEventListener('store', bind);
+
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement).closest<HTMLElement>('[data-speak],[data-action]');
+        if (!el) return;
+        if (el.dataset.speak) speak(el.dataset.speak);
+        else if (el.dataset.action === 'lang') applyLang(document.documentElement.dataset.lang === 'ar' ? 'de' : 'ar');
+        else if (el.dataset.action === 'theme') {
+          const h = document.documentElement;
+          const dark = h.dataset.theme ? h.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          h.dataset.theme = dark ? 'light' : 'dark';
+          setting('theme', h.dataset.theme as 'light');
+        }
+      });
+
+      // Menü „Mehr“ schließt beim Klick außerhalb
+      document.addEventListener('click', (e) => {
+        const d = document.querySelector<HTMLDetailsElement>('details.more');
+        if (d?.open && !d.contains(e.target as Node)) d.open = false;
+      });
+
+      // Offline-Unterstützung
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        navigator.serviceWorker.register(document.documentElement.dataset.base + 'sw.js').catch(() => {});
+      }
+    </script>
+  </body>
+</html>

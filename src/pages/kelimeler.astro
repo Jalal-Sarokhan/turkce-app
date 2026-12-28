@@ -1,0 +1,221 @@
+---
+import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+import { allVocab, lessons } from '../data';
+const vocab = allVocab();
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const titles = Object.fromEntries(lessons.map((l) => [l.id, l.title]));
+---
+
+<Layout title="Vokabeln · Türkçe" active="kelimeler">
+  <span class="eyebrow">Kelimeler</span>
+  <h1><T de="Vokabeltrainer" ar="مدرّب المفردات" /></h1>
+  <p class="muted"><T de="Karteikarten mit Wiederholung im richtigen Moment (Spaced Repetition): Was du gut kannst, kommt seltener – was schwer ist, öfter." ar="بطاقات مع مراجعة في الوقت المناسب (التكرار المتباعد): ما تعرفه جيداً يظهر أقل، والصعب يظهر أكثر." /></p>
+
+  <div class="grid grid-4" style="margin:14px 0">
+    <div class="stat"><b data-k="due">0</b><span><T de="heute fällig" ar="مستحقة اليوم" /></span></div>
+    <div class="stat"><b data-k="new">0</b><span><T de="neu" ar="جديدة" /></span></div>
+    <div class="stat"><b data-k="learning">0</b><span><T de="in Arbeit" ar="قيد التعلّم" /></span></div>
+    <div class="stat"><b data-k="mastered">0</b><span><T de="gemeistert (≥ 3 Wochen)" ar="مُتقنة (≥ ٣ أسابيع)" /></span></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="cards">🃏 <T de="Karteikarten" ar="البطاقات" /></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="list">📖 <T de="Wortliste" ar="قائمة الكلمات" /> ({vocab.length})</button>
+  </div>
+
+  <section data-panel="cards">
+    <div class="card" id="flash-wrap">
+      <div id="flash-empty" hidden style="text-align:center;padding:20px">
+        <div style="font-size:3rem">🎉</div>
+        <h2><T de="Alles wiederholt!" ar="أنهيت كل المراجعات!" /></h2>
+        <p class="muted"><T de="Komm morgen wieder – oder lerne neue Wörter." ar="عُد غداً – أو تعلّم كلمات جديدة." /></p>
+        <button class="btn primary" id="more-new">+ 10 <T de="neue Wörter" ar="كلمات جديدة" /></button>
+      </div>
+      <div id="flash-ui">
+        <p class="tiny" style="text-align:center"><span id="fc-pos"></span> · <T de="Antippen zum Umdrehen" ar="اضغط لقلب البطاقة" /> · <kbd>Leertaste</kbd></p>
+        <div class="flash" id="flash">
+          <div class="flash-inner" tabindex="0" role="button" aria-label="Karte umdrehen">
+            <div class="flash-face front">
+              <div>
+                <div class="big tr" lang="tr" dir="ltr" id="fc-tr"></div>
+                <button type="button" class="speak big" id="fc-say" style="margin-top:14px" aria-label="Anhören">🔊</button>
+              </div>
+            </div>
+            <div class="flash-face back">
+              <div>
+                <div class="big" id="fc-mean"></div>
+                <p class="muted" id="fc-other" style="margin-top:8px"></p>
+                <a class="tiny" id="fc-lesson" href="#"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rate" id="rate" hidden>
+          <button class="btn" data-r="0">😵<span><T de="Nochmal" ar="مجدداً" /></span><small>1</small></button>
+          <button class="btn" data-r="1">😬<span><T de="Schwer" ar="صعب" /></span><small>2</small></button>
+          <button class="btn" data-r="2">🙂<span><T de="Gut" ar="جيد" /></span><small>3</small></button>
+          <button class="btn" data-r="3">😎<span><T de="Leicht" ar="سهل" /></span><small>4</small></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-panel="list" hidden>
+    <div class="grid grid-2" style="align-items:end">
+      <label class="field"><T de="Suchen (TR / DE / AR)" ar="بحث (تركي / ألماني / عربي)" /><input type="search" id="q" placeholder="ev, Haus, بيت …" /></label>
+      <div class="tabs" style="margin:0">
+        <button class="tab" aria-selected="true" data-lv="">Alle</button>
+        <button class="tab" aria-selected="false" data-lv="A1">A1</button>
+        <button class="tab" aria-selected="false" data-lv="A2">A2</button>
+        <button class="tab" aria-selected="false" data-lv="B1">B1</button>
+      </div>
+    </div>
+    <p class="tiny" id="count" style="margin-top:10px"></p>
+    <div class="vocab-grid" id="vlist" style="margin-top:8px">
+      {
+        vocab.map((w) => (
+          <div class="vcard" data-lv={w.level} data-s={`${w.tr} ${w.de} ${w.ar}`.toLocaleLowerCase('tr')}>
+            <button type="button" class="speak" data-speak={w.tr} aria-label={`Anhören: ${w.tr}`}>
+              🔊
+            </button>
+            <div style="min-width:0;flex:1">
+              <bdi lang="tr" dir="ltr" class="tr">
+                {w.tr}
+              </bdi>
+              <small>
+                {w.de} · <span dir="rtl" lang="ar">{w.ar}</span>
+              </small>
+              <small>
+                <a href={`${base}ders/${w.lesson}/`}>
+                  <span class={`badge lvl lvl-${w.level}`} style="padding:0 6px">
+                    {w.level}
+                  </span>{' '}
+                  <T de={titles[w.lesson].de} ar={titles[w.lesson].ar} />
+                </a>
+              </small>
+            </div>
+            <span class="state" data-key={`v:${w.tr}`} aria-hidden="true" />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <script type="application/json" id="vocab" set:html={JSON.stringify({ vocab, titles })} />
+  <script>
+    import { load, review, dueKeys, newKeys, dayNo, addXp, type Rating } from '../scripts/store';
+    import { speak, t, shuffle, sound, base } from '../scripts/ui';
+    const { vocab, titles } = JSON.parse(document.getElementById('vocab')!.textContent!);
+    const keyOf = (w: any) => `v:${w.tr}`;
+    const keys: string[] = vocab.map(keyOf);
+    const byKey = new Map<string, any>(vocab.map((w: any) => [keyOf(w), w]));
+    const NEW_PER_SESSION = 10;
+
+    const counts = () => {
+      const s = load();
+      const due = dueKeys(keys).length;
+      const nw = newKeys(keys).length;
+      const mastered = keys.filter((k) => s.cards[k]?.i >= 21).length;
+      const learning = keys.filter((k) => s.cards[k] && s.cards[k].i < 21).length;
+      const set = (k: string, v: number) => (document.querySelector(`[data-k="${k}"]`)!.textContent = String(v));
+      set('due', due); set('new', nw); set('learning', learning); set('mastered', mastered);
+      document.querySelectorAll<HTMLElement>('#vlist .state').forEach((el) => {
+        const c = s.cards[el.dataset.key!];
+        el.textContent = !c ? '' : c.i >= 21 ? '⭐' : c.d <= dayNo() ? '⏰' : '✓';
+      });
+    };
+
+    let queue: string[] = [];
+    let pos = 0;
+    let extra = 0;
+    const build = () => {
+      // Neue Wörter in Lernpfad-Reihenfolge, fällige gemischt
+      queue = [...shuffle(dueKeys(keys)), ...newKeys(keys).slice(0, NEW_PER_SESSION + extra)];
+      pos = 0;
+    };
+    const flash = document.getElementById('flash')!;
+    const inner = flash.querySelector('.flash-inner') as HTMLElement;
+    const rate = document.getElementById('rate')!;
+    const show = () => {
+      counts();
+      const empty = pos >= queue.length;
+      document.getElementById('flash-empty')!.hidden = !empty;
+      document.getElementById('flash-ui')!.hidden = empty;
+      if (empty) return;
+      const w = byKey.get(queue[pos])!;
+      flash.classList.remove('flipped');
+      rate.hidden = true;
+      document.getElementById('fc-tr')!.textContent = w.tr;
+      const lang = document.documentElement.dataset.lang;
+      document.getElementById('fc-mean')!.textContent = lang === 'ar' ? w.ar : w.de;
+      document.getElementById('fc-other')!.textContent = lang === 'ar' ? w.de : w.ar;
+      const a = document.getElementById('fc-lesson') as HTMLAnchorElement;
+      a.href = base(`ders/${w.lesson}/`);
+      a.textContent = `${w.level} · ${t(titles[w.lesson])}`;
+      document.getElementById('fc-pos')!.textContent = `${pos + 1} / ${queue.length}`;
+      setTimeout(() => speak(w.tr), 150);
+    };
+    const flip = () => {
+      flash.classList.toggle('flipped');
+      rate.hidden = !flash.classList.contains('flipped');
+    };
+    inner.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a,#fc-say')) return;
+      flip();
+    });
+    document.getElementById('fc-say')!.addEventListener('click', (e) => {
+      e.stopPropagation();
+      speak(byKey.get(queue[pos])!.tr);
+    });
+    const doRate = (r: Rating) => {
+      review(queue[pos], r);
+      sound(r === 0 ? 'bad' : 'ok');
+      addXp(r === 0 ? 1 : 3);
+      if (r === 0) queue.push(queue[pos]);
+      pos++;
+      show();
+    };
+    rate.querySelectorAll<HTMLElement>('[data-r]').forEach((b) => b.addEventListener('click', () => doRate(Number(b.dataset.r) as Rating)));
+    document.addEventListener('keydown', (e) => {
+      if (document.querySelector('[data-panel="cards"]')!.hasAttribute('hidden') || document.querySelector('dialog[open]')) return;
+      if (e.target instanceof HTMLInputElement) return;
+      if (e.key === ' ') { e.preventDefault(); flip(); }
+      if (!rate.hidden && /^[1-4]$/.test(e.key)) doRate((Number(e.key) - 1) as Rating);
+    });
+    document.getElementById('more-new')!.addEventListener('click', () => { extra += 10; build(); show(); });
+    build();
+    show();
+    window.addEventListener('lang', show);
+
+    // Tabs
+    document.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) =>
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+        document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== b.dataset.tab));
+      }),
+    );
+    // Liste filtern
+    let lv = '';
+    const q = document.getElementById('q') as HTMLInputElement;
+    const filter = () => {
+      const term = q.value.trim().toLocaleLowerCase('tr');
+      let n = 0;
+      document.querySelectorAll<HTMLElement>('#vlist .vcard').forEach((c) => {
+        const ok = (!lv || c.dataset.lv === lv) && (!term || c.dataset.s!.includes(term));
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      document.getElementById('count')!.textContent = `${n} / ${vocab.length}`;
+    };
+    q.addEventListener('input', filter);
+    document.querySelectorAll<HTMLElement>('[data-lv]').forEach((b) =>
+      b.addEventListener('click', () => {
+        lv = b.dataset.lv!;
+        document.querySelectorAll('[data-lv]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+        filter();
+      }),
+    );
+    filter();
+  </script>
+</Layout>

@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+import { stats } from '../data';
+const st = stats();
+const sources = [
+  { name: 'Türk Dil Kurumu – Güncel Türkçe Sözlük', url: 'https://sozluk.gov.tr', de: 'Offizielles Wörterbuch: Bedeutungen und Schreibweisen', ar: 'القاموس الرسمي: المعاني والإملاء' },
+  { name: 'Türk Dil Kurumu – Yazım Kılavuzu', url: 'https://tdk.gov.tr', de: 'Rechtschreibung, Apostroph bei Eigennamen, Getrennt-/Zusammenschreibung (de/da, ki, mi)', ar: 'قواعد الإملاء، الفاصلة مع أسماء العلم، الكتابة المنفصلة والمتصلة' },
+  { name: 'Yunus Emre Enstitüsü – Yedi İklim Türkçe (A1–C1)', url: 'https://www.yee.org.tr', de: 'Lehrwerksreihe, an der sich Reihenfolge und Themen (Kişisel bilgiler, Saat, Mevsimler …) orientieren', ar: 'سلسلة كتب تعليمية اعتُمد ترتيب مواضيعها' },
+  { name: 'İstanbul Üniversitesi Dil Merkezi – İstanbul Yabancılar İçin Türkçe', url: 'https://dilmerkezi.istanbul.edu.tr', de: 'Lehrwerk für Grammatik-Progression (Aorist, -miş, Partizipien, Çatı)', ar: 'سلسلة لتدرّج القواعد' },
+  { name: 'Aslı Göksel & Celia Kerslake: Turkish – A Comprehensive Grammar (Routledge 2005)', url: 'https://www.routledge.com', de: 'Wissenschaftliche Referenzgrammatik (Vokalharmonie, Kausativ-/Passivbildung, Aorist-Ausnahmen)', ar: 'مرجع أكاديمي للقواعد' },
+  { name: 'Geoffrey Lewis: Turkish Grammar (Oxford University Press, 2. Aufl. 2000)', url: 'https://global.oup.com', de: 'Klassische Grammatik – Konsonantenerweichung, Lehnwort-Ausnahmen', ar: 'كتاب قواعد كلاسيكي' },
+  { name: 'Europarat – Gemeinsamer europäischer Referenzrahmen (GER / CEFR)', url: 'https://www.coe.int/en/web/common-european-framework-reference-languages', de: 'Einteilung der Niveaus A1, A2, B1', ar: 'تقسيم المستويات A1 و A2 و B1' },
+];
+---
+
+<Layout title="Über & Quellen · Türkçe" active="hakkinda">
+  <span class="eyebrow">Hakkında</span>
+  <h1><T de="Über diese App" ar="حول هذا التطبيق" /></h1>
+
+  <section class="card lsec">
+    <h2><T de="Woraus sie gemacht ist" ar="مما صُنع" /></h2>
+    <div class="grid grid-2">
+      <div>
+        <h3>📓 <T de="Dein Notizbuch (58 Fotos)" ar="دفترك (٥٨ صورة)" /></h3>
+        <p><T de="Jede Seite wurde gelesen und in Lektionen übertragen – in deiner Reihenfolge: Zahlen, Monate, Farben, Wochentage, Jahreszeiten, Personalien, Fragewörter, Personalendungen, Kendi, Demonstrativa, Possessiv, -ki, Ketchup-Regel, Vergangenheit, İzafet, Präsens, Fälle, Aorist, Partizipien, Futur, Imperativ, Optativ, Verbalnomen, Können, -makta, Kausativ, Passiv, Reflexiv, -li/-siz. Deine Beispielsätze (z. B. „Biri bizi gözetliyor“, „Ne ekersen onu biçersin“) sind original übernommen." ar="قُرئت كل صفحة ونُقلت إلى دروس بترتيبك. جملك الأصلية (مثل «Biri bizi gözetliyor» و«Ne ekersen onu biçersin») منقولة كما هي." /></p>
+      </div>
+      <div>
+        <h3>💬 <T de="Dein Gemini-Chat (389 Nachrichten)" ar="محادثتك مع Gemini (٣٨٩ رسالة)" /></h3>
+        <p><T de={`Alle deine Sätze und Geminis Korrekturen wurden ausgewertet. Daraus entstanden ${st.mistakes} „Korrigiere-den-Satz“-Aufgaben mit deinen echten Fehlern und die Seite „Meine Fehler“. Die Übungsform (Arabisch → Türkisch übersetzen, strenge Zeile-für-Zeile-Korrektur, mehrere Regeln in einem Satz) übernimmt die App – nur sofort und unbegrenzt.`} ar={`حُلّلت كل جملك وتصحيحات Gemini، ومنها أُنشئ ${st.mistakes} تمريناً «صحّح الجملة» بأخطائك الحقيقية. طريقة التدريب (ترجمة من العربية، تصحيح صارم سطراً بسطر) يتبعها التطبيق – لكن فوراً وبلا حدود.`} /></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card lsec">
+    <h2><T de="Was drin ist" ar="المحتوى" /></h2>
+    <div class="grid grid-4">
+      <div class="stat"><b>{st.lessons}</b><span>Lektionen</span></div>
+      <div class="stat"><b>{st.vocab}</b><span>Vokabeln</span></div>
+      <div class="stat"><b>{st.examples}</b><span>Beispielsätze</span></div>
+      <div class="stat"><b>{st.drills}</b><span>feste Aufgaben + ∞ generierte</span></div>
+    </div>
+    <ul style="margin-top:14px">
+      <li><T de="Grammatik-Engine mit über 300 automatisch getesteten Formen (Vokalharmonie, Konsonantenregeln, 10 Zeiten/Modi, Partizipien, Kausativ, Passiv, Zahlen, Uhrzeit)." ar="محرك قواعد مع أكثر من ٣٠٠ صيغة مُختبرة آلياً." /></li>
+      <li><T de="Karteikarten mit Spaced Repetition (SM-2), Hördiktat, Satzbau, Mikrofon-Übungen, Niveau-Prüfungen mit Zertifikat." ar="بطاقات بالتكرار المتباعد، إملاء سماعي، ترتيب جمل، تمارين بالميكروفون، امتحانات مستوى مع شهادة." /></li>
+      <li><T de="Funktioniert offline (installierbar als App: im Browser-Menü „Zum Startbildschirm hinzufügen“). Kein Konto, keine Werbung, keine Daten verlassen dein Gerät." ar="يعمل بدون إنترنت (قابل للتثبيت: من قائمة المتصفح «إضافة إلى الشاشة الرئيسية»). بدون حساب أو إعلانات، ولا تغادر بياناتك جهازك." /></li>
+    </ul>
+  </section>
+
+  <section class="card lsec">
+    <h2><T de="Quellen für Regeln & Erklärungen" ar="مصادر القواعد والشروح" /></h2>
+    <p class="muted"><T de="Die Regeln und Erklärungen folgen diesen Standardwerken. Wo deine Notizen oder Gemini von der Norm abwichen, gilt die TDK-Norm (z. B. „deyin“ statt „diyin“) – mit Hinweis in der Lektion." ar="تتبع القواعد والشروح هذه المراجع. وحيث اختلفت ملاحظاتك أو Gemini عن المعيار، اعتُمد معيار مؤسسة اللغة التركية (مثل «deyin» بدل «diyin») مع ملاحظة في الدرس." /></p>
+    <ul style="display:grid;gap:10px;padding-inline-start:18px">
+      {
+        sources.map((s) => (
+          <li>
+            <a href={s.url} target="_blank" rel="noopener">
+              {s.name}
+            </a>
+            <br />
+            <span class="muted tiny">
+              <T de={s.de} ar={s.ar} />
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="card lsec">
+    <h2><T de="So lernst du am besten" ar="أفضل طريقة للتعلّم" /></h2>
+    <ol>
+      <li><T de="Jeden Tag 10–15 Minuten (Tagesziel 50 XP) – die Serie 🔥 hilft dir dranzubleiben." ar="١٠–١٥ دقيقة يومياً (الهدف ٥٠ XP) – السلسلة 🔥 تساعدك على الاستمرار." /></li>
+      <li><T de="Zuerst die fälligen Karteikarten, dann die nächste Lektion im Lernpfad." ar="أولاً البطاقات المستحقة، ثم الدرس التالي في المسار." /></li>
+      <li><T de="Einmal pro Woche „Meine Fehler“ trainieren – dort steckt der größte Fortschritt." ar="مرة أسبوعياً تدرّب على «أخطائي» – فيها أكبر تقدّم." /></li>
+      <li><T de="Laut nachsprechen: 🔊 anhören, 🎤 selbst sagen." ar="كرّر بصوت عالٍ: استمع 🔊 ثم قل بنفسك 🎤." /></li>
+    </ol>
+  </section>
+</Layout>

@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+import { lessons, levels, stats, allVocab } from '../data';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const st = stats();
+const vocabKeys = allVocab().map((v) => `v:${v.tr}`);
+const order = lessons.map((l) => l.id);
+---
+
+<Layout title="Türkçe – deine Türkisch-App" active="home">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow" style="color:#ffd77a"><T de="Hoş geldin" ar="أهلاً وسهلاً" /></span>
+        <h1><bdi lang="tr" dir="ltr"><span data-bind="greet">Merhaba</span>, <span data-bind="name">Jalal</span>!</bdi> 👋</h1>
+        <p>
+          <T
+            de="Deine eigene Türkisch-App – gebaut aus deinem Notizbuch und deinen Gemini-Übungen. Von den Buchstaben bis zu Passiv und Kausativ, mit deinen echten Fehlern zum Üben."
+            ar="تطبيقك الخاص لتعلّم التركية – مبني من دفترك وتمارينك مع Gemini. من الحروف حتى المبني للمجهول والسببي، مع أخطائك الحقيقية للتدريب."
+          />
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <a class="btn light" id="continue" href={`${base}ders/${lessons[0].id}/`}>▶ <T de="Weiterlernen" ar="تابع التعلّم" /></a>
+          <a class="btn glass" href={`${base}pratik/`}>⚡ <T de="Schnelles Training" ar="تدريب سريع" /></a>
+          <a class="btn glass" href={`${base}kelimeler/`}>🃏 <T de="Wiederholen" ar="مراجعة" /> <b data-bind="due">0</b></a>
+        </div>
+      </div>
+      <div class="goal">
+        <div class="ring" id="goal-ring" style="--p:0"><b data-bind="today">0</b></div>
+        <div>
+          <b style="display:block;font-size:1.05rem"><T de="Tagesziel" ar="الهدف اليومي" /></b>
+          <small style="opacity:.85"><span data-bind="today2">0</span> / <span data-bind="goal">50</span> XP</small>
+          <div style="margin-top:6px;font-size:.9rem;opacity:.9">🔥 <b data-bind="streak">0</b> <T de="Tage in Folge" ar="أيام متتالية" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid grid-4" style="margin-top:16px">
+    <div class="stat"><b>{st.lessons}</b><span><T de="Lektionen A1 → B1" ar="درساً من A1 إلى B1" /></span></div>
+    <div class="stat"><b>{st.vocab}</b><span><T de="Vokabeln mit DE + AR" ar="كلمة مع الألمانية والعربية" /></span></div>
+    <div class="stat"><b>{st.examples}</b><span><T de="Beispielsätze mit Audio" ar="جملة مثال مع الصوت" /></span></div>
+    <div class="stat"><b>{st.mistakes}</b><span><T de="deiner echten Fehler" ar="من أخطائك الحقيقية" /></span></div>
+  </div>
+
+  <div class="section-title" id="pfad">
+    <h2><T de="Dein Lernpfad" ar="مسار تعلّمك" /></h2>
+    <span class="muted tiny"><span data-bind="done">0</span>/{lessons.length} <T de="abgeschlossen" ar="مكتمل" /></span>
+  </div>
+  <p class="muted" style="margin-top:-6px">
+    <T de="Die Reihenfolge folgt deinem Notizbuch. Eine Lektion gilt ab 80 % als gemeistert." ar="الترتيب يتبع دفترك. يُعتبر الدرس مُتقناً من ٨٠٪." />
+  </p>
+
+  {
+    levels.map((lv) => (
+      <section class="unit" style={`--lc:${lv.color}`} data-level={lv.id}>
+        <div class="unit-head">
+          <div class="ring" style="--p:0" data-level-ring={lv.id}>
+            <b data-level-pct={lv.id}>0%</b>
+          </div>
+          <div>
+            <h2>
+              <T de={lv.title.de} ar={lv.title.ar} />
+            </h2>
+            <p class="muted" style="margin:0">
+              <T de={lv.desc.de} ar={lv.desc.ar} />
+            </p>
+          </div>
+        </div>
+        <div class="lesson-grid">
+          {lessons
+            .filter((l) => l.level === lv.id)
+            .map((l, i) => (
+              <a class="lesson-card" href={`${base}ders/${l.id}/`} data-lesson={l.id} data-next="▶ JETZT" style={`--lc:${lv.color}`}>
+                <span class="tile" aria-hidden="true">{l.icon}</span>
+                <span class="meta">
+                  <b>
+                    <T de={l.title.de} ar={l.title.ar} />
+                  </b>
+                  <small lang="tr">{i + 1}. {l.title.tr}</small>
+                  <span class="bar">
+                    <i />
+                  </span>
+                </span>
+                <span class="state" aria-hidden="true" />
+              </a>
+            ))}
+        </div>
+      </section>
+    ))
+  }
+
+  <script define:vars={{ order, vocabKeys, levelsMap: Object.fromEntries(levels.map((l) => [l.id, lessons.filter((x) => x.level === l.id).map((x) => x.id)])) }}>
+    window.__home = { order, vocabKeys, levelsMap };
+  </script>
+  <script>
+    import { load, todayXp, dueKeys } from '../scripts/store';
+    const w = (window as any).__home;
+    const render = () => {
+      const s = load();
+      const set = (k: string, v: string) => document.querySelectorAll<HTMLElement>(`[data-bind="${k}"]`).forEach((e) => (e.textContent = v));
+      const hr = new Date().getHours();
+      set('greet', hr < 11 ? 'Günaydın' : hr < 18 ? 'Merhaba' : 'İyi akşamlar');
+      set('name', (s.settings.name || 'Jalal').split(' ')[0]);
+      const tx = todayXp();
+      set('today', String(tx));
+      set('today2', String(tx));
+      set('goal', String(s.settings.goal));
+      document.getElementById('goal-ring')?.style.setProperty('--p', String(Math.min(100, (tx / s.settings.goal) * 100)));
+      set('due', String(dueKeys(w.vocabKeys).length));
+      let done = 0;
+      let nextId: string | null = null;
+      for (const id of w.order) {
+        const r = s.lessons[id];
+        const card = document.querySelector<HTMLElement>(`[data-lesson="${id}"]`);
+        if (!card) continue;
+        const best = r?.best ?? 0;
+        (card.querySelector('.bar > i') as HTMLElement).style.width = `${best}%`;
+        const st = card.querySelector('.state')!;
+        st.textContent = best >= 80 ? '✅' : best > 0 ? '🟡' : s.seen[id] ? '👀' : '';
+        if (best >= 80) done++;
+        card.classList.remove('next');
+        if (!nextId && best < 80) nextId = id;
+      }
+      if (nextId) {
+        const c = document.querySelector<HTMLElement>(`[data-lesson="${nextId}"]`)!;
+        c.classList.add('next');
+        c.dataset.next = document.documentElement.dataset.lang === 'ar' ? '▶ التالي' : '▶ ALS NÄCHSTES';
+        (document.getElementById('continue') as HTMLAnchorElement).href = c.href;
+      }
+      set('done', String(done));
+      for (const [lv, ids] of Object.entries(w.levelsMap as Record<string, string[]>)) {
+        const pct = Math.round((ids.filter((id) => (s.lessons[id]?.best ?? 0) >= 80).length / ids.length) * 100);
+        document.querySelector<HTMLElement>(`[data-level-ring="${lv}"]`)?.style.setProperty('--p', String(pct));
+        const el = document.querySelector(`[data-level-pct="${lv}"]`);
+        if (el) el.textContent = `${pct}%`;
+      }
+    };
+    render();
+    window.addEventListener('store', render);
+    window.addEventListener('lang', render);
+  </script>
+</Layout>

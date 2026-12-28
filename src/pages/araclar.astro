@@ -1,0 +1,197 @@
+---
+import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+---
+
+<Layout title="Werkzeuge · Türkçe" active="araclar">
+  <span class="eyebrow">Araçlar</span>
+  <h1><T de="Werkzeuge" ar="الأدوات" /></h1>
+  <p class="muted"><T de="Schlag jede Form selbst nach: Verb konjugieren, Nomen deklinieren, Zahlen und Uhrzeiten lesen. Alles offline und mit Aussprache." ar="ابحث عن أي صيغة بنفسك: تصريف الأفعال، تصريف الأسماء، قراءة الأرقام والساعة. كل ذلك بدون إنترنت ومع النطق." /></p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" aria-selected="true" data-tool="verb">🔧 <T de="Konjugator" ar="مصرّف الأفعال" /></button>
+    <button class="tab" aria-selected="false" data-tool="noun">🧱 <T de="Nomen & Endungen" ar="الأسماء واللواحق" /></button>
+    <button class="tab" aria-selected="false" data-tool="num">🔢 <T de="Zahlen" ar="الأرقام" /></button>
+    <button class="tab" aria-selected="false" data-tool="clock">🕰️ <T de="Uhrzeit" ar="الساعة" /></button>
+  </div>
+
+  <section class="card" data-pane="verb">
+    <div class="grid grid-2" style="align-items:end">
+      <label class="field"><T de="Verb im Infinitiv (…mak / …mek)" ar="الفعل بالمصدر (…mak / …mek)" /><input type="text" id="verb" value="gelmek" lang="tr" dir="ltr" autocapitalize="off" spellcheck="false" /></label>
+      <div class="tabs" style="margin:0" id="modes">
+        <button class="tab" aria-selected="true" data-m="pos">+ <T de="positiv" ar="إثبات" /></button>
+        <button class="tab" aria-selected="false" data-m="neg">− <T de="verneint" ar="نفي" /></button>
+        <button class="tab" aria-selected="false" data-m="q">? <T de="Frage" ar="سؤال" /></button>
+        <button class="tab" aria-selected="false" data-m="negq">−? <T de="verneinte Frage" ar="سؤال منفي" /></button>
+      </div>
+    </div>
+    <div class="tiny" style="margin-top:8px">
+      <T de="Beispiele:" ar="أمثلة:" />
+      {['gitmek', 'yapmak', 'okumak', 'yemek', 'beğenmek', 'yardım etmek', 'hazırlanmak', 'anlatmak'].map((v) => <button class="btn ghost sm" data-ex={v} lang="tr">{v}</button>)}
+    </div>
+    <div class="conj-grid" id="conj"></div>
+    <h3 style="margin-top:20px"><T de="Weitere Formen" ar="صيغ أخرى" /></h3>
+    <div class="tbl-wrap"><table class="tbl"><tbody id="extra"></tbody></table></div>
+    <p class="tiny"><T de="Hinweis: Die Engine folgt den TDK-Regeln inkl. der 13 Aorist-Ausnahmen und t→d (git, et, tat). Bei sehr seltenen Lehnwörtern kann es Abweichungen geben." ar="ملاحظة: المحرك يتبع قواعد مؤسسة اللغة التركية بما فيها استثناءات الزمن الواسع الـ١٣ وتحوّل t إلى d. قد توجد استثناءات نادرة في بعض الكلمات الدخيلة." /></p>
+  </section>
+
+  <section class="card" data-pane="noun" hidden>
+    <label class="field"><T de="Nomen (Eigennamen groß schreiben: Ankara)" ar="اسم (أسماء العلم بحرف كبير: Ankara)" /><input type="text" id="noun" value="kitap" lang="tr" dir="ltr" autocapitalize="off" spellcheck="false" /></label>
+    <div class="tiny" style="margin-top:8px">
+      {['ev', 'araba', 'çocuk', 'ağaç', 'renk', 'saat', 'İstanbul', 'Ahmet', 'öğrenci', 'su'].map((v) => <button class="btn ghost sm" data-nex={v} lang="tr">{v}</button>)}
+    </div>
+    <div class="result-box" id="harmony"></div>
+    <div class="grid grid-2" style="margin-top:12px">
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th><T de="Fall" ar="الحالة" /></th><th>Türkçe</th></tr></thead><tbody id="cases"></tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th><T de="Besitz" ar="الملكية" /></th><th>Türkçe</th></tr></thead><tbody id="poss"></tbody></table></div>
+    </div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th><T de="ich bin … / ich war …" ar="أنا … / كنت …" /></th><th>Präsens</th><th>Vergangenheit</th></tr></thead><tbody id="cop"></tbody></table></div>
+  </section>
+
+  <section class="card" data-pane="num" hidden>
+    <label class="field"><T de="Zahl" ar="رقم" /><input type="number" id="num" value="1993" min="0" max="999999999999" /></label>
+    <div class="result-box" id="num-out"></div>
+  </section>
+
+  <section class="card" data-pane="clock" hidden>
+    <label class="field"><T de="Uhrzeit" ar="الوقت" /><input type="time" id="time" value="16:15" style="font:inherit;padding:11px 14px;border-radius:13px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink)" /></label>
+    <div class="result-box" id="clock-out"></div>
+    <p class="tiny"><T de="Merke: geçiyor / geçe → Akkusativ (dördü) · var / kala → Dativ (dörde)." ar="تذكّر: geçiyor / geçe ← المفعول به (dördü) · var / kala ← حالة الاتجاه (dörde)." /></p>
+  </section>
+
+  <script>
+    import * as G from '../lib/turkish.js';
+    import { h, t, trSpan, speak } from '../scripts/ui';
+
+    const say = (s: string) => h('button', { type: 'button', class: 'speak', style: 'width:26px;height:26px;font-size:.75rem', 'aria-label': 'Anhören', onclick: () => speak(s) }, '🔊');
+    const row = (label: string | Node, val: string) => h('tr', {}, h('td', {}, label), h('td', {}, h('span', { class: 'tr-wrap' }, trSpan(val), say(val))));
+
+    // Tabs
+    document.querySelectorAll<HTMLElement>('[data-tool]').forEach((b) =>
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-tool]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+        document.querySelectorAll<HTMLElement>('[data-pane]').forEach((p) => (p.hidden = p.dataset.pane !== b.dataset.tool));
+      }),
+    );
+
+    // --- Konjugator
+    let mode: 'pos' | 'neg' | 'q' | 'negq' = 'pos';
+    const verb = document.getElementById('verb') as HTMLInputElement;
+    const renderVerb = () => {
+      const inf = verb.value.trim().toLocaleLowerCase('tr');
+      const box = document.getElementById('conj')!;
+      const extra = document.getElementById('extra')!;
+      box.innerHTML = '';
+      extra.innerHTML = '';
+      if (!/m[ae]k$/.test(inf) || inf.length < 4) {
+        box.append(h('p', { class: 'muted' }, t({ de: 'Bitte einen Infinitiv auf -mak/-mek eingeben, z. B. „gelmek“.', ar: 'أدخل مصدراً ينتهي بـ -mak/-mek مثل «gelmek».' })));
+        return;
+      }
+      for (const tn of G.TENSES) {
+        if (tn.id === 'emir' && (mode === 'q' || mode === 'negq')) continue;
+        if (tn.id === 'makta' && (mode === 'q' || mode === 'negq')) continue;
+        const tbody = h('tbody');
+        G.PERSONS.forEach((p, i) => {
+          const f = G.conjugate(inf, tn.id as any, i, mode);
+          if (!f) return;
+          tbody.append(row(p, f));
+        });
+        box.append(h('div', { class: 'tbl-wrap', style: 'margin:0' }, h('table', { class: 'tbl' }, h('thead', {}, h('tr', {}, h('th', { colspan: '2' }, `${tn.tr} · ${t(tn)}`))), tbody)));
+      }
+      const ex: [string, string][] = [
+        [t({ de: 'Partizip -an (der …)', ar: 'اسم الفاعل -an' }), G.participleAn(inf)],
+        [t({ de: 'Partizip -an verneint', ar: 'اسم الفاعل المنفي' }), G.participleAn(inf, true)],
+        [t({ de: 'Partizip -dik (benim …)', ar: 'الصفة الفعلية -dik (benim)' }), G.participleDik(inf, 0)],
+        [t({ de: 'Partizip -dik (senin …)', ar: 'الصفة الفعلية -dik (senin)' }), G.participleDik(inf, 1)],
+        [t({ de: 'Konverb -erek (indem)', ar: 'الحال -erek' }), G.converbErek(inf)],
+        [t({ de: 'Konverb -ip (und dann)', ar: '-ip (ثم)' }), G.converbIp(inf)],
+        [t({ de: 'Konverb -madan (ohne zu)', ar: '-madan (دون أن)' }), G.converbMadan(inf)],
+        [t({ de: 'Verbalnomen -ma', ar: 'المصدر -ma' }), G.verbalNoun(inf, 'ma')],
+        [t({ de: 'Verbalnomen -iş (Art)', ar: 'المصدر -iş (الطريقة)' }), G.verbalNoun(inf, 'is')],
+        [t({ de: 'Kausativ (machen lassen)', ar: 'السببي' }), G.causative(inf)],
+        [t({ de: 'Passiv (gemacht werden)', ar: 'المبني للمجهول' }), G.passive(inf)],
+        [t({ de: 'konnte (Vergangenheit)', ar: 'استطاع' }), G.abilityPast(inf, 0)],
+        [t({ de: 'konnte nicht', ar: 'لم يستطع' }), G.abilityPast(inf, 0, true)],
+      ];
+      ex.forEach(([l, f]) => extra.append(row(l, f)));
+    };
+    verb.addEventListener('input', renderVerb);
+    document.querySelectorAll<HTMLElement>('[data-ex]').forEach((b) => b.addEventListener('click', () => { verb.value = b.dataset.ex!; renderVerb(); }));
+    document.querySelectorAll<HTMLElement>('#modes [data-m]').forEach((b) =>
+      b.addEventListener('click', () => {
+        mode = b.dataset.m as any;
+        document.querySelectorAll('#modes [data-m]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+        renderVerb();
+      }),
+    );
+
+    // --- Nomen
+    const noun = document.getElementById('noun') as HTMLInputElement;
+    const renderNoun = () => {
+      const w = noun.value.trim();
+      const cases = document.getElementById('cases')!;
+      const poss = document.getElementById('poss')!;
+      const cop = document.getElementById('cop')!;
+      cases.innerHTML = poss.innerHTML = cop.innerHTML = '';
+      if (!w) return;
+      const lv = G.lastVowel(w);
+      document.getElementById('harmony')!.innerHTML = '';
+      document.getElementById('harmony')!.append(
+        h('span', {}, t({ de: 'Letzter Vokal: ', ar: 'آخر حرف صوتي: ' })), h('b', { lang: 'tr' }, lv),
+        h('span', {}, ' · 2er: '), h('b', { lang: 'tr' }, G.h2(w)),
+        h('span', {}, ' · 4er: '), h('b', { lang: 'tr' }, G.h4(w)),
+        h('span', {}, G.endsVoiceless(w) ? t({ de: ' · endet stimmlos (Fıstıkçı Şahap → t/ç)', ar: ' · ينتهي بحرف مهموس (t/ç)' }) : ''),
+        h('span', {}, G.soften(w) !== w ? t({ de: ` · erweicht vor Vokal → ${G.soften(w)}-`, ar: ` · يلين قبل الحرف الصوتي ← ${G.soften(w)}-` }) : ''),
+      );
+      const labels: [string, any, { de: string; ar: string }][] = [
+        ['Yalın', 'nom', { de: 'Grundform', ar: 'المجرّد' }],
+        ['Çoğul', 'pl', { de: 'Plural', ar: 'الجمع' }],
+        ['-i hâli', 'acc', { de: 'Akkusativ', ar: 'المفعول به' }],
+        ['-e hâli', 'dat', { de: 'Dativ (wohin)', ar: 'الاتجاه (إلى)' }],
+        ['-de hâli', 'loc', { de: 'Lokativ (wo)', ar: 'المكان (في)' }],
+        ['-den hâli', 'abl', { de: 'Ablativ (woher)', ar: 'الابتداء (من)' }],
+        ['İlgi', 'gen', { de: 'Genitiv (des)', ar: 'الإضافة' }],
+        ['Vasıta', 'ins', { de: 'mit (-le)', ar: 'مع / بـ' }],
+      ];
+      labels.forEach(([tr, k, l]) => cases.append(row(h('span', {}, `${tr} · ${t(l)}`), G.decline(w, k))));
+      ['benim', 'senin', 'onun', 'bizim', 'sizin', 'onların'].forEach((p, i) => poss.append(row(p, G.possess(w, i as 0))));
+      G.PERSONS.forEach((p, i) => cop.append(h('tr', {}, h('td', {}, p), h('td', {}, h('span', { class: 'tr-wrap' }, trSpan(G.copula(w, i)), say(`${p} ${G.copula(w, i)}`))), h('td', {}, h('span', { class: 'tr-wrap' }, trSpan(G.copulaPast(w, i)), say(`${p} ${G.copulaPast(w, i)}`))))));
+    };
+    noun.addEventListener('input', renderNoun);
+    document.querySelectorAll<HTMLElement>('[data-nex]').forEach((b) => b.addEventListener('click', () => { noun.value = b.dataset.nex!; renderNoun(); }));
+
+    // --- Zahlen
+    const num = document.getElementById('num') as HTMLInputElement;
+    const renderNum = () => {
+      const n = Number(num.value);
+      const out = document.getElementById('num-out')!;
+      out.innerHTML = '';
+      if (!Number.isFinite(n) || num.value === '') return;
+      const w = G.numberToTurkish(n);
+      const o = n > 0 ? G.ordinal(n) : '';
+      out.append(h('div', { class: 'tr-wrap' }, trSpan(w), say(w)));
+      if (o) out.append(h('div', { class: 'tr-wrap', style: 'margin-top:8px' }, h('span', { class: 'muted' }, `${n}. → `), trSpan(o), say(o)));
+    };
+    num.addEventListener('input', renderNum);
+
+    // --- Uhr
+    const time = document.getElementById('time') as HTMLInputElement;
+    const renderClock = () => {
+      const [hh, mm] = time.value.split(':').map(Number);
+      const out = document.getElementById('clock-out')!;
+      out.innerHTML = '';
+      if (Number.isNaN(hh)) return;
+      const a = G.timeToTurkish(hh, mm, 'kac');
+      const b = G.timeToTurkish(hh, mm, 'kacta');
+      out.append(
+        h('div', { class: 'tr-wrap' }, h('span', { class: 'muted' }, 'Saat kaç? → '), trSpan(a), say(a)),
+        h('div', { class: 'tr-wrap', style: 'margin-top:8px' }, h('span', { class: 'muted' }, 'Saat kaçta? → '), trSpan(b), say(b)),
+      );
+    };
+    time.addEventListener('input', renderClock);
+
+    const rerender = () => { renderVerb(); renderNoun(); renderNum(); renderClock(); };
+    rerender();
+    window.addEventListener('lang', rerender);
+  </script>
+</Layout>

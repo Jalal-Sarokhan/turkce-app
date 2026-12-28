@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+import { allMistakes, lessons } from '../data';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const ms = allMistakes();
+const byLesson = lessons.map((l) => ({ l, items: ms.filter((m) => m.lesson === l.id) })).filter((g) => g.items.length);
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+const fmt = (s: string) => esc(s).replace(/\{([^}]*)\}/g, '<mark class="sx">$1</mark>');
+
+// Wiederkehrende Fehlermuster – aus deinem Gemini-Abschlussbericht und der Auswertung aller 389 Chat-Nachrichten
+const pitfalls = [
+  { de: 'Türkische Sonderzeichen fehlen: ı/i, ş/s, ğ/g, ç/c, ö/o, ü/u (yilin → {yılın}, kis → {kış}, Simdi → {Şimdi}).', ar: 'الحروف التركية الخاصة ناقصة: ı/i و ş/s و ğ/g و ç/c و ö/o و ü/u (yilin ← {yılın}، kis ← {kış}، Simdi ← {Şimdi}).' },
+  { de: 'Personalendung ohne Puffer-y oder falsche Harmonie: hastım → {hastayım}, evdayım → {evdeyim}, mutluyım → {mutluyum}.', ar: 'لاحقة الضمير بدون y أو بتوافق خاطئ: hastım ← {hastayım}، evdayım ← {evdeyim}، mutluyım ← {mutluyum}.' },
+  { de: 'Wohin (-e) und wo (-de) verwechselt: fabrikaya çalıştım → {fabrikada}, çarşıda gidiyorum → {çarşıya}.', ar: 'الخلط بين «إلى» (-e) و«في» (-de): fabrikaya çalıştım ← {fabrikada}، çarşıda gidiyorum ← {çarşıya}.' },
+  { de: 'Akkusativ beim unbestimmten Objekt / fehlender Akkusativ beim bestimmten: kahveyi içmeyiz → {kahve içmeyiz}, Sanin aradım → {Seni aradım}.', ar: 'المفعول به المعرّف والنكرة: kahveyi içmeyiz ← {kahve içmeyiz}، Sanin aradım ← {Seni aradım}.' },
+  { de: 'Aorist-Verneinung: içmirim → {içmem}, çalışmızır → {çalışmaz}, okurmaz → {okumaz}.', ar: 'نفي الزمن الواسع: içmirim ← {içmem}، çalışmızır ← {çalışmaz}، okurmaz ← {okumaz}.' },
+  { de: '-an vs. -dik: Beğenen arabayı → {Beğendiğin arabayı}, Gelden öğrenci → {Gelen öğrenci}.', ar: '-an مقابل -dik: Beğenen arabayı ← {Beğendiğin arabayı}، Gelden öğrenci ← {Gelen öğrenci}.' },
+  { de: '„obwohl“: evdeymiş rağmen → {evde olmasına rağmen}.', ar: '«رغم أنّ»: evdeymiş rağmen ← {evde olmasına rağmen}.' },
+  { de: 'Können verneint: yazamayoruz → {yazamıyoruz}, gedemeyorum → {gidemiyorum}.', ar: 'نفي الاستطاعة: yazamayoruz ← {yazamıyoruz}، gedemeyorum ← {gidemiyorum}.' },
+  { de: 'Passiv-Subjekt ohne Akkusativ: mektubu gönderilmedi → {mektup gönderilmedi}.', ar: 'نائب الفاعل بدون لاحقة: mektubu gönderilmedi ← {mektup gönderilmedi}.' },
+  { de: 'hazırlanmak braucht Dativ: sınav hazırlanıyorum → {sınava hazırlanıyorum}.', ar: 'hazırlanmak تحتاج حالة الاتجاه: sınav hazırlanıyorum ← {sınava hazırlanıyorum}.' },
+  { de: 'Pronomen-Formen: seninen → {senin / seninle}, bunula → {bununla}.', ar: 'صيغ الضمائر: seninen ← {senin / seninle}، bunula ← {bununla}.' },
+  { de: 'Vergangenheit: Personen-Endung kommt bei Verben NACH -dı (geldiler), bei Nomen -lar VOR -dı (yoklardı).', ar: 'الماضي: مع الأفعال تأتي لاحقة الضمير بعد -dı (geldiler)، ومع الأسماء -lar قبل -dı (yoklardı).' },
+];
+---
+
+<Layout title="Meine Fehler · Türkçe" active="hatalar">
+  <span class="eyebrow">Hatalar</span>
+  <h1><T de="Meine Fehler – meine Lehrer" ar="أخطائي – معلّميّ" /></h1>
+  <p class="muted"><T de={`Alle ${ms.length} Fehler aus deinem Gemini-Chat (4 Monate, 389 Nachrichten) – sortiert nach Lektion. Dazu kommen automatisch alle Fehler, die du in der App machst.`} ar={`كل الأخطاء الـ ${ms.length} من محادثتك مع Gemini (٤ أشهر، ٣٨٩ رسالة) – مرتبة حسب الدرس. وتُضاف تلقائياً كل أخطائك في التطبيق.`} /></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px">
+    <a class="btn primary" href={`${base}pratik/?mode=mistakes`}>🩹 <T de="Fehler-Training starten" ar="ابدأ تدريب الأخطاء" /></a>
+  </div>
+
+  <section class="card" style="margin-top:18px">
+    <h2>🧭 <T de="Deine 12 typischen Fehlermuster" ar="أنماط أخطائك الاثنا عشر" /></h2>
+    <p class="muted tiny"><T de="Zusammengefasst aus deinem Gemini-Abschlussbericht („Recurring Pitfalls“) und allen Korrekturen." ar="ملخّص من تقرير Gemini الختامي وكل التصحيحات." /></p>
+    {
+      pitfalls.map((p, i) => (
+        <div class="pitfall">
+          <span class="n">{i + 1}</span>
+          <div>
+            <T de={p.de} ar={p.ar} />
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="card" style="margin-top:16px" id="own-wrap">
+    <h2>📱 <T de="Fehler aus der App" ar="أخطاء من التطبيق" /> <span class="badge" id="own-n">0</span></h2>
+    <p class="muted" id="own-empty"><T de="Noch keine – sobald du übst, sammelt die App hier, was noch nicht sitzt. Richtig beantwortete Fehler verschwinden wieder." ar="لا شيء بعد – عندما تتدرب يجمع التطبيق هنا ما لم تتقنه بعد. الأخطاء التي تجيب عليها بشكل صحيح تختفي." /></p>
+    <div class="grid grid-2" id="own"></div>
+  </section>
+
+  <div class="section-title"><h2>💬 <T de="Aus deinem Gemini-Chat" ar="من محادثتك مع Gemini" /></h2></div>
+  {
+    byLesson.map(({ l, items }) => (
+      <section style="margin-bottom:18px">
+        <h3>
+          <a href={`${base}ders/${l.id}/`} style="text-decoration:none">
+            {l.icon} <T de={l.title.de} ar={l.title.ar} /> <span class={`badge lvl lvl-${l.level}`}>{l.level}</span>
+          </a>
+        </h3>
+        <div class="grid grid-2">
+          {items.map((m) => (
+            <div class="mist">
+              <bdi lang="tr" dir="ltr" class="tr w">
+                {m.w}
+              </bdi>
+              <span class="tr-wrap">
+                <bdi lang="tr" dir="ltr" class="tr r">
+                  ✓ {m.a[0]}
+                </bdi>
+                <button type="button" class="speak" data-speak={m.a[0]} aria-label="Anhören">
+                  🔊
+                </button>
+              </span>
+              {m.why && (
+                <span class="why muted">
+                  <span class="l-de" set:html={fmt(m.why.de)} />
+                  <span class="l-ar" dir="rtl" set:html={fmt(m.why.ar)} />
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+
+  <script>
+    import { load, clearMistake } from '../scripts/store';
+    import { h, trSpan, speak } from '../scripts/ui';
+    const render = () => {
+      const ms = Object.values(load().mistakes).sort((a, b) => b.n - a.n || b.ts - a.ts);
+      const box = document.getElementById('own')!;
+      box.innerHTML = '';
+      document.getElementById('own-n')!.textContent = String(ms.length);
+      document.getElementById('own-empty')!.hidden = ms.length > 0;
+      for (const m of ms.slice(0, 60)) {
+        box.append(
+          h('div', { class: 'mist' },
+            h('span', { class: 'tiny' }, m.prompt),
+            m.given ? h('bdi', { lang: 'tr', dir: 'ltr', class: 'tr w' }, m.given) : null,
+            h('span', { class: 'tr-wrap' }, trSpan('✓ ' + m.answer, 'r'), h('button', { type: 'button', class: 'speak', onclick: () => speak(m.answer) }, '🔊'),
+              h('button', { type: 'button', class: 'btn ghost sm', title: 'Entfernen', onclick: () => clearMistake(m.answer) }, '✕')),
+            h('span', { class: 'tiny' }, `× ${m.n}`),
+          ),
+        );
+      }
+    };
+    render();
+    window.addEventListener('store', render);
+  </script>
+</Layout>

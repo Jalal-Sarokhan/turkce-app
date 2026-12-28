@@ -1,0 +1,140 @@
+---
+import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+import { levels, lessons } from '../data';
+const counts = Object.fromEntries(levels.map((l) => [l.id, lessons.filter((x) => x.level === l.id).length]));
+---
+
+<Layout title="Prüfung · Türkçe" active="sinav">
+  <div class="no-print">
+    <span class="eyebrow">Sınav</span>
+    <h1><T de="Niveau-Prüfung & Zertifikat" ar="امتحان المستوى والشهادة" /></h1>
+    <p class="muted"><T de="20 Aufgaben pro Niveau: Hören, Grammatik, Wortschatz und deine typischen Fehler. Ab 70 % bekommst du ein Zertifikat zum Ausdrucken – mit deinen echten Ergebnissen." ar="٢٠ سؤالاً لكل مستوى: استماع وقواعد ومفردات وأخطاؤك المعتادة. من ٧٠٪ تحصل على شهادة للطباعة – بنتائجك الحقيقية." /></p>
+
+    <div class="grid grid-3" style="margin-top:16px">
+      {
+        levels.map((lv) => (
+          <div class="card" style={`--lc:${lv.color};border-top:5px solid ${lv.color}`}>
+            <span class={`badge lvl lvl-${lv.id}`}>{lv.id}</span>
+            <h2 style="margin-top:10px">
+              <T de={lv.title.de} ar={lv.title.ar} />
+            </h2>
+            <p class="muted tiny">
+              {counts[lv.id]} <T de="Lektionen" ar="دروس" /> · <T de={lv.desc.de} ar={lv.desc.ar} />
+            </p>
+            <p data-result={lv.id} class="tiny" />
+            <button class="btn primary wide" data-test={lv.id}>
+              ▶ <T de="Prüfung starten" ar="ابدأ الامتحان" />
+            </button>
+            <button class="btn ghost wide sm" data-cert={lv.id} hidden style="margin-top:6px">
+              🎓 <T de="Zertifikat anzeigen" ar="عرض الشهادة" />
+            </button>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div id="cert-area" hidden>
+    <div class="cert" id="cert">
+      <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="#0b6b66" />
+        <circle cx="60" cy="60" r="47" fill="none" stroke="#ffd77a" stroke-width="2" stroke-dasharray="3 4" />
+        <path d="M60 22l8 19 19-7-7 19 19 8-19 8 7 19-19-7-8 19-8-19-19 7 7-19-19-8 19-8-7-19 19 7z" fill="#ffd77a" />
+        <text x="60" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#0b6b66" id="seal-lv">A1</text>
+      </svg>
+      <p style="letter-spacing:.3em;text-transform:uppercase;color:#c98a12;font-weight:700">Türkçe · Başarı Belgesi</p>
+      <h2 id="cert-title">Türkçe A1 Seviyesi</h2>
+      <p>Bu belge</p>
+      <div class="name" id="cert-name">Jalal Sarokhan</div>
+      <p id="cert-text"></p>
+      <div class="scores" id="cert-scores"></div>
+      <p id="cert-date" style="margin-top:2%"></p>
+    </div>
+    <div class="no-print" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn primary" onclick="window.print()">🖨️ <T de="Drucken / als PDF speichern" ar="طباعة / حفظ PDF" /></button>
+      <button class="btn" id="cert-close">✕ <T de="Schließen" ar="إغلاق" /></button>
+    </div>
+  </div>
+
+  <script>
+    import { getData } from '../scripts/data';
+    import { drillItem, exampleItems, vocabItems, openSession } from '../scripts/session';
+    import { generate, type Item } from '../scripts/generators';
+    import { load, update, today } from '../scripts/store';
+    import { shuffle, h } from '../scripts/ui';
+
+    const cat = (it: Item) => (it.k === 'listen' || it.k === 'order' ? 'hören' : it.key?.startsWith('v:') ? 'wort' : 'gram');
+
+    async function build(level: string): Promise<Item[]> {
+      const { lessons, vocab } = await getData();
+      const ls = lessons.filter((l) => l.level === level);
+      const pool = vocab.map(({ tr, de, ar }) => ({ tr, de, ar }));
+      const drills = shuffle(ls.flatMap((l) => l.drills.map((d) => drillItem(d, l.id)))).slice(0, 8);
+      const listen = shuffle(ls.flatMap((l) => exampleItems(l))).slice(0, 4);
+      const words = shuffle(ls.flatMap((l) => vocabItems(l, pool))).slice(0, 4);
+      const gens = shuffle(ls.flatMap((l) => l.gen || []));
+      const gen = Array.from({ length: 4 }, (_, i) => generate(gens[i % Math.max(1, gens.length)] || 'numbers'));
+      return shuffle([...drills, ...listen, ...words, ...gen]).slice(0, 20);
+    }
+
+    const showResults = () => {
+      const s = load();
+      document.querySelectorAll<HTMLElement>('[data-result]').forEach((el) => {
+        const r = s.tests[el.dataset.result!];
+        el.textContent = r ? `${r.score >= 70 ? '🎓' : '📈'} ${r.score}% · ${r.date}` : '';
+        (document.querySelector(`[data-cert="${el.dataset.result}"]`) as HTMLElement).hidden = !(r && r.score >= 70);
+      });
+    };
+    showResults();
+    window.addEventListener('store', showResults);
+
+    const LV_TXT: Record<string, string> = { A1: 'Başlangıç (A1)', A2: 'Temel (A2)', B1: 'Orta (B1)' };
+    function showCert(level: string, parts?: Record<string, [number, number]>) {
+      const s = load();
+      const r = s.tests[level];
+      if (!r) return;
+      document.getElementById('seal-lv')!.textContent = level;
+      document.getElementById('cert-title')!.textContent = `Türkçe ${level} Seviyesi`;
+      document.getElementById('cert-name')!.textContent = s.settings.name || 'Jalal Sarokhan';
+      document.getElementById('cert-text')!.textContent = `kişisinin Türkçe ${LV_TXT[level]} seviye sınavını %${r.score} başarıyla tamamladığını belgeler.`;
+      document.getElementById('cert-date')!.textContent = `Tarih: ${new Date(r.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+      const sc = document.getElementById('cert-scores')!;
+      sc.innerHTML = '';
+      const names: Record<string, string> = { hören: 'Dinleme', gram: 'Dilbilgisi', wort: 'Kelime' };
+      const p = parts || (JSON.parse(localStorage.getItem('turkce:cert:' + level) || 'null') as Record<string, [number, number]> | null) || {};
+      for (const [k, [ok, n]] of Object.entries(p)) if (n) sc.append(h('div', {}, h('b', {}, `${ok}/${n}`), names[k]));
+      sc.append(h('div', {}, h('b', {}, `%${r.score}`), 'Toplam'));
+      document.getElementById('cert-area')!.hidden = false;
+      document.getElementById('cert-area')!.scrollIntoView({ behavior: 'smooth' });
+    }
+    document.getElementById('cert-close')!.addEventListener('click', () => (document.getElementById('cert-area')!.hidden = true));
+    document.querySelectorAll<HTMLElement>('[data-cert]').forEach((b) => b.addEventListener('click', () => showCert(b.dataset.cert!)));
+
+    document.querySelectorAll<HTMLElement>('[data-test]').forEach((b) =>
+      b.addEventListener('click', async () => {
+        const level = b.dataset.test!;
+        openSession(await build(level), {
+          test: true,
+          again: () => build(level),
+          onDone: ({ pct, log }) => {
+            const parts: Record<string, [number, number]> = { hören: [0, 0], gram: [0, 0], wort: [0, 0] };
+            for (const { item, ok } of log) {
+              const c = cat(item);
+              parts[c][1]++;
+              if (ok) parts[c][0]++;
+            }
+            update((s) => {
+              const prev = s.tests[level];
+              if (!prev || pct >= prev.score) {
+                s.tests[level] = { score: pct, date: today(), total: log.length };
+                try { localStorage.setItem('turkce:cert:' + level, JSON.stringify(parts)); } catch {}
+              }
+            });
+            if (pct >= 70) setTimeout(() => { document.querySelector('dialog.session-dialog')?.dispatchEvent(new Event('cancel')); showCert(level, parts); }, 2600);
+          },
+        });
+      }),
+    );
+  </script>
+</Layout>

@@ -1,0 +1,15 @@
+---
+/** Zweisprachiger Text: zeigt je nach gewählter Sprache Deutsch oder Arabisch. {…} hebt Türkisch hervor. */
+interface Props {
+  de: string;
+  ar: string;
+  tag?: string;
+  class?: string;
+}
+const { de, ar, tag = 'span', class: cls = '' } = Astro.props;
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+const fmt = (s: string) => esc(s).replace(/\{([^}]*)\}/g, '<bdi lang="tr" dir="ltr" class="tr"><mark class="sx">$1</mark></bdi>');
+const Tag = tag as any;
+---
+
+<Tag class={`l-de ${cls}`} lang="de" set:html={fmt(de)} /><Tag class={`l-ar ${cls}`} lang="ar" dir="rtl" set:html={fmt(ar)} />

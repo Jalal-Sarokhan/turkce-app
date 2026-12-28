@@ -1,0 +1,28 @@
+{
+  "name": "turkce-app",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Türkçe – persönliche Türkisch-Lern-App (A1 → B1) aus eigenen Notizen und Gemini-Übungen",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/validate.mjs && astro build",
+    "preview": "astro preview",
+    "check": "node scripts/validate.mjs",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/ibm-plex-sans-arabic": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^5.18.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}

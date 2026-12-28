@@ -1,0 +1,163 @@
+---
+import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+import * as G from '../lib/turkish.js';
+
+const P = G.PERSONS;
+const verbs = ['gelmek', 'yapmak', 'okumak', 'görmek'];
+const tenses = G.TENSES.filter((t) => t.id !== 'gereklilik');
+const cases = [
+  ['acc', '-(y)ı/i/u/ü', 'Akkusativ', 'المفعول به'],
+  ['dat', '-(y)a/e', 'Dativ: wohin', 'الاتجاه: إلى'],
+  ['loc', '-da/de/ta/te', 'Lokativ: wo', 'المكان: في'],
+  ['abl', '-dan/den/tan/ten', 'Ablativ: woher', 'الابتداء: من'],
+  ['gen', '-(n)ın/in/un/ün', 'Genitiv', 'الإضافة'],
+  ['ins', '-(y)la/le', 'mit', 'مع / بـ'],
+] as const;
+const nouns = ['ev', 'okul', 'araba', 'kitap', 'göz'];
+---
+
+<Layout title="Spickzettel · Türkçe" active="ozet">
+  <span class="eyebrow">Özet</span>
+  <h1><T de="Spickzettel – alles auf einen Blick" ar="الملخص – كل شيء بنظرة واحدة" /></h1>
+  <p class="muted no-print"><T de="Alle Tabellen werden von der Grammatik-Engine erzeugt. Tipp: Drucken (Strg + P) ergibt ein kompaktes Lernblatt." ar="كل الجداول يولّدها محرك القواعد. نصيحة: اطبع (Ctrl + P) لتحصل على ورقة دراسة مختصرة." /> <button class="btn sm" onclick="window.print()">🖨️</button></p>
+
+  <section class="card lsec">
+    <h2><T de="Lautregeln" ar="قواعد الأصوات" /></h2>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Regel</th><th>Inhalt</th><th>Örnek</th></tr></thead>
+        <tbody>
+          <tr><td>2er-Harmonie</td><td>a ı o u → <b>a</b> · e i ö ü → <b>e</b></td><td lang="tr">kitap<mark class="sx">lar</mark>, ev<mark class="sx">ler</mark></td></tr>
+          <tr><td>4er-Harmonie</td><td>a ı → <b>ı</b> · e i → <b>i</b> · o u → <b>u</b> · ö ü → <b>ü</b></td><td lang="tr">kız<mark class="sx">ım</mark>, ev<mark class="sx">im</mark>, okul<mark class="sx">um</mark>, göz<mark class="sx">üm</mark></td></tr>
+          <tr><td>Fıstıkçı Şahap</td><td>nach f s t k ç ş h p: d → <b>t</b>, c → <b>ç</b></td><td lang="tr">raf<mark class="sx">ta</mark>, iş<mark class="sx">çi</mark>, yap<mark class="sx">tı</mark></td></tr>
+          <tr><td>Ketchup (Kaçtı)</td><td>p ç t k → <b>b c d ğ</b> vor Vokal (nk → ng)</td><td lang="tr">kita<mark class="sx">b</mark>ı, ağa<mark class="sx">c</mark>a, çocu<mark class="sx">ğ</mark>u, ren<mark class="sx">g</mark>i</td></tr>
+          <tr><td>Puffer</td><td>y · n · s zwischen zwei Vokalen</td><td lang="tr">araba<mark class="sx">y</mark>a, araba<mark class="sx">n</mark>ın, kedi<mark class="sx">s</mark>i</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card lsec">
+    <h2><T de="Fälle" ar="الحالات" /></h2>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Hâl</th><th>Endung</th>{nouns.map((n) => <th lang="tr">{n}</th>)}</tr></thead>
+        <tbody>
+          <tr><td>Çoğul</td><td>-lar/-ler</td>{nouns.map((n) => <td lang="tr">{G.decline(n, 'pl')}</td>)}</tr>
+          {cases.map(([k, e, de, ar]) => (
+            <tr>
+              <td><T de={de} ar={ar} /></td>
+              <td lang="tr">{e}</td>
+              {nouns.map((n) => <td lang="tr">{G.decline(n, k)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card lsec">
+    <h2><T de="Pronomen" ar="الضمائر" /></h2>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th></th><th>„sein“</th><th>Possessiv</th><th>Akk.</th><th>Dat.</th><th>Lok.</th><th>Abl.</th><th>mit</th></tr></thead>
+        <tbody>
+          {P.map((p, i) => (
+            <tr lang="tr">
+              <td>{p}</td>
+              <td>öğrenci{['yim', 'sin', '', 'yiz', 'siniz', 'ler'][i]}</td>
+              <td>{['benim', 'senin', 'onun', 'bizim', 'sizin', 'onların'][i]} {G.possess('kitap', i as 0)}</td>
+              <td>{['beni', 'seni', 'onu', 'bizi', 'sizi', 'onları'][i]}</td>
+              <td>{['bana', 'sana', 'ona', 'bize', 'size', 'onlara'][i]}</td>
+              <td>{['bende', 'sende', 'onda', 'bizde', 'sizde', 'onlarda'][i]}</td>
+              <td>{['benden', 'senden', 'ondan', 'bizden', 'sizden', 'onlardan'][i]}</td>
+              <td>{['benimle', 'seninle', 'onunla', 'bizimle', 'sizinle', 'onlarla'][i]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {
+    verbs.map((v) => (
+      <section class="card lsec">
+        <h2 lang="tr">{v}</h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th />
+                {tenses.map((tn) => (
+                  <th>
+                    <T de={tn.de} ar={tn.ar} />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {P.map((p, i) => (
+                <tr lang="tr">
+                  <td>{p}</td>
+                  {tenses.map((tn) => (
+                    <td>{G.conjugate(v, tn.id as any, i) || '—'}</td>
+                  ))}
+                </tr>
+              ))}
+              <tr lang="tr" style="background:var(--surface-2)">
+                <td>−</td>
+                {tenses.map((tn) => (
+                  <td>{G.conjugate(v, tn.id as any, tn.id === 'emir' ? 1 : 0, 'neg')}</td>
+                ))}
+              </tr>
+              <tr lang="tr" style="background:var(--surface-2)">
+                <td>?</td>
+                {tenses.map((tn) => (
+                  <td>{tn.id === 'emir' || tn.id === 'makta' ? '—' : G.conjugate(v, tn.id as any, 1, 'q')}</td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tiny" lang="tr">
+          -an: {G.participleAn(v)} · -dik: {G.participleDik(v, 0)} · -erek: {G.converbErek(v)} · -ip: {G.converbIp(v)} · -madan: {G.converbMadan(v)} · ettirgen: {G.causative(v)} · edilgen: {G.passive(v)}
+        </p>
+      </section>
+    ))
+  }
+
+  <section class="card lsec">
+    <h2><T de="Zahlen & Uhrzeit" ar="الأرقام والساعة" /></h2>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <tbody lang="tr">
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 1000].map((n, i, a) =>
+            i % 5 === 0 ? (
+              <tr>
+                {a.slice(i, i + 5).map((m) => (
+                  <td>
+                    <b>{m}</b> {G.numberToTurkish(m)} · <span class="muted">{G.ordinal(m)}</span>
+                  </td>
+                ))}
+              </tr>
+            ) : null,
+          )}
+        </tbody>
+      </table>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <tbody lang="tr">
+          {[[3, 0], [3, 30], [4, 15], [4, 45], [4, 52], [6, 10]].map(([hh, mm]) => (
+            <tr>
+              <td>{hh}:{String(mm).padStart(2, '0')}</td>
+              <td>{G.timeToTurkish(hh, mm, 'kac')}</td>
+              <td>{G.timeToTurkish(hh, mm, 'kacta')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Layout>

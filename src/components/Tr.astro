@@ -1,0 +1,17 @@
+---
+/** Türkischer Text mit Hervorhebung {…} und optionalem Vorlese-Button */
+interface Props {
+  text: string;
+  speak?: boolean;
+  class?: string;
+}
+const { text, speak = true, class: cls = '' } = Astro.props;
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+const html = esc(text).replace(/\{([^}]*)\}/g, '<mark class="sx">$1</mark>');
+const plain = text.replace(/[{}]/g, '');
+---
+
+<span class={`tr-wrap ${cls}`}>
+  <bdi lang="tr" dir="ltr" class="tr" set:html={html} />
+  {speak && <button type="button" class="speak" data-speak={plain} aria-label={`Anhören: ${plain}`}>🔊</button>}
+</span>
