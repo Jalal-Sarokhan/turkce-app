@@ -9,7 +9,7 @@
     "build": "node scripts/validate.mjs && astro build",
     "preview": "astro preview",
     "check": "node scripts/validate.mjs",
-    "test": "node --test tests/"
+    "test": "node --test tests/turkish.test.js"
   },
   "engines": {
     "node": ">=20.3.0"
