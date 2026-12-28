@@ -316,8 +316,61 @@ function voiceItem(kind: 'causative' | 'passive'): Item {
   });
 }
 
+const LI_NOUNS: [string, string, string, string, string][] = [
+  ['şeker', 'mit Zucker', 'مع سكر', 'ohne Zucker', 'بدون سكر'],
+  ['tuz', 'salzig', 'مالح', 'ungesalzen', 'بدون ملح'],
+  ['balkon', 'mit Balkon', 'ببلكون', 'ohne Balkon', 'بدون بلكون'],
+  ['eşya', 'möbliert', 'مفروش', 'unmöbliert', 'غير مفروش'],
+  ['iş', 'beschäftigt (mit Arbeit)', 'مشغول', 'arbeitslos', 'عاطل'],
+  ['su', 'wässrig, saftig', 'فيه ماء', 'ohne Wasser', 'بدون ماء'],
+  ['akıl', 'klug', 'ذكي', 'dumm', 'غبي'],
+  ['para', 'kostenpflichtig', 'مدفوع', 'kostenlos', 'مجاني'],
+  ['renk', 'bunt', 'ملوّن', 'farblos', 'بلا لون'],
+  ['bahçe', 'mit Garten', 'بحديقة', 'ohne Garten', 'بدون حديقة'],
+  ['gözlük', 'mit Brille', 'بنظارة', 'ohne Brille', 'بدون نظارة'],
+  ['süt', 'mit Milch', 'بالحليب', 'ohne Milch', 'بدون حليب'],
+  ['şans', 'glücklich (hat Glück)', 'محظوظ', 'glücklos', 'سيئ الحظ'],
+  ['ev', 'verheiratet', 'متزوج', 'obdachlos', 'بلا مأوى'],
+];
+
+function sifatItem(): Item {
+  const [n, deW, arW, deWo, arWo] = pick(LI_NOUNS);
+  const without = Math.random() < 0.5;
+  const c = G.adjLi(n, without);
+  return choiceFrom(c, [...variants(c), G.adjLi(n, !without), n + (without ? 'li' : 'sız')], {
+    prompt: { de: `${n} → „${without ? deWo : deW}“`, ar: `${n} ← «${without ? arWo : arW}»` },
+    show: n,
+    speak: c,
+    key: 'gen:sifat',
+  });
+}
+
+function lazimItem(): Item {
+  const [inf, de, ar] = pick(VERBS.filter((v) => !v[0].includes(' ')));
+  const p = rnd(6);
+  const neg = Math.random() < 0.25;
+  const c = G.lazim(inf, p, neg);
+  const prompt: Txt = {
+    de: `„${P_DE[p]} muss ${neg ? 'nicht ' : ''}… (${de})“ → ${POSS[p]} … lazım`,
+    ar: `«يجب ${neg ? 'ألّا ' : 'أن '}… ${P_AR[p]} (${ar})» ← ${POSS[p]} … lazım`,
+  };
+  if (Math.random() < 0.4) return { k: 'type', prompt, show: `${POSS[p]} + ${inf} + lazım`, accept: [c, `${POSS[p]} ${c}`], speak: `${POSS[p]} ${c}`, key: 'gen:lazim' };
+  const stem = G.stemOf(inf);
+  const word = c.split(' ')[0];
+  const rest = word.slice(stem.length + 2);
+  const wrongVowel = `${stem}m${G.h2(stem) === 'a' ? 'e' : 'a'}${rest.replace(/[ıi]/g, (x) => (x === 'ı' ? 'i' : 'ı'))} lazım`;
+  return choiceFrom(c, [wrongVowel, G.lazim(inf, (p + 1) % 6, neg), G.lazim(inf, (p + 3) % 6, neg), `${inf} lazım`], {
+    prompt,
+    show: `${POSS[p]} + ${inf}`,
+    speak: `${POSS[p]} ${c}`,
+    key: 'gen:lazim',
+  });
+}
+
 export function generate(gen: string): Item {
   switch (gen) {
+    case 'sifat': return sifatItem();
+    case 'lazim': return lazimItem();
     case 'numbers': return numberItem();
     case 'ordinal': return ordinalItem();
     case 'clock': return clockItem();
@@ -378,4 +431,6 @@ export const GEN_LABELS: Record<string, Txt> = {
   converb: { de: '-erek / -ip / -madan', ar: '-erek / -ip / -madan' },
   causative: { de: 'Kausativ', ar: 'السببي' },
   passive: { de: 'Passiv', ar: 'المجهول' },
+  sifat: { de: '-li / -siz (mit / ohne)', ar: '-li / -siz (ذو / بدون)' },
+  lazim: { de: 'müssen: -mesi lazım', ar: 'الوجوب: -mesi lazım' },
 };

@@ -17,8 +17,8 @@ const order = lessons.map((l) => l.id);
         <h1><bdi lang="tr" dir="ltr"><span data-bind="greet">Merhaba</span>, <span data-bind="name">Jalal</span>!</bdi> 👋</h1>
         <p>
           <T
-            de="Deine eigene Türkisch-App – gebaut aus deinem Notizbuch und deinen Gemini-Übungen. Von den Buchstaben bis zu Passiv und Kausativ, mit deinen echten Fehlern zum Üben."
-            ar="تطبيقك الخاص لتعلّم التركية – مبني من دفترك وتمارينك مع Gemini. من الحروف حتى المبني للمجهول والسببي، مع أخطائك الحقيقية للتدريب."
+            de="Deine eigene Türkisch-App – von den Buchstaben bis zu Passiv und Kausativ, mit Erklärungen, Aussprache und unbegrenzten Übungen."
+            ar="تطبيقك الخاص لتعلّم التركية – من الحروف حتى المبني للمجهول والسببي، مع الشرح والنطق وتمارين بلا حدود."
           />
         </p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
@@ -42,7 +42,7 @@ const order = lessons.map((l) => l.id);
     <div class="stat"><b>{st.lessons}</b><span><T de="Lektionen A1 → B1" ar="درساً من A1 إلى B1" /></span></div>
     <div class="stat"><b>{st.vocab}</b><span><T de="Vokabeln mit DE + AR" ar="كلمة مع الألمانية والعربية" /></span></div>
     <div class="stat"><b>{st.examples}</b><span><T de="Beispielsätze mit Audio" ar="جملة مثال مع الصوت" /></span></div>
-    <div class="stat"><b>{st.mistakes}</b><span><T de="deiner echten Fehler" ar="من أخطائك الحقيقية" /></span></div>
+    <div class="stat"><b>{st.mistakes}</b><span><T de="Korrektur-Übungen" ar="تمرين تصحيح" /></span></div>
   </div>
 
   <div class="section-title" id="pfad">
@@ -50,7 +50,7 @@ const order = lessons.map((l) => l.id);
     <span class="muted tiny"><span data-bind="done">0</span>/{lessons.length} <T de="abgeschlossen" ar="مكتمل" /></span>
   </div>
   <p class="muted" style="margin-top:-6px">
-    <T de="Die Reihenfolge folgt deinem Notizbuch. Eine Lektion gilt ab 80 % als gemeistert." ar="الترتيب يتبع دفترك. يُعتبر الدرس مُتقناً من ٨٠٪." />
+    <T de="Schritt für Schritt von A1 bis B1. Eine Lektion gilt ab 80 % als gemeistert." ar="خطوة بخطوة من A1 إلى B1. يُعتبر الدرس مُتقناً من ٨٠٪." />
   </p>
 
   {

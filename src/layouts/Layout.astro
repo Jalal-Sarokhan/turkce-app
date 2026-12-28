@@ -8,7 +8,7 @@ interface Props {
   description?: string;
   active?: string;
 }
-const { title, description = 'Deine persönliche Türkisch-App: A1 bis B1 – aus deinem Notizbuch und deinen Gemini-Übungen. Offline, kostenlos, ohne Konto.', active = '' } = Astro.props;
+const { title, description = 'Deine persönliche Türkisch-App von A1 bis B1 – mit Erklärungen auf Deutsch und Arabisch. Offline, kostenlos, ohne Konto.', active = '' } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const u = (p: string) => base + p.replace(/^\//, '');
 
@@ -73,7 +73,7 @@ const mobile = ['home', 'pratik', 'kelimeler', 'hatalar'];
           }
         </nav>
         <div class="side-foot">
-          <p class="tiny"><T de="Gemacht aus deinem Notizbuch & 389 Gemini-Dialogen." ar="صُنع من دفترك و٣٨٩ محادثة مع Gemini." /></p>
+          <p class="tiny"><T de="Türkisch von A1 bis B1 – Deutsch & Arabisch." ar="التركية من A1 إلى B1 – بالألمانية والعربية." /></p>
         </div>
       </aside>
 

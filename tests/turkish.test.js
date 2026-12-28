@@ -313,3 +313,21 @@ test('Antwortbewertung', () => {
   eq(T.grade('Ben öğretmenim', ['Ben öğrenciyim']), 'wrong');
   eq(T.grade('İSTANBUL', ['istanbul']), 'ok');
 });
+
+test('-li/-siz und lazım', () => {
+  eq(T.adjLi('şeker'), 'şekerli');
+  eq(T.adjLi('şeker', true), 'şekersiz');
+  eq(T.adjLi('tuz'), 'tuzlu');
+  eq(T.adjLi('tuz', true), 'tuzsuz');
+  eq(T.adjLi('göz'), 'gözlü');
+  eq(T.adjLi('eşya'), 'eşyalı');
+  eq(T.adjLi('iş', true), 'işsiz');
+  eq(T.adjLi('su', true), 'susuz');
+  eq(T.lazim('gitmek', 0), 'gitmem lazım');
+  eq(T.lazim('gelmek', 2), 'gelmesi lazım');
+  eq(T.lazim('çalışmak', 1), 'çalışman lazım');
+  eq(T.lazim('okumak', 3), 'okumamız lazım');
+  eq(T.lazim('gitmek', 4), 'gitmeniz lazım');
+  eq(T.lazim('gelmek', 5), 'gelmeleri lazım');
+  eq(T.lazim('gitmek', 0, true), 'gitmemem lazım');
+});

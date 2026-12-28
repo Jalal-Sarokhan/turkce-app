@@ -64,7 +64,9 @@ export type Gen =
   | 'converb'
   | 'causative'
   | 'passive'
-  | 'copula-past';
+  | 'copula-past'
+  | 'sifat'
+  | 'lazim';
 
 export type Level = 'A1' | 'A2' | 'B1';
 
@@ -74,8 +76,8 @@ export interface Lesson {
   icon: string;
   title: { tr: string; de: string; ar: string };
   summary: Txt;
-  /** Woher der Inhalt stammt (Notizbuch / Gemini-Chat) */
-  source: Txt;
+  /** optionaler Quellenhinweis (wird nicht angezeigt) */
+  source?: Txt;
   sections: Section[];
   vocab: Vocab[];
   drills: Drill[];

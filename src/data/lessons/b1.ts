@@ -1,7 +1,5 @@
 import { T, ex, v, type Lesson } from '../types';
 
-const NB = (de: string, ar: string) => T(`Dein Notizbuch: ${de}`, `دفترك: ${ar}`);
-
 export const b1: Lesson[] = [
   // ------------------------------------------------------------------
   {
@@ -10,7 +8,6 @@ export const b1: Lesson[] = [
     icon: '💪',
     title: { tr: 'Yeterlik fiili -ebil', de: 'Können: -ebil / -eme', ar: 'الاستطاعة: -ebil / -eme' },
     summary: T('gelebilirim, yapamazsın, gidebildik mi? gelmeyebilirim.', 'gelebilirim و yapamazsın و gidebildik mi؟ و gelmeyebilirim.'),
-    source: NB('„Yeterlik – الاستطاعة“ (gelebilirim, yazabileceksiniz, gidebildik, gelemem, yapamazsın …) + Gemini-Drills', '«Yeterlik – الاستطاعة» + تمارين Gemini'),
     sections: [
       {
         h: T('Positiv: Stamm + (y)abil / (y)ebil + Zeit', 'الإثبات: الجذر + (y)abil / (y)ebil + الزمن'),
@@ -52,7 +49,7 @@ export const b1: Lesson[] = [
           ex('O bugün okula git{meyebilir}.', 'Vielleicht geht er heute nicht zur Schule.', 'ربما لا يذهب إلى المدرسة اليوم.'),
           ex('Bugün kısa boylu bir adamla konuş{amayabilirim}.', 'Vielleicht kann ich heute nicht mit einem kleinen Mann sprechen.', 'ربما لا أستطيع التكلم اليوم مع رجل قصير.'),
         ],
-        tip: T('Deine Fehler: „yazamayoruz“ → {yazamıyoruz}, „gedemeyorum“ → {gidemiyorum}, „konuşamazıyor“ → {konuşamıyor}, „halletemizsiniz“ → {halledemediniz}, „bulamabilecekim“ → {bulamayacağım}.', 'أخطاؤك: «yazamayoruz» ← {yazamıyoruz}، «gedemeyorum» ← {gidemiyorum}، «konuşamazıyor» ← {konuşamıyor}، «halletemizsiniz» ← {halledemediniz}.'),
+        tip: T('Typische Fehler: „yazamayoruz“ → {yazamıyoruz}, „gedemeyorum“ → {gidemiyorum}, „konuşamazıyor“ → {konuşamıyor}, „halletemizsiniz“ → {halledemediniz}, „bulamabilecekim“ → {bulamayacağım}.', 'أخطاء شائعة: «yazamayoruz» ← {yazamıyoruz}، «gedemeyorum» ← {gidemiyorum}، «konuşamazıyor» ← {konuşamıyor}، «halletemizsiniz» ← {halledemediniz}.'),
       },
     ],
     vocab: [
@@ -76,6 +73,17 @@ export const b1: Lesson[] = [
       { t: 'fix', w: 'O Türkçe akıcılık konuşamazıyor', a: ['O Türkçeyi akıcı konuşamıyor.', 'O akıcı Türkçe konuşamıyor.'] },
       { t: 'fix', w: 'Siz dün Bu sorunu halletemizsiniz mi?', a: ['Siz dün bu sorunu halledemediniz mi?'] },
       { t: 'tr', de: 'Kannst du kurz mit mir sprechen?', ar: 'هل يمكنك التكلم معي قليلاً؟', a: ['Benimle biraz konuşabilir misin?', 'Benle biraz konuşabilir misin?'] },
+      { t: 'mc', q: T('Kannst du mir helfen?', 'هل تستطيع مساعدتي؟'), o: ['Bana yardım edebilir misin?', 'Bana yardım edemez misin?', 'Bana yardım ederebilir misin?'], a: 0 },
+      { t: 'mc', q: T('Ich werde nicht kommen können.', 'لن أستطيع المجيء.'), o: ['Gelemeyeceğim.', 'Gelmeyeceğim.', 'Gelemedim.'], a: 0, why: T('gel-eme-yeceğim: nicht können + Futur', 'gel-eme-yeceğim: عدم الاستطاعة + المستقبل') },
+      { t: 'mc', q: T('Konntest du es finden?', 'هل استطعت أن تجده؟'), o: ['Bulabildin mi?', 'Bulabilir misin?', 'Bulamaz mısın?'], a: 0 },
+      { t: 'mc', q: T('„Ich komme nicht“ (will nicht) vs. „Ich kann nicht kommen“ – welches ist „kann nicht“?', '«لا آتي» مقابل «لا أستطيع أن آتي» – أيّها «لا أستطيع»؟'), o: ['Gelmem.', 'Gelemem.'], a: 1 },
+      { t: 'fill', s: 'Bu kutuyu tek başıma kaldır___.', a: ['amıyorum', 'amam'], de: 'Ich kann diese Kiste nicht allein heben.', ar: 'لا أستطيع رفع هذا الصندوق لوحدي.' },
+      { t: 'fill', s: 'Yarın erken gel___ misin?', a: ['ebilir'], de: 'Kannst du morgen früh kommen?', ar: 'هل تستطيع أن تأتي غداً باكراً؟' },
+      { t: 'fill', s: 'Dün çok yorgundum, ders çalış___.', a: ['amadım'], de: 'Gestern war ich sehr müde, ich konnte nicht lernen.', ar: 'كنت متعباً جداً أمس، لم أستطع الدراسة.' },
+      { t: 'tr', de: 'Wegen des Regens konnten wir nicht hinausgehen.', ar: 'بسبب المطر لم نستطع الخروج.', a: ['Yağmur yüzünden dışarı çıkamadık.', 'Yağmurdan dolayı dışarı çıkamadık.', 'Yağmur yüzünden dışarıya çıkamadık.', 'Yağmur yağdığı için dışarı çıkamadık.'] },
+      { t: 'tr', de: 'Vielleicht kann ich morgen nicht zur Arbeit gehen.', ar: 'ربما لا أستطيع الذهاب إلى العمل غداً.', a: ['Yarın işe gidemeyebilirim.', 'Belki yarın işe gidemem.', 'Yarın belki işe gidemem.', 'Belki yarın işe gidemeyebilirim.'] },
+      { t: 'tr', de: 'Er kann kein Arabisch lesen.', ar: 'لا يستطيع قراءة العربية.', a: ['Arapça okuyamaz.', 'O Arapça okuyamaz.', 'O Arapça okuyamıyor.', 'Arapça okuyamıyor.'] },
+      { t: 'tr', de: 'Kann ich das Fenster öffnen?', ar: 'هل يمكنني أن أفتح النافذة؟', a: ['Pencereyi açabilir miyim?'] },
     ],
     gen: ['yeterlik'],
   },
@@ -87,7 +95,6 @@ export const b1: Lesson[] = [
     icon: '🧂',
     title: { tr: 'Sıfatlaştırma -lı / -sız', de: 'Adjektive: mit -li, ohne -siz', ar: 'الصفات: ذو -lı، بدون -sız' },
     summary: T('şekerli / şekersiz, mavi gözlü, uzun saçlı, evli ≠ bekar.', 'şekerli / şekersiz و mavi gözlü و uzun saçlı و evli ≠ bekar.'),
-    source: NB('„Sıfatlaştırma – الصفات“ (şekerli/şekersiz, tuzlu/tuzsuz, balkonlu, eşyalı, mavi gözlü, kısa boylu …)', '«Sıfatlaştırma – الصفات»'),
     sections: [
       {
         h: T('-lı/-li/-lu/-lü = mit · -sız/-siz/-suz/-süz = ohne', '-lı = ذو / مع · -sız = بدون'),
@@ -118,7 +125,7 @@ export const b1: Lesson[] = [
         tip: T('„bekarlı adam“ gibt es nicht – {bekar} ist schon ein Adjektiv. Für „ehrlich“: {dürüst}.', '«bekarlı adam» غير موجودة – {bekar} صفة أصلاً. «صادق» = {dürüst}.'),
       },
       {
-        h: T('Sätze aus deinen Drills', 'جمل من تمارينك'),
+        h: T('Beispielsätze', 'جمل أمثلة'),
         ex: [
           ex('Bugün benimle gözlüklü kızı görebilir misin?', 'Kannst du heute mit mir das Mädchen mit Brille sehen?', 'هل يمكنك أن ترى معي اليوم الفتاة ذات النظارة؟'),
           ex('Biz bu tuzsuz yemeği yiyemiyoruz.', 'Wir können dieses ungesalzene Essen nicht essen.', 'لا نستطيع أكل هذا الطعام بدون ملح.'),
@@ -149,7 +156,18 @@ export const b1: Lesson[] = [
       { t: 'mc', q: T('mit Balkon', 'ببلكون'), o: ['balkonlı', 'balkonlu', 'balkonli'], a: 1 },
       { t: 'fix', w: 'Dün o bir bekarlı adam konuşamadı', a: ['Dün o bekar bir adamla konuşamadı.'], why: T('bekar ist schon Adjektiv; „mit“ → -la', 'bekar صفة؛ «مع» ← -la') },
       { t: 'tr', de: 'eine Wohnung mit Balkon', ar: 'شقة ببلكون', a: ['balkonlu bir daire', 'balkonlu daire'] },
+      { t: 'mc', q: T('ein Haus mit Garten', 'بيت بحديقة'), o: ['bahçeli bir ev', 'bahçesiz bir ev', 'bahçeci bir ev'], a: 0 },
+      { t: 'mc', q: T('Tee ohne Zucker', 'شاي بدون سكر'), o: ['şekerli çay', 'şekersiz çay', 'şekersüz çay'], a: 1 },
+      { t: 'mc', q: T('arbeitslos', 'عاطل عن العمل'), o: ['işli', 'işsiz', 'işçi'], a: 1 },
+      { t: 'mc', q: T('kostenlos', 'مجاني'), o: ['paralı', 'parasız', 'paracı'], a: 1 },
+      { t: 'fill', s: 'Akıl___ bir çocuk.', a: ['lı'], de: 'ein kluges Kind', ar: 'طفل ذكي.' },
+      { t: 'fill', s: 'Bu çorba çok tuz___, yiyemiyorum.', a: ['lu'], de: 'Diese Suppe ist sehr salzig, ich kann sie nicht essen.', ar: 'هذا الحساء مالح جداً، لا أستطيع أكله.' },
+      { t: 'fill', s: 'Süt___ kahve içer misin?', a: ['lü'], de: 'Trinkst du Kaffee mit Milch?', ar: 'هل تشرب القهوة بالحليب؟' },
+      { t: 'tr', de: 'Ich suche eine möblierte Wohnung mit Balkon.', ar: 'أبحث عن شقة مفروشة ببلكون.', a: ['Balkonlu eşyalı bir daire arıyorum.', 'Eşyalı balkonlu bir daire arıyorum.', 'Balkonlu ve eşyalı bir daire arıyorum.'] },
+      { t: 'tr', de: 'Der Mann mit der Brille ist mein Lehrer.', ar: 'الرجل ذو النظارة هو معلمي.', a: ['Gözlüklü adam benim öğretmenim.', 'Gözlüklü adam öğretmenim.', 'Gözlüklü adam benim öğretmenimdir.'] },
+      { t: 'tr', de: 'eine schriftliche Prüfung', ar: 'امتحان كتابي', a: ['yazılı sınav', 'yazılı bir sınav'] },
     ],
+    gen: ['sifat'],
   },
 
   // ------------------------------------------------------------------
@@ -159,7 +177,6 @@ export const b1: Lesson[] = [
     icon: '🏊',
     title: { tr: 'Adlaştırma -mak, -ma, -ış', de: 'Verbalnomen: -mak · -ma · -iş', ar: 'المصادر: -mak · -ma · -ış' },
     summary: T('Yüzmek yasak · Benim gitmem lazım · Senin gülüşün çok hoş.', 'Yüzmek yasak · Benim gitmem lazım · Senin gülüşün çok hoş.'),
-    source: NB('„Adlaştırma – المصادر“ (1: -mak, 2: -ma, 3: -ış; Nehirde yüzmek yasaktır, Benim gitmem lazım, Gülmek sağlıklı mıdır? …) + Gemini („sehr viele Fallstricke“)', '«Adlaştırma – المصادر» + Gemini'),
     sections: [
       {
         h: T('Drei Arten', 'ثلاثة أنواع'),
@@ -190,7 +207,7 @@ export const b1: Lesson[] = [
           ex('Onun konuş{masını} hiç sevmiyorum.', 'Ich mag es gar nicht, wie/dass er spricht.', 'لا أحب كلامه أبداً.'),
           ex('Ben bu arabanın kullan{ımını} bilmiyorum.', 'Ich weiß nicht, wie man dieses Auto bedient.', 'لا أعرف استخدام هذه السيارة.'),
         ],
-        tip: T('Achtung (deine Fehler): „Sen konuşması beğeniyorsun mu?“ → {Onun konuşmasını beğeniyor musun?} · „Koşuşsun seviyorum“ → {Koşuşunu seviyorum} · „hiç seviyorum“ → {hiç sevmiyorum} (hiç verlangt Verneinung).', 'انتبه (أخطاؤك): «Koşuşsun seviyorum» ← {Koşuşunu seviyorum} · «hiç seviyorum» ← {hiç sevmiyorum} (hiç تحتاج نفياً).'),
+        tip: T('Achtung, typische Fehler: „Sen konuşması beğeniyorsun mu?“ → {Onun konuşmasını beğeniyor musun?} · „Koşuşsun seviyorum“ → {Koşuşunu seviyorum} · „hiç seviyorum“ → {hiç sevmiyorum} (hiç verlangt Verneinung).', 'انتبه، أخطاء شائعة: «Koşuşsun seviyorum» ← {Koşuşunu seviyorum} · «hiç seviyorum» ← {hiç sevmiyorum} (hiç تحتاج نفياً).'),
       },
     ],
     vocab: [
@@ -213,7 +230,18 @@ export const b1: Lesson[] = [
       { t: 'fix', w: 'Onun konuşuşunu hiç seviyorum', a: ['Onun konuşuşunu hiç sevmiyorum.'], why: T('hiç + Verneinung', 'hiç + نفي') },
       { t: 'fix', w: 'Yarın okula gitmesin büyük bir hata', a: ['Yarın okula gitmemen büyük bir hata.', 'Yarın okula gitmemesi büyük bir hata.'] },
       { t: 'tr', de: 'Im Fluss zu schwimmen ist gefährlich.', ar: 'السباحة في النهر خطيرة.', a: ['Nehirde yüzmek tehlikelidir.', 'Nehirde yüzmek tehlikeli.'] },
+      { t: 'mc', q: T('Du musst lernen.', 'يجب أن تدرس.'), o: ['Senin çalışman lazım.', 'Sen çalışmak lazım.', 'Senin çalışmak lazım.'], a: 0 },
+      { t: 'mc', q: T('Rauchen ist hier verboten (allgemein).', 'التدخين ممنوع هنا (بشكل عام).'), o: ['Burada sigara içmek yasak.', 'Burada sigara içer yasak.', 'Burada sigara içiyor yasak.'], a: 0, why: T('allgemein, ohne Person → -mak', 'بشكل عام بدون فاعل ← -mak') },
+      { t: 'mc', q: T('die ART, wie er spricht (-iş)', 'طريقة كلامه (-iş)'), o: ['onun konuşuşu', 'onun konuşması', 'onun konuşmak'], a: 0 },
+      { t: 'fill', s: 'Benim yarın erken kalk___ lazım.', a: ['mam'], de: 'Ich muss morgen früh aufstehen.', ar: 'يجب أن أستيقظ باكراً غداً.' },
+      { t: 'fill', s: 'Onun bu kadar geç gel___ beni üzdü.', a: ['mesi'], de: 'Dass er so spät kam, hat mich traurig gemacht.', ar: 'تأخره هكذا أحزنني.' },
+      { t: 'fill', s: 'Sizin bu formu doldur___ gerekiyor.', a: ['manız'], de: 'Sie müssen dieses Formular ausfüllen.', ar: 'يجب أن تملؤوا هذه الاستمارة.' },
+      { t: 'tr', de: 'Wir müssen heute einkaufen gehen.', ar: 'يجب أن نذهب للتسوق اليوم.', a: ['Bugün alışverişe gitmemiz lazım.', 'Bizim bugün alışverişe gitmemiz lazım.', 'Bugün alışverişe gitmemiz gerek.', 'Bugün alışverişe gitmemiz gerekiyor.'] },
+      { t: 'tr', de: 'Dass du mich angerufen hast, hat mich gefreut.', ar: 'اتصالك بي أسعدني.', a: ['Beni araman beni sevindirdi.', 'Senin beni araman beni sevindirdi.', 'Beni araman beni mutlu etti.'] },
+      { t: 'tr', de: 'Obwohl es regnete, sind wir hinausgegangen.', ar: 'رغم أنها كانت تمطر خرجنا.', a: ['Yağmur yağmasına rağmen dışarı çıktık.', 'Yağmur yağmasına rağmen dışarıya çıktık.'] },
+      { t: 'tr', de: 'Schwimmen ist gesund.', ar: 'السباحة مفيدة للصحة.', a: ['Yüzmek sağlıklıdır.', 'Yüzmek sağlıklı.', 'Yüzmek sağlığa iyi gelir.'] },
     ],
+    gen: ['lazim'],
   },
 
   // ------------------------------------------------------------------
@@ -223,7 +251,6 @@ export const b1: Lesson[] = [
     icon: '🏛️',
     title: { tr: '-makta ve -dır', de: 'Formelles Präsens -makta & Bekräftigung -dir', ar: 'المضارع الرسمي -makta والتأكيد -dır' },
     summary: T('Türkiye’de nüfus her yıl artmaktadır · Belki hastadır.', 'Türkiye’de nüfus her yıl artmaktadır · Belki hastadır.'),
-    source: NB('„Şimdiki Zaman (Resmî)“ (gitmekteyim, TÖMER’de kayıtlar devam etmektedir) + „Pekiştirme“ (Bugünün küçükleri yarının büyükleridir, Belki hastadır)', '«Şimdiki Zaman (Resmî)» + «Pekiştirme»'),
     sections: [
       {
         h: T('-makta / -mekte = formelles „-iyor“', '-makta / -mekte = «-iyor» الرسمية'),
@@ -273,6 +300,15 @@ export const b1: Lesson[] = [
       { t: 'mc', q: T('Vielleicht ist er krank.', 'ربما هو مريض.'), o: ['Belki hastadır.', 'Belki hastaydı.', 'Belki hasta olur.'], a: 0 },
       { t: 'fix', w: 'O bugün bizimle gelememekte, belki hastadır', a: ['O bugün bizimle gelememektedir, belki hastadır.', 'O bugün bizimle gelemiyor, belki hastadır.'] },
       { t: 'tr', de: 'Die Kleinen von heute sind die Großen von morgen.', ar: 'صغار اليوم كبار الغد.', a: ['Bugünün küçükleri yarının büyükleridir.', 'Bugünün küçükleri, yarının büyükleridir.'] },
+      { t: 'mc', q: T('Die Arbeiten dauern an (formell).', 'الأعمال مستمرة (رسمي).'), o: ['Çalışmalar devam etmektedir.', 'Çalışmalar devam ediyordur.', 'Çalışmalar devam etmekteler.'], a: 0 },
+      { t: 'mc', q: T('Vielleicht ist er zu Hause.', 'ربما هو في البيت.'), o: ['Belki evdedir.', 'Belki evdeydi.', 'Belki evdeyiz.'], a: 0 },
+      { t: 'mc', q: T('Du musst mehr lesen.', 'يجب أن تقرأ أكثر.'), o: ['Daha çok okumalısın.', 'Daha çok okumaktasın.', 'Daha çok okuyabilirsin.'], a: 0 },
+      { t: 'fill', s: 'Şirketimiz yeni çalışanlar ara___.', a: ['maktadır', 'makta'], de: 'Unser Unternehmen sucht neue Mitarbeiter.', ar: 'شركتنا تبحث عن موظفين جدد.' },
+      { t: 'fill', s: 'Başvuru için pasaportunuzu getir___.', a: ['melisiniz', 'meniz gerekiyor'], de: 'Für den Antrag müssen Sie Ihren Pass mitbringen.', ar: 'يجب أن تحضروا جواز سفركم من أجل الطلب.' },
+      { t: 'fill', s: 'Dünya güneşin etrafında dön___.', a: ['mektedir', 'er'], de: 'Die Erde dreht sich um die Sonne.', ar: 'الأرض تدور حول الشمس.' },
+      { t: 'tr', de: 'Die Preise steigen jedes Jahr (formell).', ar: 'الأسعار ترتفع كل سنة (رسمي).', a: ['Fiyatlar her yıl artmaktadır.', 'Fiyatlar her yıl artmakta.'] },
+      { t: 'tr', de: 'Er ist wohl müde.', ar: 'ربما هو متعب.', a: ['Belki yorgundur.', 'Yorgundur.', 'O yorgundur.', 'Herhalde yorgundur.', 'Belki o yorgundur.'] },
+      { t: 'tr', de: 'Ich muss heute zum Arzt gehen.', ar: 'يجب أن أذهب إلى الطبيب اليوم.', a: ['Bugün doktora gitmeliyim.', 'Bugün doktora gitmem lazım.', 'Bugün doktora gitmem gerek.'] },
     ],
     gen: ['makta'],
   },
@@ -284,7 +320,6 @@ export const b1: Lesson[] = [
     icon: '🎛️',
     title: { tr: 'Ettirgen çatı', de: 'Kausativ: machen lassen', ar: 'الفعل المتعدّي (السببي)' },
     summary: T('güldürmek, yaptırmak, okutmak, anlattırmak – jemanden etwas tun lassen.', 'güldürmek و yaptırmak و okutmak و anlattırmak – جعل شخص يفعل شيئاً.'),
-    source: NB('„Ettirgen Çatı“ (Ben güldüm → Ben seni güldürdüm, Tabellen -dır / -t / Ausnahmen) + Gemini-Drills zu anlat / anlattır', '«Ettirgen Çatı» + تمارين Gemini حول anlat / anlattır'),
     sections: [
       {
         h: T('Die Regeln', 'القواعد'),
@@ -341,6 +376,16 @@ export const b1: Lesson[] = [
       { t: 'fix', w: 'Güldürmek - Ben yarın sana güldüreceğim', a: ['Ben yarın seni güldüreceğim.'], why: T('wen? → Akkusativ: seni', 'من؟ ← seni') },
       { t: 'fix', w: 'Yarın sabah benle dürüst arkadaşım uyandırabilir misin?', a: ['Yarın sabah dürüst arkadaşımı benimle uyandırabilir misin?', 'Yarın sabah benimle dürüst arkadaşımı uyandırabilir misin?'] },
       { t: 'tr', de: 'Meine Mutter ließ mich das Haus putzen.', ar: 'أمي جعلتني أنظف البيت.', a: ['Annem bana evi temizletti.'] },
+      { t: 'mc', q: T('Ich habe mir die Haare schneiden lassen.', 'قصصت شعري (عند الحلاق).'), o: ['Saçımı kestim.', 'Saçımı kestirdim.', 'Saçım kesildi.'], a: 1 },
+      { t: 'mc', q: T('Der Lehrer ließ die Schüler den Text lesen.', 'جعل المعلم الطلاب يقرؤون النص.'), o: ['Öğretmen öğrencilere metni okuttu.', 'Öğretmen öğrencileri metni okudu.', 'Öğretmen öğrencilere metni okundu.'], a: 0, why: T('Wer handeln muss, steht im Dativ: öğrencilere', 'المنفّذ بحالة الاتجاه: öğrencilere') },
+      { t: 'mc', q: T('Er hat mich zum Lachen gebracht.', 'أضحكني.'), o: ['Beni güldürdü.', 'Bana güldü.', 'Beni güldü.'], a: 0 },
+      { t: 'mc', q: T('öffnen lassen (aç-)', 'يجعله يفتح (aç-)'), o: ['açtırmak', 'açırmak', 'açıtmak'], a: 0 },
+      { t: 'fill', s: 'Arabamı tamirciye tamir et___.', a: ['tirdim'], de: 'Ich habe mein Auto vom Mechaniker reparieren lassen.', ar: 'جعلت الميكانيكي يصلح سيارتي.' },
+      { t: 'fill', s: 'Annem bebeği erkenden uyu___.', a: ['ttu'], de: 'Meine Mutter hat das Baby früh schlafen gelegt.', ar: 'أمي نوّمت الطفل باكراً.' },
+      { t: 'fill', s: 'Bu haber hepimizi çok sevin___.', a: ['dirdi'], de: 'Diese Nachricht hat uns alle sehr gefreut.', ar: 'هذا الخبر أفرحنا جميعاً كثيراً.' },
+      { t: 'tr', de: 'Ich habe das Haus putzen lassen.', ar: 'جعلتهم ينظفون البيت.', a: ['Evi temizlettim.'] },
+      { t: 'tr', de: 'Wer hat dich geweckt?', ar: 'من أيقظك؟', a: ['Seni kim uyandırdı?', 'Kim seni uyandırdı?'] },
+      { t: 'tr', de: 'Bitte zeig mir das Foto.', ar: 'من فضلك أرني الصورة.', a: ['Lütfen bana fotoğrafı göster.', 'Bana fotoğrafı gösterir misin?', 'Lütfen fotoğrafı bana göster.'] },
     ],
     gen: ['causative'],
   },
@@ -352,7 +397,6 @@ export const b1: Lesson[] = [
     icon: '📮',
     title: { tr: 'Edilgen çatı', de: 'Passiv & tarafından', ar: 'المبني للمجهول و tarafından' },
     summary: T('yapılmak, gönderilmek, silinmek · bir komisyon tarafından', 'yapılmak و gönderilmek و silinmek · من قبل لجنة'),
-    source: NB('„Edilgen Çatı“ (il / in / n, Cam kırılmış, Ezan okunuyor …) + „Tarafından“ (Sınavlar bir komisyon tarafından yapılacak) + Gemini-Abschlussbericht', '«Edilgen Çatı» + «Tarafından» + تقرير Gemini الختامي'),
     sections: [
       {
         h: T('Regeln', 'القواعد'),
@@ -384,7 +428,7 @@ export const b1: Lesson[] = [
           ex('Bir komisyon tarafından hazırlan{an} sınavlara hazırlanıyorum.', 'Ich bereite mich auf Prüfungen vor, die von einer Kommission erstellt werden.', 'أتحضّر للامتحانات التي تُعدّها لجنة.'),
           ex('Gönderdiğin mektup henüz ofis tarafından gönderil{medi}.', 'Der Brief, den du geschickt hast, wurde vom Büro noch nicht verschickt.', 'الرسالة التي أرسلتها لم يرسلها المكتب بعد.'),
         ],
-        tip: T('Wichtige Regel (Gemini): Das Subjekt eines Passivsatzes bekommt KEINEN Akkusativ: {mektup gönderilmedi} ✓, „mektubu gönderilmedi“ ✗. Bei Sachen im Plural steht das Verb oft im Singular: {Sınavlar … yapılacak}.', 'قاعدة مهمة (Gemini): نائب الفاعل لا يأخذ لاحقة المفعول: {mektup gönderilmedi} ✓ و«mektubu gönderilmedi» ✗. ومع جمع غير العاقل يأتي الفعل غالباً مفرداً: {Sınavlar … yapılacak}.'),
+        tip: T('Wichtige Regel: Das Subjekt eines Passivsatzes bekommt KEINEN Akkusativ: {mektup gönderilmedi} ✓, „mektubu gönderilmedi“ ✗. Bei Sachen im Plural steht das Verb oft im Singular: {Sınavlar … yapılacak}.', 'قاعدة مهمة: نائب الفاعل لا يأخذ لاحقة المفعول: {mektup gönderilmedi} ✓ و«mektubu gönderilmedi» ✗. ومع جمع غير العاقل يأتي الفعل غالباً مفرداً: {Sınavlar … yapılacak}.'),
       },
     ],
     vocab: [
@@ -409,6 +453,15 @@ export const b1: Lesson[] = [
       { t: 'fix', w: 'Henüz mektubu gönderilmiyor', a: ['Mektup henüz gönderilmedi.'], why: T('Passiv-Subjekt ohne Akkusativ; „noch nicht“ → -medi', 'نائب الفاعل بدون لاحقة؛ «بعد» ← -medi') },
       { t: 'fix', w: 'Bugün Mektubu gönderledi', a: ['Bugün mektup gönderildi.', 'Bugün mektubu gönderdi.'] },
       { t: 'tr', de: 'Die Prüfungen werden von einer Kommission durchgeführt.', ar: 'ستُجرى الامتحانات من قبل لجنة.', a: ['Sınavlar bir komisyon tarafından yapılacak.', 'Sınavlar komisyon tarafından yapılacak.', 'Sınavlar komisyonca yapılacak.'] },
+      { t: 'mc', q: T('Das Haus wurde verkauft.', 'بِيعَ البيت.'), o: ['Ev satıldı.', 'Evi satıldı.', 'Ev sattı.'], a: 0, why: T('Passiv-Subjekt ohne Akkusativ', 'نائب الفاعل بدون لاحقة المفعول') },
+      { t: 'mc', q: T('Hier wird Türkisch gesprochen.', 'هنا يُتكلَّم بالتركية.'), o: ['Burada Türkçe konuşulur.', 'Burada Türkçe konuşur.', 'Burada Türkçeyi konuşulur.'], a: 0 },
+      { t: 'mc', q: T('Der Brief wurde vom Direktor geschrieben.', 'كُتبت الرسالة من قبل المدير.'), o: ['Mektup müdür tarafından yazıldı.', 'Mektup müdürü tarafından yazdı.', 'Mektubu müdür tarafından yazıldı.'], a: 0 },
+      { t: 'fill', s: 'Bu kitap 1990 yılında yaz___.', a: ['ıldı'], de: 'Dieses Buch wurde 1990 geschrieben.', ar: 'كُتب هذا الكتاب عام ١٩٩٠.' },
+      { t: 'fill', s: 'Kapı açık bırak___.', a: ['ılmış'], de: 'Die Tür ist (wohl) offen gelassen worden.', ar: 'تُرك الباب مفتوحاً.' },
+      { t: 'fill', s: 'Toplantı yarına ertele___.', a: ['ndi'], de: 'Die Besprechung wurde auf morgen verschoben.', ar: 'أُجّل الاجتماع إلى الغد.' },
+      { t: 'tr', de: 'Das Problem wurde noch nicht gelöst.', ar: 'لم تُحلّ المشكلة بعد.', a: ['Sorun henüz çözülmedi.', 'Sorun daha çözülmedi.', 'Problem henüz çözülmedi.'] },
+      { t: 'tr', de: 'Die Verletzten wurden ins Krankenhaus gebracht.', ar: 'نُقل الجرحى إلى المستشفى.', a: ['Yaralılar hastaneye götürüldü.', 'Yaralılar hastaneye götürüldüler.', 'Yaralılar hastaneye kaldırıldı.'] },
+      { t: 'tr', de: 'In der Bibliothek wird nicht gesprochen.', ar: 'لا يُتكلَّم في المكتبة.', a: ['Kütüphanede konuşulmaz.', 'Kütüphanede konuşulmuyor.'] },
     ],
     gen: ['passive'],
   },
@@ -420,7 +473,6 @@ export const b1: Lesson[] = [
     icon: '🔄',
     title: { tr: 'Dönüşlü ve işteş fiiller', de: 'Reflexive & reziproke Verben, henüz / hâlâ', ar: 'الأفعال المطاوعة والمشاركة، henüz / hâlâ' },
     summary: T('hazırlanmak, taşınmak, süslenmek · anlaşmak · Kargo henüz gelmedi.', 'hazırlanmak و taşınmak و süslenmek · anlaşmak · Kargo henüz gelmedi.'),
-    source: NB('„Dönüşlü Fiiller“ (Hazırladım → Hazırlandım, Taşıyorum → Taşınıyorum, Evi süsledin → Süslendim) + Gemini („Anlaştık“, henüz/hâlâ)', '«Dönüşlü Fiiller» + Gemini («Anlaştık»، henüz/hâlâ)'),
     sections: [
       {
         h: T('Reflexiv (Dönüşlü): -n / -ın – Täter = Betroffener', 'المطاوعة: -n / -ın – الفاعل هو نفسه المفعول'),
@@ -433,7 +485,7 @@ export const b1: Lesson[] = [
           ex('Sınavlar{a} hazırlanıyorum.', 'Ich bereite mich auf die Prüfungen vor.', 'أتحضّر للامتحانات.'),
           ex('Toplantı{ya} hazırlanıyorum.', 'Ich bereite mich auf die Besprechung vor.', 'أتحضّر للاجتماع.'),
         ],
-        tip: T('{hazırlanmak} verlangt den Dativ: sınav{a}, toplantı{ya} – „sınav hazırlanıyorum“ ✗ (dein häufigster B1-Fehler).', '{hazırlanmak} تتطلب حالة الاتجاه: sınava، toplantıya – «sınav hazırlanıyorum» ✗ (أكثر أخطائك في B1).'),
+        tip: T('{hazırlanmak} verlangt den Dativ: sınav{a}, toplantı{ya} – „sınav hazırlanıyorum“ ✗.', '{hazırlanmak} تتطلب حالة الاتجاه: sınava، toplantıya – «sınav hazırlanıyorum» ✗.'),
       },
       {
         h: T('Reziprok (İşteş): -ış – miteinander', 'المشاركة: -ış – مع بعض'),
@@ -481,6 +533,83 @@ export const b1: Lesson[] = [
       { t: 'fix', w: 'Şimdi gönderdiğin toplantı hazırlanıyorum', a: ['Şimdi toplantıya hazırlanıyorum.'] },
       { t: 'tr', de: 'Ich ziehe gerade in eine neue Wohnung.', ar: 'أنتقل الآن إلى بيت جديد.', a: ['Şimdi yeni eve taşınıyorum.', 'Yeni eve taşınıyorum.'] },
       { t: 'tr', de: 'Das Paket, das du geschickt hast, ist noch nicht angekommen.', ar: 'الطرد الذي أرسلته لم يصل بعد.', a: ['Gönderdiğin kargo henüz gelmedi.', 'Gönderdiğin paket henüz gelmedi.', 'Senin gönderdiğin kargo henüz gelmedi.'] },
+      { t: 'mc', q: T('Ich habe mich angezogen.', 'لبست (ثيابي).'), o: ['Giydim.', 'Giyindim.', 'Giydirdim.'], a: 1 },
+      { t: 'mc', q: T('Wir haben uns im Kurs kennengelernt.', 'تعارفنا في الكورس.'), o: ['Kursta tanıştık.', 'Kursta tanıdık.', 'Kursta tanıttık.'], a: 0 },
+      { t: 'mc', q: T('Er wartet immer noch.', 'ما زال ينتظر.'), o: ['Hâlâ bekliyor.', 'Henüz bekliyor.', 'Hâlâ beklemedi.'], a: 0 },
+      { t: 'fill', s: 'Sabah erken kalkıp yıka___.', a: ['ndım'], de: 'Ich bin früh aufgestanden und habe mich gewaschen.', ar: 'استيقظت باكراً واغتسلت.' },
+      { t: 'fill', s: 'Biz yarın yeni bir eve taşın___.', a: ['acağız'], de: 'Wir ziehen morgen in ein neues Haus.', ar: 'سننتقل غداً إلى بيت جديد.' },
+      { t: 'tr', de: 'Wir haben uns auf den Preis geeinigt.', ar: 'اتفقنا على السعر.', a: ['Fiyatta anlaştık.', 'Fiyat konusunda anlaştık.', 'Fiyat üzerinde anlaştık.'] },
+      { t: 'tr', de: 'Der Bus ist noch nicht gekommen.', ar: 'الحافلة لم تأتِ بعد.', a: ['Otobüs henüz gelmedi.', 'Otobüs daha gelmedi.', 'Otobüs hâlâ gelmedi.'] },
+      { t: 'tr', de: 'Ich bereite mich auf die Reise vor.', ar: 'أتحضّر للسفر.', a: ['Yolculuğa hazırlanıyorum.', 'Seyahate hazırlanıyorum.'] },
     ],
+  },
+
+  // ------------------------------------------------------------------
+  {
+    id: 'b1-tekrar',
+    level: 'B1',
+    icon: '🧠',
+    title: { tr: 'Genel tekrar', de: 'B1-Training: alles kombiniert', ar: 'تدريب B1: كل القواعد معاً' },
+    summary: T('Lange Sätze, in denen mehrere Regeln gleichzeitig stecken – die beste Vorbereitung auf B1.', 'جمل طويلة تجتمع فيها عدة قواعد – أفضل تحضير لمستوى B1.'),
+    sections: [
+      {
+        h: T('So gehst du lange Sätze an', 'كيف تبني الجمل الطويلة'),
+        p: T(
+          '1. Verb ans Ende. 2. Wer tut es? → Zeit und Person am Hauptverb. 3. Beschreibende Teile (-an, -dik) stehen VOR dem Nomen. 4. Prüfe den Fall: wohin (-e), wo (-de), woher (-den), bestimmtes Objekt (-i). 5. Passiv? → Subjekt ohne -i.',
+          '١. الفعل في النهاية. ٢. من الفاعل؟ ← الزمن والضمير على الفعل الرئيسي. ٣. الأجزاء الواصفة (-an، -dik) تأتي قبل الاسم. ٤. تحقّق من الحالة: إلى (-e)، في (-de)، من (-den)، مفعول معرّف (-i). ٥. مبني للمجهول؟ ← نائب الفاعل بدون -i.',
+        ),
+        ex: [
+          ex('Müdür tarafından hazırlan{an} plan ekibe anlat{ıldı}.', 'Der vom Direktor erstellte Plan wurde dem Team erklärt.', 'شُرحت للفريق الخطة التي أعدّها المدير.'),
+          ex('Sınava hazırlan{an} öğrenciler bütün gece çalış{abildi}.', 'Die Schüler, die sich auf die Prüfung vorbereiteten, konnten die ganze Nacht lernen.', 'استطاع الطلاب المتحضّرون للامتحان أن يدرسوا طوال الليل.'),
+          ex('Evi temizlet{ip} misafirleri bekle{meye} başladık.', 'Wir ließen das Haus putzen und fingen an, auf die Gäste zu warten.', 'جعلنا البيت يُنظَّف وبدأنا ننتظر الضيوف.'),
+          ex('Yağmur yağ{masına rağmen} maça gid{ebildik}.', 'Obwohl es regnete, konnten wir zum Spiel gehen.', 'رغم المطر استطعنا الذهاب إلى المباراة.'),
+          ex('Gönder{diğin} kargo henüz gel{medi}.', 'Das Paket, das du geschickt hast, ist noch nicht angekommen.', 'الطرد الذي أرسلته لم يصل بعد.'),
+          ex('Bu formun mavi kalemle doldur{ulması} gerekmektedir.', 'Dieses Formular muss mit blauem Stift ausgefüllt werden.', 'يجب ملء هذه الاستمارة بقلم أزرق.'),
+        ],
+        tip: T('Erst den Satz im Kopf „nackt“ bilden (Kargo gelmedi), dann Schritt für Schritt erweitern (Gönderdiğin kargo henüz gelmedi).', 'ابنِ الجملة أولاً بشكلها البسيط (Kargo gelmedi) ثم وسّعها خطوة بخطوة (Gönderdiğin kargo henüz gelmedi).'),
+      },
+    ],
+    vocab: [
+      v('misafir', 'Gast', 'ضيف'),
+      v('tamirci', 'Mechaniker', 'ميكانيكي'),
+      v('ertelemek', 'verschieben', 'يؤجّل'),
+      v('doldurmak', 'ausfüllen', 'يملأ'),
+      v('form', 'Formular', 'استمارة'),
+      v('zengin', 'reich', 'غني'),
+      v('selamlamak', 'grüßen', 'يحيّي'),
+      v('metin', 'Text', 'نص'),
+      v('cevaplamak', 'beantworten', 'يجيب'),
+      v('yolculuk', 'Reise', 'سفر / رحلة'),
+      v('maç', 'Spiel (Sport)', 'مباراة'),
+      v('uzun süre', 'lange Zeit', 'مدة طويلة'),
+      v('gerekmek', 'nötig sein', 'يلزم'),
+      v('taşımak', 'tragen, transportieren', 'يحمل / ينقل'),
+    ],
+    drills: [
+      { t: 'tr', de: 'Der Brief, den du geschrieben hast, wurde noch nicht verschickt.', ar: 'الرسالة التي كتبتها لم تُرسل بعد.', a: ['Yazdığın mektup henüz gönderilmedi.', 'Senin yazdığın mektup henüz gönderilmedi.', 'Yazdığın mektup daha gönderilmedi.'] },
+      { t: 'tr', de: 'Die Prüfungen, die von der Kommission vorbereitet werden, sind schwer.', ar: 'الامتحانات التي تُعدّها اللجنة صعبة.', a: ['Komisyon tarafından hazırlanan sınavlar zor.', 'Komisyon tarafından hazırlanan sınavlar zordur.'] },
+      { t: 'tr', de: 'Ich ließ meinen Bruder die Kisten tragen.', ar: 'جعلت أخي يحمل الصناديق.', a: ['Kardeşime kutuları taşıttım.', 'Kutuları kardeşime taşıttım.'] },
+      { t: 'tr', de: 'Obwohl er krank war, ist er zur Arbeit gegangen.', ar: 'رغم أنه كان مريضاً ذهب إلى العمل.', a: ['Hasta olmasına rağmen işe gitti.', 'O hasta olmasına rağmen işe gitti.'] },
+      { t: 'tr', de: 'Ich konnte das Buch, das du mir gegeben hast, nicht finden.', ar: 'لم أستطع إيجاد الكتاب الذي أعطيتني إياه.', a: ['Bana verdiğin kitabı bulamadım.', 'Verdiğin kitabı bulamadım.'] },
+      { t: 'tr', de: 'Wir müssen uns auf die Besprechung vorbereiten.', ar: 'يجب أن نتحضّر للاجتماع.', a: ['Toplantıya hazırlanmamız lazım.', 'Toplantıya hazırlanmamız gerek.', 'Toplantıya hazırlanmalıyız.', 'Bizim toplantıya hazırlanmamız lazım.'] },
+      { t: 'tr', de: 'Die Frau mit den langen Haaren ist in ein neues Haus gezogen.', ar: 'المرأة ذات الشعر الطويل انتقلت إلى بيت جديد.', a: ['Uzun saçlı kadın yeni bir eve taşındı.', 'Uzun saçlı kadın yeni eve taşındı.'] },
+      { t: 'tr', de: 'Ohne zu frühstücken, ging er aus dem Haus.', ar: 'خرج من البيت دون أن يفطر.', a: ['Kahvaltı yapmadan evden çıktı.', 'Kahvaltı etmeden evden çıktı.'] },
+      { t: 'tr', de: 'Der Mann, der das Auto gekauft hat, soll sehr reich sein.', ar: 'يُقال إن الرجل الذي اشترى السيارة غني جداً.', a: ['Arabayı alan adam çok zenginmiş.', 'Arabayı satın alan adam çok zenginmiş.'] },
+      { t: 'tr', de: 'Das Haus wurde geschmückt und die Gäste kamen.', ar: 'زُيّن البيت وأتى الضيوف.', a: ['Ev süslendi ve misafirler geldi.'] },
+      { t: 'tr', de: 'Lies den Text und beantworte die Fragen!', ar: 'اقرأ النص وأجب عن الأسئلة!', a: ['Metni okuyup soruları cevapla!', 'Metni oku ve soruları cevapla!', 'Metni okuyup sorulara cevap ver!', 'Metni oku ve sorulara cevap ver!'] },
+      { t: 'tr', de: 'Mit wem kannst du morgen Türkisch sprechen?', ar: 'مع من تستطيع أن تتكلم التركية غداً؟', a: ['Yarın kiminle Türkçe konuşabilirsin?', 'Yarın kimle Türkçe konuşabilirsin?', 'Kiminle yarın Türkçe konuşabilirsin?'] },
+      { t: 'tr', de: 'Der Direktor ließ uns lange warten.', ar: 'جعلنا المدير ننتظر طويلاً.', a: ['Müdür bizi uzun süre bekletti.', 'Müdür bizi çok bekletti.', 'Müdür bizi uzun bekletti.'] },
+      { t: 'tr', de: 'Das Paket, das gestern geschickt wurde, ist heute angekommen.', ar: 'الطرد الذي أُرسل أمس وصل اليوم.', a: ['Dün gönderilen kargo bugün geldi.', 'Dün gönderilen paket bugün geldi.', 'Dün gönderilen paket bugün ulaştı.'] },
+      { t: 'tr', de: 'Ich habe meinen Freund lachend begrüßt.', ar: 'حيّيت صديقي ضاحكاً.', a: ['Arkadaşımı gülerek selamladım.', 'Arkadaşımı gülümseyerek selamladım.'] },
+      { t: 'tr', de: 'Ich muss das Formular heute ausfüllen.', ar: 'يجب أن أملأ الاستمارة اليوم.', a: ['Formu bugün doldurmam lazım.', 'Bugün formu doldurmam lazım.', 'Formu bugün doldurmalıyım.', 'Bugün formu doldurmalıyım.', 'Benim formu bugün doldurmam lazım.'] },
+      { t: 'mc', q: T('Welcher Satz ist richtig?', 'أي جملة صحيحة؟'), o: ['Mektubu müdür tarafından yazıldı.', 'Mektup müdür tarafından yazıldı.', 'Mektup müdürü tarafından yazdı.'], a: 1, why: T('Passiv: Subjekt ohne -i', 'المجهول: نائب الفاعل بدون -i') },
+      { t: 'mc', q: T('Welcher Satz ist richtig?', 'أي جملة صحيحة؟'), o: ['Sınav hazırlanıyorum.', 'Sınava hazırlanıyorum.', 'Sınavı hazırlanıyorum.'], a: 1 },
+      { t: 'mc', q: T('„das Buch, das ich gelesen habe“', '«الكتاب الذي قرأته»'), o: ['okuyan kitap', 'okuduğum kitap', 'okudum kitap'], a: 1 },
+      { t: 'fix', w: 'Ben bu işi yapamayorum.', a: ['Ben bu işi yapamıyorum.', 'Bu işi yapamıyorum.'], why: T('yap-ama + ıyor → yapamıyorum', 'yap-ama + ıyor ← yapamıyorum') },
+      { t: 'fix', w: 'Beğenen kitabı okudum.', a: ['Beğendiğim kitabı okudum.'], why: T('„das mir gefällt“ → -dik + Possessiv', '«الذي أعجبني» ← -dik + الملكية') },
+      { t: 'fix', w: 'Hasta rağmen işe gitti.', a: ['Hasta olmasına rağmen işe gitti.'] },
+      { t: 'fix', w: 'Kardeşimi kutuları taşıttım.', a: ['Kardeşime kutuları taşıttım.'], why: T('Wer handeln muss → Dativ', 'المنفّذ ← حالة الاتجاه') },
+    ],
+    gen: ['yeterlik', 'participle-dik', 'causative', 'passive', 'lazim', 'sifat'],
   },
 ];

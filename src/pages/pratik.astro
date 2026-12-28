@@ -6,7 +6,7 @@ const groups = [
   { title: { de: 'Grundlagen', ar: 'الأساسيات' }, gens: ['numbers', 'ordinal', 'clock', 'copula', 'copula-past', 'plural'] },
   { title: { de: 'Fälle & Besitz', ar: 'الحالات والملكية' }, gens: ['case-dat', 'case-loc', 'case-abl', 'case-acc', 'case-gen', 'case-ins', 'possess'] },
   { title: { de: 'Zeiten & Modi', ar: 'الأزمنة والصيغ' }, gens: ['simdiki', 'gecmis', 'mis', 'gelecek', 'genis', 'emir', 'istek', 'yeterlik', 'makta'] },
-  { title: { de: 'Satzbausteine & Diathesen', ar: 'المكوّنات والأوجه' }, gens: ['participle-an', 'participle-dik', 'converb', 'causative', 'passive'] },
+  { title: { de: 'Satzbausteine & Diathesen', ar: 'المكوّنات والأوجه' }, gens: ['participle-an', 'participle-dik', 'converb', 'sifat', 'lazim', 'causative', 'passive'] },
 ];
 import { GEN_LABELS } from '../scripts/generators';
 ---
@@ -14,14 +14,14 @@ import { GEN_LABELS } from '../scripts/generators';
 <Layout title="Üben · Türkçe" active="pratik">
   <span class="eyebrow">Pratik</span>
   <h1><T de="Üben" ar="التدريب" /></h1>
-  <p class="muted"><T de="Kurze Runden à 10–15 Aufgaben. Falsche Antworten kommen am Ende nochmal dran – genau wie im Gemini-Drill, nur mit sofortiger Korrektur." ar="جولات قصيرة من ١٠–١٥ تمريناً. الإجابات الخاطئة تتكرر في النهاية – مثل تدريبك مع Gemini، لكن مع تصحيح فوري." /></p>
+  <p class="muted"><T de="Kurze Runden à 10–15 Aufgaben. Falsche Antworten kommen am Ende nochmal dran – mit sofortiger Korrektur und Erklärung." ar="جولات قصيرة من ١٠–١٥ تمريناً. الإجابات الخاطئة تتكرر في النهاية – مع تصحيح فوري وشرح." /></p>
 
   <div class="grid grid-2" style="margin-top:14px">
     <button class="mode" data-mode="mix"><span class="emo">⚡</span><span><b><T de="Schnelltraining" ar="تدريب سريع" /></b><small><T de="Gemischt aus allem, was du schon geöffnet hast" ar="خليط من كل ما فتحته من دروس" /></small></span></button>
-    <button class="mode" data-mode="mistakes"><span class="emo">🩹</span><span><b><T de="Meine Fehler" ar="أخطائي" /></b><small><T de="Deine echten Gemini-Fehler + Fehler aus der App" ar="أخطاؤك الحقيقية مع Gemini + أخطاء التطبيق" /></small></span></button>
-    <button class="mode" data-mode="listen"><span class="emo">🎧</span><span><b><T de="Hördiktat" ar="إملاء سماعي" /></b><small><T de="Hören, verstehen, richtig schreiben (wie dein Hörteil im A1-Test)" ar="استمع وافهم واكتب بشكل صحيح (مثل القسم السماعي في اختبار A1)" /></small></span></button>
+    <button class="mode" data-mode="mistakes"><span class="emo">🩹</span><span><b><T de="Meine Fehler" ar="أخطائي" /></b><small><T de="Typische Fehler korrigieren + deine Fehler aus der App" ar="تصحيح الأخطاء الشائعة + أخطاؤك في التطبيق" /></small></span></button>
+    <button class="mode" data-mode="listen"><span class="emo">🎧</span><span><b><T de="Hördiktat" ar="إملاء سماعي" /></b><small><T de="Hören, verstehen, richtig schreiben" ar="استمع وافهم واكتب بشكل صحيح" /></small></span></button>
     <button class="mode" data-mode="order"><span class="emo">🧱</span><span><b><T de="Satzbau" ar="ترتيب الجمل" /></b><small><T de="Wortkacheln in die richtige Reihenfolge bringen" ar="رتّب الكلمات بالترتيب الصحيح" /></small></span></button>
-    <button class="mode" data-mode="translate"><span class="emo">🔁</span><span><b><T de="Übersetzen AR/DE → TR" ar="ترجمة من العربية إلى التركية" /></b><small><T de="Wie mit Gemini: Satz lesen, selbst auf Türkisch schreiben" ar="كما مع Gemini: اقرأ الجملة واكتبها بالتركية بنفسك" /></small></span></button>
+    <button class="mode" data-mode="translate"><span class="emo">🔁</span><span><b><T de="Übersetzen AR/DE → TR" ar="ترجمة من العربية إلى التركية" /></b><small><T de="Satz lesen, selbst auf Türkisch schreiben" ar="اقرأ الجملة واكتبها بالتركية بنفسك" /></small></span></button>
     <button class="mode" data-mode="level" data-level="A1"><span class="emo">🟢</span><span><b><T de="Alles aus A1" ar="كل A1" /></b><small><T de="Zufällige Aufgaben aus allen A1-Lektionen" ar="تمارين عشوائية من كل دروس A1" /></small></span></button>
     <button class="mode" data-mode="level" data-level="A2"><span class="emo">🔵</span><span><b><T de="Alles aus A2" ar="كل A2" /></b><small><T de="Zufällige Aufgaben aus allen A2-Lektionen" ar="تمارين عشوائية من كل دروس A2" /></small></span></button>
     <button class="mode" data-mode="level" data-level="B1"><span class="emo">🔴</span><span><b><T de="Alles aus B1" ar="كل B1" /></b><small><T de="Zufällige Aufgaben aus allen B1-Lektionen" ar="تمارين عشوائية من كل دروس B1" /></small></span></button>

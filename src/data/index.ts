@@ -40,7 +40,7 @@ export function allVocab() {
   return [...map.values()];
 }
 
-/** Alle echten Fehler aus dem Gemini-Chat (die „fix“-Übungen) */
+/** Alle „Korrigiere den Satz“-Übungen */
 export function allMistakes() {
   return lessons.flatMap((l) =>
     l.drills
@@ -57,7 +57,7 @@ export function stats() {
 }
 
 // ---------------------------------------------------------------- Inhaltsprüfung (läuft beim Build)
-const GENS = new Set(['numbers', 'ordinal', 'clock', 'copula', 'plural', 'case-dat', 'case-loc', 'case-abl', 'case-acc', 'case-gen', 'case-ins', 'possess', 'simdiki', 'gecmis', 'mis', 'gelecek', 'genis', 'emir', 'istek', 'yeterlik', 'makta', 'participle-an', 'participle-dik', 'converb', 'causative', 'passive', 'copula-past']);
+const GENS = new Set(['numbers', 'ordinal', 'clock', 'copula', 'plural', 'case-dat', 'case-loc', 'case-abl', 'case-acc', 'case-gen', 'case-ins', 'possess', 'simdiki', 'gecmis', 'mis', 'gelecek', 'genis', 'emir', 'istek', 'yeterlik', 'makta', 'participle-an', 'participle-dik', 'converb', 'causative', 'passive', 'copula-past', 'sifat', 'lazim']);
 (function validate() {
   const errs: string[] = [];
   const ids = new Set<string>();

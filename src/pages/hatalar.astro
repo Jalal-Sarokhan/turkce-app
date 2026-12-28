@@ -8,7 +8,7 @@ const byLesson = lessons.map((l) => ({ l, items: ms.filter((m) => m.lesson === l
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const fmt = (s: string) => esc(s).replace(/\{([^}]*)\}/g, '<mark class="sx">$1</mark>');
 
-// Wiederkehrende Fehlermuster – aus deinem Gemini-Abschlussbericht und der Auswertung aller 389 Chat-Nachrichten
+// Wiederkehrende Fehlermuster
 const pitfalls = [
   { de: 'Türkische Sonderzeichen fehlen: ı/i, ş/s, ğ/g, ç/c, ö/o, ü/u (yilin → {yılın}, kis → {kış}, Simdi → {Şimdi}).', ar: 'الحروف التركية الخاصة ناقصة: ı/i و ş/s و ğ/g و ç/c و ö/o و ü/u (yilin ← {yılın}، kis ← {kış}، Simdi ← {Şimdi}).' },
   { de: 'Personalendung ohne Puffer-y oder falsche Harmonie: hastım → {hastayım}, evdayım → {evdeyim}, mutluyım → {mutluyum}.', ar: 'لاحقة الضمير بدون y أو بتوافق خاطئ: hastım ← {hastayım}، evdayım ← {evdeyim}، mutluyım ← {mutluyum}.' },
@@ -28,14 +28,13 @@ const pitfalls = [
 <Layout title="Meine Fehler · Türkçe" active="hatalar">
   <span class="eyebrow">Hatalar</span>
   <h1><T de="Meine Fehler – meine Lehrer" ar="أخطائي – معلّميّ" /></h1>
-  <p class="muted"><T de={`Alle ${ms.length} Fehler aus deinem Gemini-Chat (4 Monate, 389 Nachrichten) – sortiert nach Lektion. Dazu kommen automatisch alle Fehler, die du in der App machst.`} ar={`كل الأخطاء الـ ${ms.length} من محادثتك مع Gemini (٤ أشهر، ٣٨٩ رسالة) – مرتبة حسب الدرس. وتُضاف تلقائياً كل أخطائك في التطبيق.`} /></p>
+  <p class="muted"><T de={`${ms.length} typische Fehler mit Korrektur – sortiert nach Lektion. Dazu kommen automatisch alle Fehler, die du in der App machst.`} ar={`${ms.length} خطأً شائعاً مع التصحيح – مرتبة حسب الدرس. وتُضاف تلقائياً كل أخطائك في التطبيق.`} /></p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px">
     <a class="btn primary" href={`${base}pratik/?mode=mistakes`}>🩹 <T de="Fehler-Training starten" ar="ابدأ تدريب الأخطاء" /></a>
   </div>
 
   <section class="card" style="margin-top:18px">
-    <h2>🧭 <T de="Deine 12 typischen Fehlermuster" ar="أنماط أخطائك الاثنا عشر" /></h2>
-    <p class="muted tiny"><T de="Zusammengefasst aus deinem Gemini-Abschlussbericht („Recurring Pitfalls“) und allen Korrekturen." ar="ملخّص من تقرير Gemini الختامي وكل التصحيحات." /></p>
+    <h2>🧭 <T de="Die 12 häufigsten Fehlermuster" ar="أنماط الأخطاء الاثنا عشر الأكثر شيوعاً" /></h2>
     {
       pitfalls.map((p, i) => (
         <div class="pitfall">
@@ -54,7 +53,7 @@ const pitfalls = [
     <div class="grid grid-2" id="own"></div>
   </section>
 
-  <div class="section-title"><h2>💬 <T de="Aus deinem Gemini-Chat" ar="من محادثتك مع Gemini" /></h2></div>
+  <div class="section-title"><h2>📚 <T de="Typische Fehler nach Lektion" ar="أخطاء شائعة حسب الدرس" /></h2></div>
   {
     byLesson.map(({ l, items }) => (
       <section style="margin-bottom:18px">

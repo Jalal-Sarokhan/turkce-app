@@ -16,7 +16,7 @@ export function drillItem(d: Drill, src?: string): Item {
     case 'tr':
       return { k: 'type', prompt: { de: 'Übersetze ins Türkische', ar: 'ترجم إلى التركية' }, showTxt: { de: d.de, ar: d.ar }, accept: d.a, speak: d.a[0], src };
     case 'fix':
-      return { k: 'type', prompt: { de: 'Korrigiere den Satz (dein echter Fehler aus dem Gemini-Chat)', ar: 'صحّح الجملة (خطؤك الحقيقي من محادثة Gemini)' }, show: d.w, accept: d.a, why: d.why, speak: d.a[0], src, key: `fix:${d.w}` };
+      return { k: 'type', prompt: { de: 'Korrigiere den Satz', ar: 'صحّح الجملة' }, show: d.w, accept: d.a, why: d.why, speak: d.a[0], src, key: `fix:${d.w}` };
   }
 }
 

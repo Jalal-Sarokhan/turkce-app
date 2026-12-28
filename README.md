@@ -2,19 +2,18 @@
 
 **Live:** https://jalal-sarokhan.github.io/turkce-app/
 
-Persönliche Lern-App, gebaut aus **meinem Notizbuch (58 Seiten)** und **4 Monaten Gemini-Übungen (389 Nachrichten)** –
-mit Erklärungen auf **Deutsch und Arabisch**, Aussprache, Übungen und meinen echten Fehlern.
+Persönliche Lern-App von A1 bis B1 – mit Erklärungen auf **Deutsch und Arabisch**, Aussprache und unbegrenzten Übungen.
 Statisch, schnell, offline-fähig, kostenlos auf GitHub Pages (gleiches Prinzip wie Venezia).
 
 ## Was drin ist
 
 | Bereich | Inhalt |
 |---|---|
-| 🧭 **Lernpfad** | 46 Lektionen in der Reihenfolge meines Notizbuchs: Alphabet → Vokalharmonie → Zahlen … → Kausativ, Passiv, Reflexiv |
+| 🧭 **Lernpfad** | 47 Lektionen Schritt für Schritt: Alphabet → Vokalharmonie → Zahlen … → Kausativ, Passiv, Reflexiv → B1-Gesamttraining |
 | 🎯 **Übungen** | Multiple Choice, Lückentext, Übersetzen (AR/DE → TR), Satzbau mit Wortkacheln, Hördiktat, Mikrofon |
-| ∞ **Grammatik-Trainer** | Engine erzeugt endlos neue Aufgaben: Fälle, Possessiv, 10 Zeiten/Modi, Partizipien, Kausativ, Passiv, Zahlen, Uhrzeit |
+| ∞ **Grammatik-Trainer** | Engine erzeugt endlos neue Aufgaben: Fälle, Possessiv, 10 Zeiten/Modi, Partizipien, -li/-siz, -mesi lazım, Kausativ, Passiv, Zahlen, Uhrzeit |
 | 🃏 **Vokabeln** | 500+ Wörter mit DE + AR, Karteikarten mit Spaced Repetition (SM-2) |
-| 🩹 **Meine Fehler** | 70+ echte Fehler aus dem Gemini-Chat + automatisch gesammelte Fehler aus der App |
+| 🩹 **Meine Fehler** | Typische Fehler zum Korrigieren + automatisch gesammelte Fehler aus der App |
 | 🔧 **Werkzeuge** | Konjugator, Deklinator, Zahl → Text, Uhrzeit |
 | 🎓 **Prüfung** | Niveautest A1/A2/B1 mit druckbarem Zertifikat |
 | 📄 **Spickzettel** | Alle Tabellen auf einer Seite (druckbar) |
@@ -30,7 +29,7 @@ Auf dem Handy: Seite öffnen → Browser-Menü → **„Zum Startbildschirm hinz
 3. Beispielsatz bei `ex:` ergänzen: `ex('Ev{de}yim.', 'Ich bin zu Hause.', 'أنا في البيت.'),` – `{…}` markiert die Endung.
 4. Speichern → `git commit` → `git push`. GitHub baut und veröffentlicht automatisch (ca. 1 Minute).
 
-### Neuer Fehler aus einem Chat
+### Neue „Korrigiere den Satz“-Übung
 1. In der Lektion bei `drills:` ergänzen: `{ t: 'fix', w: 'falscher Satz', a: ['richtiger Satz'], why: T('Erklärung', 'الشرح') },`
 2. Erscheint automatisch unter **Meine Fehler** und im Fehler-Training.
 

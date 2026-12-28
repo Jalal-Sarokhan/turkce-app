@@ -1,7 +1,5 @@
 import { T, ex, v, type Lesson } from '../types';
 
-const NB = (de: string, ar: string) => T(`Dein Notizbuch: ${de}`, `دفترك: ${ar}`);
-
 export const a2: Lesson[] = [
   // ------------------------------------------------------------------
   {
@@ -10,7 +8,6 @@ export const a2: Lesson[] = [
     icon: '🧩',
     title: { tr: 'Ad tamlaması', de: 'Genitivkonstruktion (İzafet)', ar: 'المضاف والمضاف إليه' },
     summary: T('ev pencere{si} · ev{in} pencere{si} · Ali’nin anne{sinin} ev{i}', 'ev penceresi · evin penceresi · Ali’nin annesinin evi'),
-    source: NB('„Ad (isim) Tamlaması“ (Belirtisiz / Belirtili / Zincirleme) + Gemini: „Evin bahçesinin kapısının anahtarı“', '«Ad (isim) Tamlaması» + Gemini: «Evin bahçesinin kapısının anahtarı»'),
     sections: [
       {
         h: T('1. Unbestimmt (Belirtisiz): nur das 2. Wort hat -(s)ı', '١. غير معرّف: الكلمة الثانية فقط تأخذ -(s)ı'),
@@ -86,7 +83,6 @@ export const a2: Lesson[] = [
     icon: '🫵',
     title: { tr: 'Zamirlerin hâlleri', de: 'Pronomen in allen Fällen', ar: 'تصريف الضمائر' },
     summary: T('beni, bana, benden, benimle – „Hocan ne demek?“', 'beni و bana و benden و benimle – «Hocan ne demek?»'),
-    source: NB('Tabelle auf der EnBW-Seite (beni / bana / benden / benimle)', 'الجدول على صفحة EnBW (beni / bana / benden / benimle)'),
     sections: [
       {
         h: T('Die Tabelle', 'الجدول'),
@@ -143,14 +139,13 @@ export const a2: Lesson[] = [
     icon: '🪞',
     title: { tr: 'Dönüşlülük zamiri: kendi', de: 'Reflexivpronomen kendi', ar: 'ضمير النفس: kendi' },
     summary: T('kendim, kendin, kendisi … „selbst“ – und feste Ausdrücke.', 'kendim و kendin و kendisi … «بنفسي» – وتعابير ثابتة.'),
-    source: NB('„Dönüşlülük Zamiri“ + „Kendi kendine, kendiliğinden, kendi adına …“', '«Dönüşlülük Zamiri» + «Kendi kendine، kendiliğinden، kendi adına …»'),
     sections: [
       {
         h: T('Formen', 'الصيغ'),
         table: { head: ['', 'selbst', 'العربية'], rows: [['ben', 'kendim', 'نفسي'], ['sen', 'kendin', 'نفسك'], ['o', 'kendisi', 'نفسه'], ['biz', 'kendimiz', 'أنفسنا'], ['siz', 'kendiniz', 'أنفسكم'], ['onlar', 'kendileri', 'أنفسهم']] },
       },
       {
-        h: T('Beispiele aus deinem Notizbuch', 'أمثلة من دفترك'),
+        h: T('Beispiele', 'أمثلة'),
         ex: [
           ex('Kimsenin yardımına ihtiyacım yok, bu işi {kendim} yapabilirim.', 'Ich brauche niemandes Hilfe, diese Arbeit kann ich selbst machen.', 'لا أحتاج مساعدة أحد، يمكنني القيام بهذا العمل بنفسي.'),
           ex('Ödevlerini {kendin} yap.', 'Mach deine Hausaufgaben selbst.', 'اكتب وظائفك بنفسك.'),
@@ -192,7 +187,6 @@ export const a2: Lesson[] = [
     icon: '🌫️',
     title: { tr: 'Belgisiz zamirler', de: 'Indefinitpronomen', ar: 'الضمائر المبهمة' },
     summary: T('kimse, herkes, hepsi, çoğu, bazıları, biri, şey, başkası, herhangi …', 'kimse و herkes و hepsi و çoğu و bazıları و biri و şey و başkası و herhangi …'),
-    source: NB('„Belgisiz Zamirler“ + Sätze „Biri bizi gözetliyor“, „Öğrencilerin çoğu …“, „Bütününü görmeden …“', '«Belgisiz Zamirler» + جمل «Biri bizi gözetliyor» و«Öğrencilerin çoğu …»'),
     sections: [
       {
         h: T('Liste', 'القائمة'),
@@ -256,7 +250,6 @@ export const a2: Lesson[] = [
     icon: '🧷',
     title: { tr: 'İlgi zamiri -ki ve bağlaç ki', de: '-ki: der/die/das von …', ar: '-ki: الاسم الموصول وأداة الربط' },
     summary: T('benimki, masadaki kalem, yarınki sınav, Çalış ki başarasın.', 'benimki و masadaki kalem و yarınki sınav و Çalış ki başarasın.'),
-    source: NB('„İlgi Zamiri ki“ (benimki, Meryem’inki, Pazar günkü, masadaki, otobüsteki şoför …) + Gemini-Übung „-deki / -ki“', '«İlgi Zamiri ki» + تمرين Gemini «-deki / -ki»'),
     sections: [
       {
         h: T('1. -ki ersetzt ein Nomen („meins“)', '١. -ki تعوّض عن الاسم («الذي لي»)'),
@@ -339,7 +332,6 @@ export const a2: Lesson[] = [
     icon: '🔁',
     title: { tr: 'Geniş zaman', de: 'Aorist: Gewohnheiten & Fakten', ar: 'الزمن الواسع: العادات والحقائق' },
     summary: T('okur, yapar, gelir · yapmam, yapmaz · gelir misin?', 'okur و yapar و gelir · yapmam و yapmaz · gelir misin?'),
-    source: NB('„Geniş Zaman (A2)“, „الزمن الواسع مع النفي“ + viele Gemini-Drills (Her sabah saat altıda işe başlarım …)', '«Geniş Zaman (A2)» و«الزمن الواسع مع النفي» + تمارين Gemini كثيرة'),
     sections: [
       {
         h: T('Wann?', 'متى نستخدمه؟'),
@@ -374,7 +366,7 @@ export const a2: Lesson[] = [
         p: T('Frage: Verb + Aorist + mı + Person: oku{r mu}? yapar {mı}? gider {mi}? görür {mü}? – negativ: yapmaz {mısın}?', 'السؤال: الفعل + الزمن الواسع + mı + الضمير: okur mu؟ yapar mı؟ – المنفي: yapmaz mısın؟'),
       },
       {
-        h: T('Beispiele aus deinen Übungen', 'أمثلة من تمارينك'),
+        h: T('Beispiele', 'أمثلة'),
         ex: [
           ex('Her sabah Kuran oku{rum}.', 'Jeden Morgen lese ich den Koran.', 'كل صباح أقرأ القرآن.'),
           ex('Sen güzel futbol oyna{rsın}.', 'Du spielst gut Fußball.', 'أنت تلعب كرة القدم جيداً.'),
@@ -439,7 +431,6 @@ export const a2: Lesson[] = [
     icon: '⏩',
     title: { tr: 'Gelecek zaman', de: 'Futur -ecek / -acak', ar: 'المستقبل -ecek / -acak' },
     summary: T('yazacağım, bileceksin, okuyacak · gelmeyecek mi?', 'yazacağım و bileceksin و okuyacak · gelmeyecek mi?'),
-    source: NB('„Gelecek Zaman“ (Tabelle yaz / bil / oku / gör + Sätze „Yarın anneme mektup yazacağım“ …)', '«Gelecek Zaman» (جدول yaz / bil / oku / gör + جمل)'),
     sections: [
       {
         h: T('Bildung', 'التكوين'),
@@ -506,7 +497,6 @@ export const a2: Lesson[] = [
     icon: '📣',
     title: { tr: 'Emir kipi', de: 'Imperativ', ar: 'فعل الأمر' },
     summary: T('yap, yapsın, yapın, yapsınlar · yapma!', 'yap و yapsın و yapın و yapsınlar · yapma!'),
-    source: NB('„Emir Kipi“ (Tabelle yapmak / gitmek / okumak / görmek, Bana sesini yükseltme, Dışarı çıkmayın …)', '«Emir Kipi» (جدول + جمل)'),
     sections: [
       {
         h: T('Formen', 'الصيغ'),
@@ -535,7 +525,7 @@ export const a2: Lesson[] = [
           ex('Herkes bu kitabı oku{sun}.', 'Jeder soll dieses Buch lesen.', 'ليقرأ الجميع هذا الكتاب.'),
           ex('Kendine iyi bak!', 'Pass auf dich auf!', 'اعتنِ بنفسك!'),
         ],
-        tip: T('Achtung (deine Frage im Chat): „O gelsin“ (er soll kommen) ≠ „Sen gelirsin“. Der Imperativ für „sen“ ist nur der Stamm: {gel!}', 'انتبه (سؤالك في المحادثة): «O gelsin» (ليأتِ) ≠ «Sen gelirsin». الأمر للمخاطب هو الجذر فقط: {gel!}'),
+        tip: T('Achtung: „O gelsin“ (er soll kommen) ≠ „Sen gelirsin“. Der Imperativ für „sen“ ist nur der Stamm: {gel!}', 'انتبه: «O gelsin» (ليأتِ) ≠ «Sen gelirsin». الأمر للمخاطب هو الجذر فقط: {gel!}'),
       },
     ],
     vocab: [
@@ -565,7 +555,6 @@ export const a2: Lesson[] = [
     icon: '🙏',
     title: { tr: 'İstek kipi', de: 'Optativ: lass uns …, soll ich …?', ar: 'صيغة الطلب: لنفعل …، هل أفعل …؟' },
     summary: T('gideyim mi? · yapalım · Allah razı olsun.', 'gideyim mi? · yapalım · Allah razı olsun.'),
-    source: NB('„İstek Kipi“ (Tabelle yaz / oku / getir / gör, Var olasın, Çalış ki başarasın …) + Gemini-Drills', '«İstek Kipi» (جدول + Var olasın + Çalış ki başarasın …) + تمارين Gemini'),
     sections: [
       {
         h: T('Formen', 'الصيغ'),
@@ -626,7 +615,6 @@ export const a2: Lesson[] = [
     icon: '🗞️',
     title: { tr: 'Öğrenilen geçmiş zaman (-miş)', de: 'Erzählvergangenheit -miş', ar: 'الماضي النقلي -miş' },
     summary: T('„Es soll passiert sein“, Überraschung, Erinnerung: Ankara’da kaza olmuş.', '«يُقال إنه حدث»، المفاجأة، والذكرى: Ankara’da kaza olmuş.'),
-    source: NB('„Geçmiş zaman belirsiz“ (Ankara’da kaza oldu / olmuş, Sipariş ettiğim kitap dün gelmiş …) + „ma/me“-Seite', '«Geçmiş zaman belirsiz» + صفحة «ma/me»'),
     sections: [
       {
         h: T('-di oder -miş?', '-di أم -miş؟'),
@@ -703,7 +691,6 @@ export const a2: Lesson[] = [
     icon: '🏃',
     title: { tr: 'Sıfat-fiil -an / -en', de: 'Partizip -an: der …, der …', ar: 'اسم الفاعل -an / -en' },
     summary: T('gelen adam, uçan kuş, ödev yapmayan var mı?', 'gelen adam و uçan kuş و ödev yapmayan var mı?'),
-    source: NB('„an Eki – اسم الفاعل“ (Uçan kuş, Ağlayan bebek, Hata eden ceza bulur, Olan bitenler …) + Gemini-Drills', '«an Eki – اسم الفاعل» + تمارين Gemini'),
     sections: [
       {
         h: T('Bildung', 'التكوين'),
@@ -731,7 +718,7 @@ export const a2: Lesson[] = [
         ],
       },
       {
-        h: T('Kombiniert mit -erek (deine Gemini-Drills)', 'مع -erek (تمارينك مع Gemini)'),
+        h: T('Kombiniert mit -erek', 'مع -erek'),
         ex: [
           ex('Okula gel{en} öğrenci sınıfa gülerek girdi.', 'Der Schüler, der zur Schule kam, betrat lachend die Klasse.', 'الطالب الذي أتى إلى المدرسة دخل الصف ضاحكاً.'),
           ex('Konuş{mayan} adam köşede düşünerek oturdu.', 'Der Mann, der nicht sprach, saß nachdenklich in der Ecke.', 'الرجل الذي لم يتكلم جلس في الزاوية مفكراً.'),
@@ -741,7 +728,7 @@ export const a2: Lesson[] = [
           ex('Dersi anla{yan} öğrenci düşünerek soruya cevap verdi.', 'Der Schüler, der den Unterricht verstand, beantwortete nachdenklich die Frage.', 'الطالب الذي فهم الدرس أجاب عن السؤال مفكراً.'),
           ex('Dün odaya gir{en} adam yüksek sesle konuştu.', 'Der Mann, der gestern das Zimmer betrat, sprach laut.', 'الرجل الذي دخل الغرفة أمس تكلم بصوت عالٍ.'),
         ],
-        tip: T('Deine Fehler: „Gelden öğrenci“ → {Gelen}, „Konuşmaya adam“ → {Konuşmayan}, „İçen çocuk sütünü“ → {Süt içen çocuk}, „Dersin anlayan“ → {Dersi anlayan}.', 'أخطاؤك: «Gelden» ← {Gelen}، «Konuşmaya adam» ← {Konuşmayan}، «Dersin anlayan» ← {Dersi anlayan}.'),
+        tip: T('Typische Fehler: „Gelden öğrenci“ → {Gelen}, „Konuşmaya adam“ → {Konuşmayan}, „İçen çocuk sütünü“ → {Süt içen çocuk}, „Dersin anlayan“ → {Dersi anlayan}.', 'أخطاء شائعة: «Gelden» ← {Gelen}، «Konuşmaya adam» ← {Konuşmayan}، «Dersin anlayan» ← {Dersi anlayan}.'),
       },
     ],
     vocab: [
@@ -776,7 +763,6 @@ export const a2: Lesson[] = [
     icon: '🌀',
     title: { tr: 'Zarf-fiil -erek, -madan, olarak', de: '-erek (indem), -madan (ohne zu), olarak (als)', ar: 'الحال -erek و -madan و olarak' },
     summary: T('gülerek, koşarak · görmeden · öğretmen olarak', 'gülerek و koşarak · görmeden · öğretmen olarak'),
-    source: NB('„erek – الحال“ (bakarak, giderek, okula koşarak gittim …) + „madan/meden“ + „olarak“', '«erek – الحال» + «madan/meden» + «olarak»'),
     sections: [
       {
         h: T('-(y)arak / -(y)erek: wie? auf welche Art?', '-(y)arak / -(y)erek: كيف؟ بأي حال؟'),
@@ -842,7 +828,6 @@ export const a2: Lesson[] = [
     icon: '➕',
     title: { tr: 'Zarf-fiil -ıp', de: '-ip: und dann …', ar: '-ip: ثم / و' },
     summary: T('Abdest alıp namaz kıldım · Kahvaltı yapıp evden çıkıyorum.', 'Abdest alıp namaz kıldım · Kahvaltı yapıp evden çıkıyorum.'),
-    source: NB('„ip Eki – عطف الأفعال“ (Ağlayıp, Yürüyüp, İzleyip, Abdest alıp …) + Gemini-Drills', '«ip Eki – عطف الأفعال» + تمارين Gemini'),
     sections: [
       {
         h: T('Zwei Handlungen verbinden', 'ربط فعلين'),
@@ -857,7 +842,7 @@ export const a2: Lesson[] = [
           ex('Önce eve uğra{yıp} çantayı al{ıp} buraya geldim.', 'Ich ging zuerst kurz nach Hause, holte die Tasche und kam hierher.', 'مررت أولاً على البيت وأخذت الحقيبة وأتيت إلى هنا.'),
           ex('Bana sesini yükselt{meyip} saygılı konuş.', 'Erhebe nicht die Stimme, sondern sprich respektvoll.', 'لا ترفع صوتك وتكلّم باحترام.'),
         ],
-        tip: T('„burdaya“ (dein Fehler) → {buraya}. Umgangssprachlich: {burda} = burada.', '«burdaya» (خطؤك) ← {buraya}. بالعامية: {burda} = burada.'),
+        tip: T('„burdaya“ → {buraya}. Umgangssprachlich: {burda} = burada.', '«burdaya» ← {buraya}. بالعامية: {burda} = burada.'),
       },
     ],
     vocab: [
@@ -887,7 +872,6 @@ export const a2: Lesson[] = [
     icon: '🎁',
     title: { tr: 'Sıfat-fiil -dık', de: 'Partizip -dik: das …, das ich …', ar: 'الصفة الفعلية -dık: الذي فعلته' },
     summary: T('beğendiğim araba · gönderdiğin kargo · çözdüğümüz sorular', 'beğendiğim araba · gönderdiğin kargo · çözdüğümüz sorular'),
-    source: T('Gemini-Chat: „Beğendiğin arabayı …“, „gönderdiğin kargo“, „hazırladığımız planı“ + Abschlussbericht (Phase 4)', 'محادثة Gemini: «Beğendiğin arabayı …» و«gönderdiğin kargo» و«hazırladığımız planı» + التقرير الختامي'),
     sections: [
       {
         h: T('Bildung: Stamm + dık + Possessiv', 'التكوين: الجذر + dık + الملكية'),
@@ -919,7 +903,7 @@ export const a2: Lesson[] = [
           ex('De{diğim} gibi yapmadınız.', 'Ihr habt es nicht so gemacht, wie ich gesagt habe.', 'لم تفعلوا كما قلت.'),
           ex('Ne demek iste{diğini} anlamadım.', 'Ich habe nicht verstanden, was du sagen willst.', 'لم أفهم ما تريد قوله.'),
         ],
-        tip: T('Verwechslungsgefahr (aus deinem Gemini-Bericht): {gönderdiğin} (das du geschickt hast) · {gönderilen} (das geschickt wurde) · {gönderildin} (du wurdest geschickt). Und {senin}, nicht „seninen“.', 'احذر الخلط (من تقرير Gemini): {gönderdiğin} (الذي أرسلته) · {gönderilen} (الذي أُرسل) · {gönderildin} (أُرسلتَ أنت). و{senin} وليس «seninen».'),
+        tip: T('Verwechslungsgefahr: {gönderdiğin} (das du geschickt hast) · {gönderilen} (das geschickt wurde) · {gönderildin} (du wurdest geschickt). Und {senin}, nicht „seninen“.', 'احذر الخلط: {gönderdiğin} (الذي أرسلته) · {gönderilen} (الذي أُرسل) · {gönderildin} (أُرسلتَ أنت). و{senin} وليس «seninen».'),
       },
     ],
     vocab: [
@@ -952,7 +936,6 @@ export const a2: Lesson[] = [
     icon: '🏗️',
     title: { tr: 'Cümle yapısı ve vurgu', de: 'Satzbau & Betonung', ar: 'تركيب الجملة والتأكيد' },
     summary: T('Subjekt – Ergänzungen – Verb am Ende. Das Wichtigste steht direkt vor dem Verb.', 'الفاعل – المتممات – الفعل في النهاية. الأهم يأتي مباشرة قبل الفعل.'),
-    source: NB('„تشكيل الجملة“ (Tümleç, Vurgu, Fragen nach Satzgliedern: Jalal bugün nereye gitti?) + Gemini: „Wie baut man türkische Sätze?“', '«تشكيل الجملة» + سؤالك لـ Gemini عن تركيب الجملة'),
     sections: [
       {
         h: T('Grundordnung: S – O – V', 'الترتيب الأساسي: فاعل – مفعول – فعل'),
@@ -988,7 +971,7 @@ export const a2: Lesson[] = [
           ex('Adam hasta ol{masına rağmen} ilacı içmemiş.', 'Obwohl der Mann krank war, nahm er die Medizin nicht.', 'رغم أن الرجل كان مريضاً لم يأخذ الدواء.'),
           ex('Öğrenci bütün gece çalış{masına rağmen} sınavda başarılı olamamış.', 'Obwohl der Schüler die ganze Nacht lernte, bestand er nicht.', 'رغم أن الطالب درس طوال الليل لم ينجح في الامتحان.'),
         ],
-        tip: T('{çalışmama} = mein Lernen · {çalışmamama} = mein Nicht-Lernen. Deine Fehler: „evdeymiş rağmen“, „hastaymışa rağmen“ → {olmasına rağmen}.', '{çalışmama} = دراستي · {çalışmamama} = عدم دراستي. أخطاؤك: «evdeymiş rağmen» ← {olmasına rağmen}.'),
+        tip: T('{çalışmama} = mein Lernen · {çalışmamama} = mein Nicht-Lernen. Typische Fehler: „evdeymiş rağmen“, „hastaymışa rağmen“ → {olmasına rağmen}.', '{çalışmama} = دراستي · {çalışmamama} = عدم دراستي. أخطاء شائعة: «evdeymiş rağmen» ← {olmasına rağmen}.'),
       },
     ],
     vocab: [
@@ -1018,8 +1001,7 @@ export const a2: Lesson[] = [
     level: 'A2',
     icon: '🕌',
     title: { tr: 'Din ve günlük hayat', de: 'Religion & Alltag', ar: 'الدين والحياة اليومية' },
-    summary: T('Namaz, abdest, dua – Wortschatz aus deinem Notizbuch.', 'الصلاة والوضوء والدعاء – مفردات من دفترك.'),
-    source: NB('„İslam – Namaz“ (beş vakit, abdest almak, namaz kılmak, Kıble ne taraftadır? …)', '«İslam – Namaz»'),
+    summary: T('Namaz, abdest, dua – wichtiger Wortschatz.', 'الصلاة والوضوء والدعاء – مفردات مهمة.'),
     sections: [
       {
         h: T('Die fünf Gebetszeiten', 'أوقات الصلاة الخمسة'),

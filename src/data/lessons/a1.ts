@@ -1,7 +1,5 @@
 import { T, ex, v, type Lesson } from '../types';
 
-const NB = (de: string, ar: string) => T(`Dein Notizbuch: ${de}`, `دفترك: ${ar}`);
-
 export const a1: Lesson[] = [
   // ------------------------------------------------------------------ 1
   {
@@ -10,7 +8,6 @@ export const a1: Lesson[] = [
     icon: '🔤',
     title: { tr: 'Alfabe', de: 'Alphabet & Aussprache', ar: 'الأبجدية واللفظ' },
     summary: T('29 Buchstaben – jeder wird immer gleich ausgesprochen.', '٢٩ حرفاً – كل حرف يُلفظ دائماً بنفس الطريقة.'),
-    source: T('Basis aus TDK-Rechtschreibung (Yazım Kılavuzu) & deinen Gemini-Korrekturen (ı/i, ğ, ş)', 'مبني على قواعد الإملاء لمؤسسة اللغة التركية وتصحيحاتك مع Gemini (ı/i، ğ، ş)'),
     sections: [
       {
         h: T('Die 29 Buchstaben', 'الحروف التسعة والعشرون'),
@@ -56,8 +53,8 @@ export const a1: Lesson[] = [
       {
         h: T('Die typischen Fallen', 'الأخطاء الشائعة'),
         p: T(
-          'Aus deinem Gemini-Chat: Die meisten Korrekturen waren fehlende Punkte – yilin → {yılın}, kis → {kış}, soguk → {soğuk}, sevdiginiz → {sevdiğiniz}. Ein fehlender Punkt kann die Bedeutung ändern!',
-          'من محادثاتك مع Gemini: أكثر التصحيحات كانت بسبب النقاط الناقصة – yilin ← {yılın}، kis ← {kış}، soguk ← {soğuk}. النقطة الناقصة قد تغيّر المعنى!',
+          'Die häufigsten Fehler sind fehlende Punkte – yilin → {yılın}, kis → {kış}, soguk → {soğuk}, sevdiginiz → {sevdiğiniz}. Ein fehlender Punkt kann die Bedeutung ändern!',
+          'أكثر الأخطاء شيوعاً سببها النقاط الناقصة – yilin ← {yılın}، kis ← {kış}، soguk ← {soğuk}. النقطة الناقصة قد تغيّر المعنى!',
         ),
         ex: [
           ex('{kız} – {kiz}', 'Mädchen (kız) – kein Wort (kiz)', 'بنت (kız)'),
@@ -101,7 +98,6 @@ export const a1: Lesson[] = [
     icon: '🎵',
     title: { tr: 'Ses uyumu', de: 'Vokalharmonie & Lautregeln', ar: 'التوافق الصوتي وقواعد الأصوات' },
     summary: T('Der Schlüssel zu allen Endungen: a/e, ı/i/u/ü, Fıstıkçı Şahap und die Ketchup-Regel.', 'مفتاح كل اللواحق: a/e و ı/i/u/ü وقاعدة «فستقجي شهاب» وقاعدة «كاتشب».'),
-    source: NB('„Fıstıkçı Şahap“, „قاعدة كاتشب + حرف صوتي“, Personalendungen-Tabelle', '«Fıstıkçı Şahap» و«قاعدة كاتشب + حرف صوتي» وجدول لواحق الضمائر'),
     sections: [
       {
         h: T('Zweifache Harmonie: a / e', 'التوافق الثنائي: a / e'),
@@ -165,8 +161,8 @@ export const a1: Lesson[] = [
           'لا يلتقي حرفان صوتيان مباشرة. يأتي بينهما {y} (araba{y}a، öğrenci{y}im) أو {n} (araba{n}ın في الإضافة) أو {s} (kedi{s}i في الملكية للغائب).',
         ),
         tip: T(
-          'Ausnahme-Lehnwörter aus deinem Notizbuch: harf{ler}, saat{ler}, hayal{ler}, hal{ler}, kalp{ler}, rol{ler}, misal{ler}, sembol{ler}, gol{ler}, metal{ler}, seyahat{ler}, alkol{ler}, meşgul{ler}, ideal{ler}, petrol{ler}, protokol{ler} – sie nehmen helle Endungen.',
-          'كلمات دخيلة استثنائية من دفترك: harfler, saatler, hayaller, haller, kalpler, roller … – تأخذ لواحق أمامية (e/i).',
+          'Ausnahme-Lehnwörter: harf{ler}, saat{ler}, hayal{ler}, hal{ler}, kalp{ler}, rol{ler}, misal{ler}, sembol{ler}, gol{ler}, metal{ler}, seyahat{ler}, alkol{ler}, meşgul{ler}, ideal{ler}, petrol{ler}, protokol{ler} – sie nehmen helle Endungen.',
+          'كلمات دخيلة استثنائية: harfler, saatler, hayaller, haller, kalpler, roller … – تأخذ لواحق أمامية (e/i).',
         ),
       },
     ],
@@ -184,7 +180,7 @@ export const a1: Lesson[] = [
     ],
     drills: [
       { t: 'mc', q: T('Plural von „kitap“?', 'جمع «kitap»؟'), o: ['kitapler', 'kitaplar', 'kitablar', 'kitaplır'], a: 1 },
-      { t: 'mc', q: T('Plural von „saat“ (Uhr/Stunde)?', 'جمع «saat»؟'), o: ['saatlar', 'saatler'], a: 1, why: T('Lehnwort-Ausnahme aus deinem Notizbuch', 'كلمة دخيلة استثنائية من دفترك') },
+      { t: 'mc', q: T('Plural von „saat“ (Uhr/Stunde)?', 'جمع «saat»؟'), o: ['saatlar', 'saatler'], a: 1, why: T('Lehnwort-Ausnahme', 'كلمة دخيلة استثنائية') },
       { t: 'mc', q: T('„im Regal“', '«على الرف»'), o: ['rafda', 'rafta', 'rafde', 'rafte'], a: 1, why: T('f gehört zu Fıstıkçı Şahap → t', 'f من حروف فستقجي شهاب ← t') },
       { t: 'mc', q: T('„das Buch“ (Akkusativ)', '«الكتاب» (مفعول به)'), o: ['kitapı', 'kitabı', 'kitabi', 'kitapi'], a: 1 },
       { t: 'mc', q: T('„sein/ihr Name“ – Farbe: renk → ?', 'renk + لاحقة الملكية للغائب ← ؟'), o: ['renki', 'rengi', 'renğı', 'renkı'], a: 1, why: T('nk → ng', 'nk ← ng') },
@@ -201,7 +197,6 @@ export const a1: Lesson[] = [
     icon: '👋',
     title: { tr: 'Selamlaşma', de: 'Begrüßung & Höflichkeit', ar: 'التحية والمجاملة' },
     summary: T('Die wichtigsten Sätze für jeden Tag.', 'أهم العبارات اليومية.'),
-    source: T('Gemini-Übung (İyi günler / İyiyim) + Standard-Lehrwerk Yedi İklim A1, Ünite 1', 'تمرين Gemini (İyi günler / İyiyim) + سلسلة Yedi İklim A1 الوحدة ١'),
     sections: [
       {
         h: T('Begrüßen & verabschieden', 'التحية والوداع'),
@@ -273,7 +268,6 @@ export const a1: Lesson[] = [
     icon: '🔢',
     title: { tr: 'Sayılar', de: 'Zahlen', ar: 'الأرقام' },
     summary: T('0 bis Milliarde – einfach Bausteine aneinanderreihen.', 'من الصفر إلى المليار – فقط نركّب القطع بجانب بعضها.'),
-    source: NB('Zahlenseite (0–100, bin, milyon, milyar, 1993, 53 823 …)', 'صفحة الأرقام (٠–١٠٠، ألف، مليون، مليار، ١٩٩٣ …)'),
     sections: [
       {
         h: T('0 – 10', '٠ – ١٠'),
@@ -333,7 +327,6 @@ export const a1: Lesson[] = [
     icon: '🥇',
     title: { tr: 'Sıra sayıları', de: 'Ordnungszahlen', ar: 'الأعداد الترتيبية' },
     summary: T('Zahl + -ıncı/-inci/-uncu/-üncü (nach Vokal: -ncı …).', 'العدد + -ıncı/-inci/-uncu/-üncü (بعد حرف صوتي: -ncı …).'),
-    source: NB('Seite „Birinci … Milyarıncı“', 'صفحة «Birinci … Milyarıncı»'),
     sections: [
       {
         h: T('Bildung', 'طريقة التكوين'),
@@ -386,7 +379,6 @@ export const a1: Lesson[] = [
     icon: '🙋',
     title: { tr: 'Şahıs zamirleri', de: 'Personalpronomen & „sein“', ar: 'الضمائر الشخصية وفعل الكون' },
     summary: T('ben öğretmen{im} – „sein“ ist im Türkischen eine Endung.', 'ben öğretmen{im} – فعل «يكون» في التركية مجرد لاحقة.'),
-    source: NB('„Şahıs Zamirleri“ + Tabelle zayıf / öğretmen / doktor / aktör / güçlü', '«Şahıs Zamirleri» + جدول zayıf / öğretmen / doktor / aktör / güçlü'),
     sections: [
       {
         h: T('Die Pronomen', 'الضمائر'),
@@ -430,7 +422,7 @@ export const a1: Lesson[] = [
           ex('O doktor {değil}, öğretmen.', 'Er ist kein Arzt, sondern Lehrer.', 'هو ليس طبيباً، بل معلّم.'),
           ex('Mutlu musun? – Evet, mutlu{yum}. Üzgün değilim.', 'Bist du glücklich? – Ja. Ich bin nicht traurig.', 'هل أنت سعيد؟ – نعم، أنا سعيد. لست حزيناً.'),
         ],
-        tip: T('Deine häufigsten Fehler im Chat: „Ben hastım“ → {hastayım}, „Ben evdayım“ → {evdeyim}, „Ben bekaryım“ → {bekarım}, „Ben erkekyim“ → {erkeğim}, „Ben mutluyım“ → {mutluyum}.', 'أكثر أخطائك في المحادثة: «Ben hastım» ← {hastayım}، «Ben evdayım» ← {evdeyim}، «Ben bekaryım» ← {bekarım}، «Ben erkekyim» ← {erkeğim}، «Ben mutluyım» ← {mutluyum}.'),
+        tip: T('Häufige Fehler: „Ben hastım“ → {hastayım}, „Ben evdayım“ → {evdeyim}, „Ben bekaryım“ → {bekarım}, „Ben erkekyim“ → {erkeğim}, „Ben mutluyım“ → {mutluyum}.', 'أخطاء شائعة: «Ben hastım» ← {hastayım}، «Ben evdayım» ← {evdeyim}، «Ben bekaryım» ← {bekarım}، «Ben erkekyim» ← {erkeğim}، «Ben mutluyım» ← {mutluyum}.'),
       },
     ],
     vocab: [
@@ -466,7 +458,6 @@ export const a1: Lesson[] = [
     icon: '📦',
     title: { tr: 'Koşaç tümcesi · var / yok', de: 'Nominalsatz, var & yok', ar: 'الجملة الاسمية و var / yok' },
     summary: T('Sätze ohne Verb und „es gibt / es gibt nicht“.', 'جمل بدون فعل و«يوجد / لا يوجد».'),
-    source: NB('„Koşaç Tümcesi“ (Hava soğuk, Bu kitap …) + „Burada iki masa var“', '«Koşaç Tümcesi» (Hava soğuk, Bu kitap …) + «Burada iki masa var»'),
     sections: [
       {
         h: T('Satz ohne Verb', 'جملة بدون فعل'),
@@ -492,7 +483,7 @@ export const a1: Lesson[] = [
           ex('Cuma günü toplantım {var}.', 'Am Freitag habe ich eine Besprechung.', 'لديّ اجتماع يوم الجمعة.'),
           ex('Kimsenin yardımına ihtiyacım {yok}.', 'Ich brauche niemandes Hilfe.', 'لا أحتاج مساعدة أحد.'),
         ],
-        tip: T('Haben = Possessiv + var: {plan-ım var} (mein Plan existiert). Frage: {var mı? / yok mu?} – nicht „var me“ (aus deinem Chat).', 'الملكية + var: {planım var}. السؤال: {var mı? / yok mu?} – وليس «var me» (من محادثتك).'),
+        tip: T('Haben = Possessiv + var: {plan-ım var} (mein Plan existiert). Frage: {var mı? / yok mu?} – nicht „var me“.', 'الملكية + var: {planım var}. السؤال: {var mı? / yok mu?} – وليس «var me».'),
       },
     ],
     vocab: [
@@ -524,7 +515,6 @@ export const a1: Lesson[] = [
     icon: '📅',
     title: { tr: 'Haftanın günleri', de: 'Wochentage', ar: 'أيام الأسبوع' },
     summary: T('Pazartesi bis Pazar, „Bugün günlerden ne?“', 'من الاثنين إلى الأحد، «ما اليوم؟»'),
-    source: NB('„Haftanın günleri“, „Hafta içi / Hafta sonu“, „Önümüzdeki hafta“', '«Haftanın günleri» و«Hafta içi / Hafta sonu» و«Önümüzdeki hafta»'),
     sections: [
       {
         h: T('Die sieben Tage', 'الأيام السبعة'),
@@ -596,7 +586,6 @@ export const a1: Lesson[] = [
     icon: '🗓️',
     title: { tr: 'Aylar', de: 'Monate & Jahr', ar: 'الأشهر والسنة' },
     summary: T('Ocak bis Aralık, „Hangi aydayız?“', 'من كانون الثاني إلى كانون الأول، «في أي شهر نحن؟»'),
-    source: NB('Monatsseite (Ocak … Aralık, Hangi aydayız?, Bir yılda on iki ay var)', 'صفحة الأشهر (Ocak … Aralık، Hangi aydayız؟، Bir yılda on iki ay var)'),
     sections: [
       {
         h: T('Die zwölf Monate', 'الأشهر الاثنا عشر'),
@@ -628,7 +617,7 @@ export const a1: Lesson[] = [
           ex('Bir yılda on iki ay var.', 'Ein Jahr hat zwölf Monate.', 'في السنة اثنا عشر شهراً.'),
           ex('Otuz Temmuz bin dokuz yüz doksan üç', '30. Juli 1993', '٣٠ تموز ١٩٩٣'),
         ],
-        tip: T('„Ocakdayız“ (dein Chat) → {Ocaktayız}: k gehört zu Fıstıkçı Şahap → -ta. {ay} = Monat/Mond, {yıl / sene} = Jahr.', '«Ocakdayız» (محادثتك) ← {Ocaktayız}: k من حروف فستقجي شهاب ← -ta. {ay} = شهر/قمر، {yıl / sene} = سنة.'),
+        tip: T('„Ocakdayız“ → {Ocaktayız}: k gehört zu Fıstıkçı Şahap → -ta. {ay} = Monat/Mond, {yıl / sene} = Jahr.', '«Ocakdayız» ← {Ocaktayız}: k من حروف فستقجي شهاب ← -ta. {ay} = شهر/قمر، {yıl / sene} = سنة.'),
       },
     ],
     vocab: [
@@ -656,7 +645,6 @@ export const a1: Lesson[] = [
     icon: '🍂',
     title: { tr: 'Mevsimler ve hava', de: 'Jahreszeiten & Wetter', ar: 'الفصول والطقس' },
     summary: T('İlkbahar, yaz, sonbahar, kış – und wie man übers Wetter spricht.', 'الربيع والصيف والخريف والشتاء – وكيف نتكلم عن الطقس.'),
-    source: NB('„Mevsimler“ + Gemini: „Bence bahar yılın en güzel mevsimidir“, „Bu kış çok yağmurlu …“', '«Mevsimler» + Gemini: «Bence bahar yılın en güzel mevsimidir» و«Bu kış çok yağmurlu …»'),
     sections: [
       {
         h: T('Die vier Jahreszeiten', 'الفصول الأربعة'),
@@ -672,7 +660,7 @@ export const a1: Lesson[] = [
         tip: T('{yazın} und {kışın} sind feste Formen („im Sommer / im Winter“).', '{yazın} و{kışın} صيغ ثابتة («في الصيف / في الشتاء»).'),
       },
       {
-        h: T('Sätze aus deinen Übungen', 'جمل من تمارينك'),
+        h: T('Beispielsätze', 'جمل أمثلة'),
         ex: [
           ex('Yaz geldi.', 'Der Sommer ist gekommen.', 'أتى الصيف.'),
           ex('Hangi mevsimdeyiz? – İlkbahardayız.', 'Welche Jahreszeit haben wir? – Frühling.', 'في أي فصل نحن؟ – في الربيع.'),
@@ -694,7 +682,7 @@ export const a1: Lesson[] = [
           ex('Güneşli ve sıcak.', 'Sonnig und heiß.', 'مشمس وحار.'),
           ex('Dün hava sıcaktı.', 'Gestern war es heiß.', 'كان الجو حاراً أمس.'),
         ],
-        tip: T('„Bugün hava çok soğuklu“ (dein Chat) → {soğuk} reicht. „-lu“ bedeutet „mit“: yağmur{lu} = regnerisch.', '«soğuklu» (محادثتك) ← {soğuk} تكفي. اللاحقة «-lu» تعني «ذو»: yağmurlu = ممطر.'),
+        tip: T('„Bugün hava çok soğuklu“ → {soğuk} reicht. „-lu“ bedeutet „mit“: yağmur{lu} = regnerisch.', '«soğuklu» ← {soğuk} تكفي. اللاحقة «-lu» تعني «ذو»: yağmurlu = ممطر.'),
       },
     ],
     vocab: [
@@ -733,7 +721,6 @@ export const a1: Lesson[] = [
     icon: '🎨',
     title: { tr: 'Renkler', de: 'Farben', ar: 'الألوان' },
     summary: T('Grundfarben, hell/dunkel und „Bunun rengi ne?“', 'الألوان الأساسية والفاتح/الغامق و«ما لون هذا؟»'),
-    source: NB('„Renkler“ (Kızılay, Akdeniz, Karadeniz, altın rengi …) + EnBW-Seite „Bu ne renk?“', '«Renkler» (Kızılay، Akdeniz، Karadeniz، altın rengi …) + صفحة «Bu ne renk?»'),
     sections: [
       {
         h: T('Grundfarben', 'الألوان الأساسية'),
@@ -786,7 +773,7 @@ export const a1: Lesson[] = [
           ex('Limon sarı.', 'Die Zitrone ist gelb.', 'الليمون أصفر.'),
           ex('Kırmızı elma – Elma kırmızı.', 'roter Apfel – Der Apfel ist rot.', 'تفاحة حمراء – التفاحة حمراء.'),
         ],
-        tip: T('„En renkler yeşil seviyorum“ (dein Chat) → {En sevdiğim renk yeşil} oder {En çok yeşili seviyorum}.', '«En renkler yeşil seviyorum» (محادثتك) ← {En sevdiğim renk yeşil} أو {En çok yeşili seviyorum}.'),
+        tip: T('„En renkler yeşil seviyorum“ → {En sevdiğim renk yeşil} oder {En çok yeşili seviyorum}.', '«En renkler yeşil seviyorum» ← {En sevdiğim renk yeşil} أو {En çok yeşili seviyorum}.'),
       },
     ],
     vocab: [
@@ -824,7 +811,6 @@ export const a1: Lesson[] = [
     icon: '❓',
     title: { tr: 'Soru zamirleri', de: 'Fragewörter & mı/mi', ar: 'أدوات الاستفهام' },
     summary: T('ne, kim, nerede, nasıl, kaç … und die Fragepartikel mı/mi/mu/mü.', 'ne و kim و nerede و nasıl و kaç … وأداة السؤال mı/mi/mu/mü.'),
-    source: NB('Tabelle „Soru Zamirleri“ (Ne/Neyi/Neler/Neden, Kim/Kimi/Kimin, Nere/Nereye/Nereli …)', 'جدول «Soru Zamirleri»'),
     sections: [
       {
         h: T('Die Fragewörter', 'أدوات الاستفهام'),
@@ -847,7 +833,7 @@ export const a1: Lesson[] = [
         },
       },
       {
-        h: T('Beispiele aus deinem Notizbuch', 'أمثلة من دفترك'),
+        h: T('Beispiele', 'أمثلة'),
         ex: [
           ex('Elmayı yedim. – {Neyi} yedin?', 'Ich habe den Apfel gegessen. – Was hast du gegessen?', 'أكلت التفاحة. – ماذا أكلت؟'),
           ex('Geçen hafta sonu {neler} yaptın?', 'Was hast du letztes Wochenende alles gemacht?', 'ماذا فعلت في نهاية الأسبوع الماضي؟'),
@@ -901,7 +887,6 @@ export const a1: Lesson[] = [
     icon: '👉',
     title: { tr: 'İşaret zamirleri', de: 'Demonstrativa: bu · şu · o', ar: 'أسماء الإشارة' },
     summary: T('bu (nah), şu (mittel), o (fern) und burası, burada, buradan, buraya.', 'bu (قريب) و şu (متوسط) و o (بعيد) و burası و burada و buradan و buraya.'),
-    source: NB('Tabelle „İşaret Zamirleri“ + „Beriki / Öteki / Karşıki“', 'جدول «İşaret Zamirleri» + «Beriki / Öteki / Karşıki»'),
     sections: [
       {
         h: T('Die Tabelle', 'الجدول'),
@@ -956,7 +941,6 @@ export const a1: Lesson[] = [
     icon: '👥',
     title: { tr: 'Çoğul eki -lar / -ler', de: 'Plural & seine Sonderbedeutungen', ar: 'لاحقة الجمع -lar / -ler' },
     summary: T('-lar/-ler – und wofür man es noch benutzt: Familie, Respekt, „ungefähr“, „jeden“.', '-lar/-ler – واستخداماتها الأخرى: العائلة، الاحترام، «تقريباً»، «كل».'),
-    source: NB('Seite „lar / ler“ (Celaller, Ali Bey evdeler mi?, Akşamları, otuz beş yaşlarında …)', 'صفحة «lar / ler» (Celaller، Ali Bey evdeler mi?، Akşamları …)'),
     sections: [
       {
         h: T('Grundregel', 'القاعدة الأساسية'),
@@ -1014,7 +998,6 @@ export const a1: Lesson[] = [
     icon: '📍',
     title: { tr: 'Durum ekleri: -e, -de, -den', de: 'Fälle: wohin · wo · woher', ar: 'حروف الجر: إلى · في · من' },
     summary: T('-(y)a/-(y)e = nach/zu · -da/-de = in/bei · -dan/-den = von/aus.', '-(y)a/-(y)e = إلى · -da/-de = في/على/عند · -dan/-den = من/عن.'),
-    source: NB('„Durum – حروف الجر“ (Eve gidiyorum, Tahtaya yazdım, Hatay’da yaşıyorum, Kalemi dolapta sakladım, Benden uzak dur)', '«Durum – حروف الجر»'),
     sections: [
       {
         h: T('Dativ: -(y)a / -(y)e → wohin? wem?', 'حالة الاتجاه: -(y)a / -(y)e ← إلى أين؟ لمن؟'),
@@ -1083,7 +1066,6 @@ export const a1: Lesson[] = [
     icon: '🔑',
     title: { tr: 'İyelik ekleri', de: 'Possessiv: mein, dein, sein …', ar: 'لواحق الملكية' },
     summary: T('benim kedi{m}, senin kedi{n}, onun kedi{si} …', 'benim kedim (قطتي)، senin kedin (قطتك)، onun kedisi (قطته) …'),
-    source: NB('„İyelik Zamirleri“ + Tabelle kedi / masa / öğretmen / öykü', '«İyelik Zamirleri» + جدول kedi / masa / öğretmen / öykü'),
     sections: [
       {
         h: T('Die Endungen', 'اللواحق'),
@@ -1113,7 +1095,7 @@ export const a1: Lesson[] = [
           ex('Annemin adı Farida.', 'Meine Mutter heißt Farida.', 'اسم أمي فريدة.'),
           ex('Sırtım ağrıyor.', 'Mein Rücken tut weh.', 'ظهري يؤلمني.'),
         ],
-        tip: T('„Babanım adı“ (dein Chat) → {Babamın adı}: erst Possessiv (baba-m), dann Genitiv (-ın).', '«Babanım adı» (محادثتك) ← {Babamın adı}: أولاً الملكية (babam) ثم الإضافة (-ın).'),
+        tip: T('„Babanım adı“ → {Babamın adı}: erst Possessiv (baba-m), dann Genitiv (-ın).', '«Babanım adı» ← {Babamın adı}: أولاً الملكية (babam) ثم الإضافة (-ın).'),
       },
     ],
     vocab: [
@@ -1148,7 +1130,6 @@ export const a1: Lesson[] = [
     icon: '▶️',
     title: { tr: 'Şimdiki zaman (-iyor)', de: 'Präsens -iyor', ar: 'المضارع المستمر -iyor' },
     summary: T('Was gerade passiert oder bald geplant ist – mit Verneinung und Frage.', 'ما يحدث الآن أو المخطط له قريباً – مع النفي والسؤال.'),
-    source: NB('„Şimdiki Zaman“, Tabelle uyanmak/almak/hissetmek/öğretmek/giymek + „Zaman Ekleri mit Verneinung“', '«Şimdiki Zaman» وجدول uyanmak/almak/hissetmek/öğretmek/giymek + «النفي»'),
     sections: [
       {
         h: T('Bildung', 'التكوين'),
@@ -1164,7 +1145,7 @@ export const a1: Lesson[] = [
             ['onlar', 'al{ıyorlar}', 'al{mıyorlar}', 'alıyor{lar mı}?', 'almıyorlar mı?'],
           ],
         },
-        tip: T('Die Frage für „onlar“: {alıyorlar mı?} – nicht „alıyor mular“. (Hast du im Notizbuch selbst korrigiert ✓)', 'السؤال لـ «onlar»: {alıyorlar mı?} – وليس «alıyor mular». (صحّحتها بنفسك في الدفتر ✓)'),
+        tip: T('Die Frage für „onlar“: {alıyorlar mı?} – nicht „alıyor mular“.', 'السؤال لـ «onlar»: {alıyorlar mı?} – وليس «alıyor mular».'),
       },
       {
         h: T('Zeitwörter', 'كلمات الزمن'),
@@ -1192,7 +1173,7 @@ export const a1: Lesson[] = [
           ex('Ben gör{müyor} muyum?', 'Sehe ich (es) etwa nicht?', 'أليس أنا أرى؟'),
           ex('Kusuyor.', 'Er/Sie übergibt sich.', 'يتقيأ.'),
         ],
-        tip: T('Deine Fehler: „gediyourm“ → {gidiyorum}, „galiyourm“ → {geliyorum}, „Bem çalışmıyorum“ → {Ben} çalışmıyorum.', 'أخطاؤك: «gediyourm» ← {gidiyorum}، «galiyourm» ← {geliyorum}، «Bem» ← {Ben}.'),
+        tip: T('Typische Fehler: „gediyourm“ → {gidiyorum}, „galiyourm“ → {geliyorum}, „Bem çalışmıyorum“ → {Ben} çalışmıyorum.', 'أخطاء شائعة: «gediyourm» ← {gidiyorum}، «galiyourm» ← {geliyorum}، «Bem» ← {Ben}.'),
       },
     ],
     vocab: [
@@ -1234,7 +1215,6 @@ export const a1: Lesson[] = [
     icon: '🎯',
     title: { tr: 'Belirtme hâli (-ı)', de: 'Akkusativ: das bestimmte Objekt', ar: 'حالة المفعول به المعرّف' },
     summary: T('Elma yedim (irgendeinen Apfel) ↔ Elma{yı} yedim (den Apfel).', 'Elma yedim (أكلت تفاحاً) ↔ Elmayı yedim (أكلت التفاحة).'),
-    source: NB('„التعريف“-Seite (Elmayı yedim, Kitabı okudum, Ayağımı kırdım, Karşıdaki camiyi …) + Gemini zu „Kalemi dolapta sakladım“', 'صفحة «التعريف» + شرح Gemini لـ «Kalemi dolapta sakladım»'),
     sections: [
       {
         h: T('Wann -ı/-i/-u/-ü?', 'متى نضيف -ı/-i/-u/-ü؟'),
@@ -1283,7 +1263,6 @@ export const a1: Lesson[] = [
     icon: '🪪',
     title: { tr: 'Kişisel bilgi formu', de: 'Persönliche Angaben & Adresse', ar: 'المعلومات الشخصية والعنوان' },
     summary: T('Formulare ausfüllen und sich vorstellen – wie im Amt.', 'ملء الاستمارات والتعريف بنفسك – كما في الدوائر الرسمية.'),
-    source: NB('„Kişisel Bilgi formu“ + Adressseite (Mahalle, Cadde, Sokak, Daire, Posta kodu, çift sıfır, nokta com)', '«Kişisel Bilgi formu» + صفحة العنوان'),
     sections: [
       {
         h: T('Das Formular', 'الاستمارة'),
@@ -1323,13 +1302,13 @@ export const a1: Lesson[] = [
           ],
         },
         ex: [
-          ex('Fatih Mahallesi, Çiçek Sokak, Apartman No: 17, Daire 5, Antakya / Hatay', 'Beispieladresse aus deinem Notizbuch', 'عنوان مثال من دفترك'),
+          ex('Fatih Mahallesi, Çiçek Sokak, Apartman No: 17, Daire 5, Antakya / Hatay', 'Beispieladresse', 'عنوان مثال'),
           ex('0 (182) 538 48 00 – sıfır yüz seksen iki, beş yüz otuz sekiz, kırk sekiz, çift sıfır', 'Telefonnummern liest man in Gruppen (3+3+2+2). 00 = „çift sıfır“', 'تُقرأ الأرقام كمجموعات (٣+٣+٢+٢). 00 = «çift sıfır»'),
           ex('jalal@... nokta com', '„.“ heißt nokta', 'النقطة تُقال nokta'),
         ],
       },
       {
-        h: T('Sich vorstellen (aus deiner Gemini-Übung)', 'التعريف بالنفس (من تمرينك مع Gemini)'),
+        h: T('Sich vorstellen', 'التعريف بالنفس'),
         ex: [
           ex('TC’ni verir misin?', 'Gibst du mir deine Ausweisnummer?', 'هل تعطيني رقم هويتك؟'),
           ex('Adım Jalal, soyadım Sarokhan.', 'Mein Vorname ist Jalal, mein Nachname Sarokhan.', 'اسمي جلال، كنيتي ساروخان.'),
@@ -1340,7 +1319,7 @@ export const a1: Lesson[] = [
           ex('Hayır, ben bekarım. / Evet, evliyim.', 'Nein, ich bin ledig. / Ja, verheiratet.', 'لا، أنا أعزب. / نعم، متزوج.'),
           ex('Ben öğrenciyim. / Ben öğretmenim.', 'Ich bin Student. / Ich bin Lehrer.', 'أنا طالب. / أنا معلّم.'),
         ],
-        tip: T('Deine Chat-Fehler: „Suryıde geliyorum“ → {Suriye’den geliyorum}, „iki sana geldim“ → {iki sene önce geldim}, „Ben örağncım“ → {Ben öğrenciyim}, „Ben öğretmım“ → {Ben öğretmenim}, „Ben evlim“ → {Ben evliyim}.', 'أخطاؤك: «Suryıde geliyorum» ← {Suriye’den geliyorum}، «iki sana geldim» ← {iki sene önce geldim}، «Ben örağncım» ← {Ben öğrenciyim}، «Ben evlim» ← {Ben evliyim}.'),
+        tip: T('Typische Fehler: „Suryıde geliyorum“ → {Suriye’den geliyorum}, „iki sana geldim“ → {iki sene önce geldim}, „Ben örağncım“ → {Ben öğrenciyim}, „Ben öğretmım“ → {Ben öğretmenim}, „Ben evlim“ → {Ben evliyim}.', 'أخطاء شائعة: «Suryıde geliyorum» ← {Suriye’den geliyorum}، «iki sana geldim» ← {iki sene önce geldim}، «Ben örağncım» ← {Ben öğrenciyim}، «Ben evlim» ← {Ben evliyim}.'),
       },
     ],
     vocab: [
@@ -1380,7 +1359,6 @@ export const a1: Lesson[] = [
     icon: '🔗',
     title: { tr: 'Bağlaçlar', de: 'Konjunktionen', ar: 'أدوات الربط' },
     summary: T('ve, ama, fakat, ancak, çünkü, veya, hem … hem, ne … ne, de/da.', 've و ama و fakat و ancak و çünkü و veya و hem … hem و ne … ne و de/da.'),
-    source: NB('Konjunktionsseite (Too → de/da, Hem … hem, Ne … ne) + Gemini: Unterschied ancak / fakat', 'صفحة أدوات الربط + شرح Gemini للفرق بين ancak و fakat'),
     sections: [
       {
         h: T('Die wichtigsten', 'الأهم'),
@@ -1437,7 +1415,6 @@ export const a1: Lesson[] = [
     icon: '🤝',
     title: { tr: 'ile / -la / -le', de: '„mit“ und „und“', ar: '«مع» و«بـ»' },
     summary: T('Ahmet’le, benimle, arabayla – und „birlikte“.', 'Ahmet’le، benimle، arabayla – و«birlikte».'),
-    source: NB('Seite „ile – مع / و / بـ“ (Murat ile Ahmet, Benimle/Benle, Bununla, Arabayla, Kazmayla kazdı)', 'صفحة «ile – مع / و / بـ»'),
     sections: [
       {
         h: T('Drei Bedeutungen', 'ثلاثة معانٍ'),
@@ -1468,7 +1445,7 @@ export const a1: Lesson[] = [
           ex('Ahmet ile Murat {birlikte} sinemaya gidiyor.', 'Ahmet und Murat gehen zusammen ins Kino.', 'أحمد ومراد يذهبان معاً إلى السينما.'),
           ex('Benimle evlenir misin?', 'Willst du mich heiraten?', 'هل تتزوجينني؟'),
         ],
-        tip: T('„şununla / bunula“ in deinen Übungen → richtig ist {bununla} (mit diesem) bzw. {şununla}.', '«bunula» في تمارينك ← الصحيح {bununla} أو {şununla}.'),
+        tip: T('„bunula“ ist falsch → richtig ist {bununla} (mit diesem) bzw. {şununla}.', '«bunula» خطأ ← الصحيح {bununla} أو {şununla}.'),
       },
     ],
     vocab: [
@@ -1498,7 +1475,6 @@ export const a1: Lesson[] = [
     icon: '⏪',
     title: { tr: 'Görülen geçmiş zaman (-dı)', de: 'Vergangenheit -di & „war“ (idi)', ar: 'الماضي الشهودي -dı وكان (idi)' },
     summary: T('geldim, yaptın, gitti … und Hava sıcak{tı}, Evde yok{tun}.', 'geldim و yaptın و gitti … و Hava sıcaktı و Evde yoktun.'),
-    source: NB('„Geçmiş Zaman“ (Fiil + Geçmiş eki + Şahıs eki), „idi – كان“, „Dün akşam evde yoktun“ + Gemini: yoklardı / yoktular', '«Geçmiş Zaman» و«idi – كان» و«Dün akşam evde yoktun» + شرح Gemini'),
     sections: [
       {
         h: T('Verb + -dı + Personalendung', 'الفعل + -dı + لاحقة الضمير'),
@@ -1585,8 +1561,7 @@ export const a1: Lesson[] = [
     level: 'A1',
     icon: '🕰️',
     title: { tr: 'Saat kaç?', de: 'Uhrzeit', ar: 'كم الساعة؟' },
-    summary: T('geçiyor / var und geçe / kala – die Uhrzeit aus deinem A1-Test.', 'geçiyor / var و geçe / kala – الساعة من اختبار A1 الخاص بك.'),
-    source: T('Dein A1-Test mit Gemini („saat dörde çeyrek geçiyor“ ✗, „Saat beşe sekiz var“ ✓)', 'اختبار A1 مع Gemini («saat dörde çeyrek geçiyor» ✗، «Saat beşe sekiz var» ✓)'),
+    summary: T('geçiyor / var und geçe / kala', 'geçiyor / var و geçe / kala'),
     sections: [
       {
         h: T('Saat kaç? – Wie spät ist es?', 'كم الساعة؟'),
@@ -1638,7 +1613,7 @@ export const a1: Lesson[] = [
       { t: 'mc', q: T('4:15 – Saat kaç?', '٤:١٥ – كم الساعة؟'), o: ['Saat dörde çeyrek geçiyor.', 'Saat dördü çeyrek geçiyor.', 'Saat dört çeyrek var.'], a: 1, why: T('geçiyor → Akkusativ: dördü', 'geçiyor ← dördü') },
       { t: 'mc', q: T('4:52 – Saat kaç?', '٤:٥٢ – كم الساعة؟'), o: ['Saat beşe sekiz var.', 'Saat beşi sekiz var.', 'Saat dördü elli iki.'], a: 0 },
       { t: 'mc', q: T('um 9 Uhr', 'في الساعة التاسعة'), o: ['Saat dokuza.', 'Saat dokuzda.', 'Saat dokuzu.'], a: 1 },
-      { t: 'fix', w: 'Saat dörde çeyrek geçiyor', a: ['Saat dördü çeyrek geçiyor.'], why: T('Dein Testfehler: geçiyor verlangt den Akkusativ', 'خطأ اختبارك: geçiyor تتطلب المفعول به') },
+      { t: 'fix', w: 'Saat dörde çeyrek geçiyor', a: ['Saat dördü çeyrek geçiyor.'], why: T('geçiyor verlangt den Akkusativ', 'geçiyor تتطلب المفعول به') },
     ],
     gen: ['clock'],
   },

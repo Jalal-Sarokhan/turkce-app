@@ -671,3 +671,19 @@ export function levenshtein(/** @type {string} */ a, /** @type {string} */ b) {
   }
   return prev[n];
 }
+
+// ---------------------------------------------------------------- Adjektivbildung & Notwendigkeit
+
+/** -lı/-li/-lu/-lü (mit) bzw. -sız/-siz/-suz/-süz (ohne): şekerli, tuzsuz */
+export function adjLi(/** @type {string} */ noun, without = false) {
+  const w = noun.trim();
+  const u = h4(w);
+  return without ? w + 's' + u + 'z' : w + 'l' + u;
+}
+
+/** „X muss …“: benim gitmem lazım, onun gelmesi lazım */
+export function lazim(/** @type {string} */ inf, /** @type {number} */ p, negative = false) {
+  const stem = stemOf(inf);
+  const base = negative ? stem + 'm' + h2(stem) + 'm' + h2(stem) : stem + 'm' + h2(stem);
+  return `${possess(base, /** @type {0} */ (p))} lazım`;
+}

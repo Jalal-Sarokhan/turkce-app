@@ -19,20 +19,6 @@ const sources = [
   <h1><T de="Über diese App" ar="حول هذا التطبيق" /></h1>
 
   <section class="card lsec">
-    <h2><T de="Woraus sie gemacht ist" ar="مما صُنع" /></h2>
-    <div class="grid grid-2">
-      <div>
-        <h3>📓 <T de="Dein Notizbuch (58 Fotos)" ar="دفترك (٥٨ صورة)" /></h3>
-        <p><T de="Jede Seite wurde gelesen und in Lektionen übertragen – in deiner Reihenfolge: Zahlen, Monate, Farben, Wochentage, Jahreszeiten, Personalien, Fragewörter, Personalendungen, Kendi, Demonstrativa, Possessiv, -ki, Ketchup-Regel, Vergangenheit, İzafet, Präsens, Fälle, Aorist, Partizipien, Futur, Imperativ, Optativ, Verbalnomen, Können, -makta, Kausativ, Passiv, Reflexiv, -li/-siz. Deine Beispielsätze (z. B. „Biri bizi gözetliyor“, „Ne ekersen onu biçersin“) sind original übernommen." ar="قُرئت كل صفحة ونُقلت إلى دروس بترتيبك. جملك الأصلية (مثل «Biri bizi gözetliyor» و«Ne ekersen onu biçersin») منقولة كما هي." /></p>
-      </div>
-      <div>
-        <h3>💬 <T de="Dein Gemini-Chat (389 Nachrichten)" ar="محادثتك مع Gemini (٣٨٩ رسالة)" /></h3>
-        <p><T de={`Alle deine Sätze und Geminis Korrekturen wurden ausgewertet. Daraus entstanden ${st.mistakes} „Korrigiere-den-Satz“-Aufgaben mit deinen echten Fehlern und die Seite „Meine Fehler“. Die Übungsform (Arabisch → Türkisch übersetzen, strenge Zeile-für-Zeile-Korrektur, mehrere Regeln in einem Satz) übernimmt die App – nur sofort und unbegrenzt.`} ar={`حُلّلت كل جملك وتصحيحات Gemini، ومنها أُنشئ ${st.mistakes} تمريناً «صحّح الجملة» بأخطائك الحقيقية. طريقة التدريب (ترجمة من العربية، تصحيح صارم سطراً بسطر) يتبعها التطبيق – لكن فوراً وبلا حدود.`} /></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="card lsec">
     <h2><T de="Was drin ist" ar="المحتوى" /></h2>
     <div class="grid grid-4">
       <div class="stat"><b>{st.lessons}</b><span>Lektionen</span></div>
@@ -49,7 +35,7 @@ const sources = [
 
   <section class="card lsec">
     <h2><T de="Quellen für Regeln & Erklärungen" ar="مصادر القواعد والشروح" /></h2>
-    <p class="muted"><T de="Die Regeln und Erklärungen folgen diesen Standardwerken. Wo deine Notizen oder Gemini von der Norm abwichen, gilt die TDK-Norm (z. B. „deyin“ statt „diyin“) – mit Hinweis in der Lektion." ar="تتبع القواعد والشروح هذه المراجع. وحيث اختلفت ملاحظاتك أو Gemini عن المعيار، اعتُمد معيار مؤسسة اللغة التركية (مثل «deyin» بدل «diyin») مع ملاحظة في الدرس." /></p>
+    <p class="muted"><T de="Die Regeln und Erklärungen folgen diesen Standardwerken. Bei Zweifelsfällen gilt die TDK-Norm (z. B. „deyin“ statt „diyin“) – mit Hinweis in der Lektion." ar="تتبع القواعد والشروح هذه المراجع. وفي الحالات الملتبسة يُعتمد معيار مؤسسة اللغة التركية (مثل «deyin» بدل «diyin») مع ملاحظة في الدرس." /></p>
     <ul style="display:grid;gap:10px;padding-inline-start:18px">
       {
         sources.map((s) => (
