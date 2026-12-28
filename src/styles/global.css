@@ -1766,3 +1766,119 @@ html[dir='rtl'] .hero::after {
     font-size: 1.45rem;
   }
 }
+
+/* Profile */
+.profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.profile-btn .pname {
+  max-width: 9ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.profile-btn .pname:empty {
+  display: none;
+}
+@media (max-width: 440px) {
+  .profile-btn .pname {
+    display: none;
+  }
+}
+dialog.profile-dialog {
+  margin: auto;
+  max-height: calc(100dvh - 32px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 0;
+  width: min(440px, calc(100vw - 32px));
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+dialog.profile-dialog::backdrop {
+  background: rgb(10 16 28 / 0.45);
+  backdrop-filter: blur(3px);
+}
+.pd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px 6px;
+}
+.pd-head h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.pd-body {
+  padding: 6px 18px 20px;
+  display: grid;
+  gap: 10px;
+}
+.pd-list {
+  display: grid;
+  gap: 8px;
+}
+.pd-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: start;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+}
+.pd-item:hover {
+  border-color: var(--primary);
+}
+.pd-item.on {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.pd-emo {
+  font-size: 1.8rem;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--surface-2);
+  flex: none;
+}
+.pd-meta {
+  flex: 1;
+  min-width: 0;
+}
+.pd-meta b {
+  display: block;
+}
+.pd-meta small {
+  color: var(--muted);
+}
+.pd-form {
+  display: grid;
+  gap: 14px;
+}
+.emoji-pick {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+.emo-btn {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.emo-btn.on {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}

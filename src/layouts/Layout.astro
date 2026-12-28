@@ -47,7 +47,9 @@ const mobile = ['home', 'pratik', 'kelimeler', 'hatalar'];
     <script is:inline>
       // Sprache & Design sofort setzen (kein Flackern)
       try {
-        var s = JSON.parse(localStorage.getItem('turkce:v1') || '{}').settings || {};
+        var pi = JSON.parse(localStorage.getItem('turkce:profiles') || '{}');
+        var k = pi.active && pi.active !== 'default' ? 'turkce:v1:' + pi.active : 'turkce:v1';
+        var s = JSON.parse(localStorage.getItem(k) || '{}').settings || {};
         var h = document.documentElement;
         if (s.lang === 'ar') { h.dataset.lang = 'ar'; h.lang = 'ar'; h.dir = 'rtl'; }
         if (s.theme === 'dark' || s.theme === 'light') h.dataset.theme = s.theme;
@@ -60,7 +62,7 @@ const mobile = ['home', 'pratik', 'kelimeler', 'hatalar'];
       <aside class="side" aria-label="Navigation">
         <a class="brand" href={u('')}>
           <img src={u('icon.svg')} alt="" width="40" height="40" />
-          <span><b>Türkçe</b><small><T de="mit Jalal" ar="مع جلال" /></small></span>
+          <span><b>Türkçe</b><small data-bind="pline">A1 → B1</small></span>
         </a>
         <nav>
           {
@@ -81,6 +83,7 @@ const mobile = ['home', 'pratik', 'kelimeler', 'hatalar'];
         <header class="topbar">
           <a class="brand mobile-only" href={u('')}><img src={u('icon.svg')} alt="" width="32" height="32" /><b>Türkçe</b></a>
           <div class="chips">
+            <button type="button" class="chip-btn profile-btn" data-action="profiles" aria-haspopup="dialog" aria-label="Profil wechseln / تغيير الملف"><span data-bind="pemoji">🧑</span><span class="pname" data-bind="pname"></span></button>
             <span class="chip-stat" title="Lernserie / سلسلة الأيام"><span aria-hidden="true">🔥</span><b data-bind="streak">0</b></span>
             <span class="chip-stat" title="XP"><span aria-hidden="true">⭐</span><b data-bind="xp">0</b></span>
             <button type="button" class="chip-btn" data-action="lang" aria-label="Sprache wechseln / تغيير اللغة"><span class="l-de">عربي</span><span class="l-ar">Deutsch</span></button>
@@ -122,21 +125,29 @@ const mobile = ['home', 'pratik', 'kelimeler', 'hatalar'];
     </nav>
 
     <script>
-      import { load, streak, setting } from '../scripts/store';
+      import { load, streak, setting, activeProfile } from '../scripts/store';
+      import { openProfiles, maybeWelcome } from '../scripts/profiles';
       import { applyLang, speak } from '../scripts/ui';
 
       const bind = () => {
         const s = load();
+        const pr = activeProfile();
+        const first = (pr.name || '').split(' ')[0];
+        document.querySelectorAll<HTMLElement>('[data-bind="pemoji"]').forEach((e) => (e.textContent = pr.emoji));
+        document.querySelectorAll<HTMLElement>('[data-bind="pname"]').forEach((e) => (e.textContent = first));
+        document.querySelectorAll<HTMLElement>('[data-bind="pline"]').forEach((e) => (e.textContent = first ? `${pr.emoji} ${first}` : 'A1 → B1'));
         document.querySelectorAll<HTMLElement>('[data-bind="streak"]').forEach((e) => (e.textContent = String(streak())));
         document.querySelectorAll<HTMLElement>('[data-bind="xp"]').forEach((e) => (e.textContent = s.xp.toLocaleString('de-DE')));
       };
       bind();
       window.addEventListener('store', bind);
+      maybeWelcome();
 
       document.addEventListener('click', (e) => {
         const el = (e.target as HTMLElement).closest<HTMLElement>('[data-speak],[data-action]');
         if (!el) return;
         if (el.dataset.speak) speak(el.dataset.speak);
+        else if (el.dataset.action === 'profiles') openProfiles();
         else if (el.dataset.action === 'lang') applyLang(document.documentElement.dataset.lang === 'ar' ? 'de' : 'ar');
         else if (el.dataset.action === 'theme') {
           const h = document.documentElement;

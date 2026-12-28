@@ -9,7 +9,15 @@ import T from '../components/T.astro';
 
   <div class="grid grid-2" style="margin-top:14px">
     <section class="card grid">
-      <h2><T de="Profil & Ziel" ar="الملف والهدف" /></h2>
+      <h2><T de="Profile" ar="الملفات" /></h2>
+      <p class="muted tiny"><T de="Mehrere Personen auf diesem Gerät? Jede bekommt ein eigenes Profil mit eigenem Fortschritt. Wechseln über das Symbol oben rechts." ar="أكثر من شخص على هذا الجهاز؟ لكل واحد ملف بتقدّم خاص. التبديل عبر الرمز في الأعلى." /></p>
+      <div class="pd-list" id="plist"></div>
+      <button class="btn" type="button" data-action="profiles">👥 <T de="Profil wechseln / neues Profil" ar="تبديل الملف / ملف جديد" /></button>
+    </section>
+
+    <section class="card grid">
+      <h2><T de="Mein Profil & Ziel" ar="ملفي والهدف" /></h2>
+      <div class="field"><span><T de="Symbol" ar="الرمز" /></span><div id="emoji-slot"></div></div>
       <label class="field"><T de="Name (für Begrüßung & Zertifikat)" ar="الاسم (للترحيب والشهادة)" /><input type="text" id="name" /></label>
       <label class="field"><T de="Tagesziel (XP)" ar="الهدف اليومي (XP)" />
         <select id="goal"><option value="20">20 – locker</option><option value="50">50 – normal</option><option value="100">100 – ehrgeizig</option><option value="200">200 – Intensiv</option></select>
@@ -37,7 +45,7 @@ import T from '../components/T.astro';
       <p class="muted tiny"><T de="Dein Lernstand liegt nur auf diesem Gerät (kein Konto, kein Server). Mit einer Sicherung nimmst du ihn auf Handy oder PC mit." ar="تقدّمك محفوظ على هذا الجهاز فقط (بدون حساب أو خادم). بالنسخة الاحتياطية تنقله إلى الهاتف أو الكمبيوتر." /></p>
       <button class="btn" id="export" type="button">⬇️ <T de="Sicherung herunterladen" ar="تنزيل نسخة احتياطية" /></button>
       <label class="btn" style="cursor:pointer">⬆️ <T de="Sicherung laden" ar="تحميل نسخة احتياطية" /><input type="file" id="import" accept="application/json,.json" hidden /></label>
-      <button class="btn danger" id="reset" type="button">🗑️ <T de="Alles zurücksetzen" ar="إعادة ضبط كل شيء" /></button>
+      <button class="btn danger" id="reset" type="button">🗑️ <T de="Dieses Profil zurücksetzen" ar="إعادة ضبط هذا الملف" /></button>
     </section>
 
     <section class="card grid">
@@ -54,11 +62,37 @@ import T from '../components/T.astro';
   </div>
 
   <script>
-    import { load, setting, exportJson, importJson, resetAll, today } from '../scripts/store';
+    import { load, setting, exportJson, importJson, resetAll, today, profiles, profileXp, deleteProfile, switchProfile, updateProfile, activeProfile } from '../scripts/store';
+    import { h } from '../scripts/ui';
+    function renderProfiles() {
+      const box = document.getElementById('plist')!;
+      box.innerHTML = '';
+      const p = profiles();
+      for (const pr of p.list) {
+        const on = pr.id === p.active;
+        box.append(h('div', { class: 'pd-item' + (on ? ' on' : '') },
+          h('span', { class: 'pd-emo' }, pr.emoji),
+          h('span', { class: 'pd-meta' }, h('b', {}, pr.name || '—'), h('small', {}, `⭐ ${profileXp(pr.id).toLocaleString('de-DE')} XP`)),
+          on ? h('span', { class: 'badge' }, 'aktiv · نشط') : h('button', { type: 'button', class: 'btn sm', onclick: () => { switchProfile(pr.id); location.reload(); } }, '↪'),
+          p.list.length > 1 ? h('button', { type: 'button', class: 'btn ghost sm', 'aria-label': 'Löschen', onclick: () => {
+            if (confirm(`Profil „${pr.name || '—'}“ mit allem Fortschritt löschen? / حذف الملف مع كل التقدّم؟`)) { deleteProfile(pr.id); location.reload(); }
+          } }, '🗑️') : null,
+        ));
+      }
+      const slot = document.getElementById('emoji-slot')!;
+      slot.innerHTML = '';
+      const cur = activeProfile();
+      const wrap = h('div', { class: 'emoji-pick' });
+      for (const e of ['🧑', '👩', '👨', '🧕', '👧', '👦', '👵', '👴', '🐱', '🦊', '🦁', '🌙', '⭐', '🌷', '⚽', '📚']) {
+        wrap.append(h('button', { type: 'button', class: 'emo-btn' + (e === cur.emoji ? ' on' : ''), onclick: () => { updateProfile(cur.id, { emoji: e }); window.dispatchEvent(new CustomEvent('store')); renderProfiles(); } }, e));
+      }
+      slot.append(wrap);
+    }
     import { applyLang, speak, toast, trVoices, ttsAvailable } from '../scripts/ui';
     const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
     const s = load().settings;
     ($('name') as HTMLInputElement).value = s.name;
+    renderProfiles();
     ($('goal') as HTMLSelectElement).value = String(s.goal);
     ($('lang') as HTMLSelectElement).value = s.lang;
     ($('theme') as HTMLSelectElement).value = s.theme;
@@ -67,7 +101,7 @@ import T from '../components/T.astro';
     ($('lenient') as HTMLInputElement).checked = s.lenient;
     ($('sound') as HTMLInputElement).checked = s.sound;
 
-    $('name').addEventListener('change', (e) => setting('name', (e.target as HTMLInputElement).value.trim() || 'Jalal Sarokhan'));
+    $('name').addEventListener('change', (e) => { setting('name', (e.target as HTMLInputElement).value.trim()); renderProfiles(); });
     $('goal').addEventListener('change', (e) => setting('goal', Number((e.target as HTMLSelectElement).value)));
     $('lang').addEventListener('change', (e) => applyLang((e.target as HTMLSelectElement).value as 'de'));
     $('theme').addEventListener('change', (e) => {
@@ -120,7 +154,7 @@ import T from '../components/T.astro';
       }
     });
     $('reset').addEventListener('click', () => {
-      if (confirm('Wirklich den gesamten Lernstand löschen? / هل تريد حذف كل التقدم؟')) {
+      if (confirm('Den gesamten Lernstand DIESES Profils löschen? / هل تريد حذف كل تقدّم هذا الملف؟')) {
         resetAll();
         location.reload();
       }

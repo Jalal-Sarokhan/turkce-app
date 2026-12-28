@@ -42,7 +42,107 @@ export interface State {
   settings: { name: string; lang: Lang; theme: Theme; rate: number; goal: number; voice: string; lenient: boolean; sound: boolean };
 }
 
-const KEY = 'turkce:v1';
+// --------------------------------------------------------- Profile (mehrere Lernende auf einem Gerät)
+
+export interface Profile {
+  id: string;
+  name: string;
+  emoji: string;
+}
+interface ProfileIndex {
+  active: string;
+  list: Profile[];
+}
+const PKEY = 'turkce:profiles';
+/** Das erste Profil nutzt den alten Speicherplatz – vorhandener Lernstand bleibt erhalten. */
+const keyFor = (id: string) => (id === 'default' ? 'turkce:v1' : `turkce:v1:${id}`);
+
+export function profiles(): ProfileIndex {
+  try {
+    const p = JSON.parse(localStorage.getItem(PKEY) || 'null');
+    if (p && Array.isArray(p.list) && p.list.length) {
+      if (!p.list.some((x: Profile) => x.id === p.active)) p.active = p.list[0].id;
+      return p;
+    }
+  } catch {
+    /* ignore */
+  }
+  let name = '';
+  try {
+    name = JSON.parse(localStorage.getItem('turkce:v1') || '{}').settings?.name || '';
+  } catch {
+    /* ignore */
+  }
+  return { active: 'default', list: [{ id: 'default', name, emoji: '🧑' }] };
+}
+function saveProfiles(p: ProfileIndex) {
+  try {
+    localStorage.setItem(PKEY, JSON.stringify(p));
+  } catch {
+    /* ignore */
+  }
+}
+export const activeProfile = () => {
+  const p = profiles();
+  return p.list.find((x) => x.id === p.active)!;
+};
+/** Speicher-Schlüssel des aktiven Profils, z. B. für Zusatzdaten */
+export const profileKey = (suffix: string) => `turkce:${profiles().active}:${suffix}`;
+const KEY_NOW = () => keyFor(profiles().active);
+
+export function switchProfile(id: string) {
+  const p = profiles();
+  if (!p.list.some((x) => x.id === id)) return;
+  p.active = id;
+  saveProfiles(p);
+  cache = null;
+}
+
+export function addProfile(name: string, emoji: string) {
+  const p = profiles();
+  const id = 'p' + Date.now().toString(36);
+  p.list.push({ id, name, emoji });
+  p.active = id;
+  saveProfiles(p);
+  cache = null;
+  const s = fresh();
+  s.settings.name = name;
+  save(s);
+  return id;
+}
+
+export function updateProfile(id: string, data: Partial<Omit<Profile, 'id'>>) {
+  const p = profiles();
+  const pr = p.list.find((x) => x.id === id);
+  if (!pr) return;
+  Object.assign(pr, data);
+  saveProfiles(p);
+}
+
+export function deleteProfile(id: string) {
+  const p = profiles();
+  if (p.list.length <= 1) return false;
+  p.list = p.list.filter((x) => x.id !== id);
+  if (p.active === id) p.active = p.list[0].id;
+  saveProfiles(p);
+  try {
+    localStorage.removeItem(keyFor(id));
+    Object.keys(localStorage).filter((k) => k.startsWith(`turkce:${id}:`)).forEach((k) => localStorage.removeItem(k));
+  } catch {
+    /* ignore */
+  }
+  cache = null;
+  return true;
+}
+
+/** XP eines beliebigen Profils (für die Profilauswahl) */
+export function profileXp(id: string) {
+  try {
+    return JSON.parse(localStorage.getItem(keyFor(id)) || '{}').xp || 0;
+  } catch {
+    return 0;
+  }
+}
 
 const fresh = (): State => ({
   v: 1,
@@ -55,7 +155,7 @@ const fresh = (): State => ({
   mistakes: {},
   fixed: {},
   tests: {},
-  settings: { name: 'Jalal Sarokhan', lang: 'de', theme: 'auto', rate: 0.9, goal: 50, voice: '', lenient: true, sound: true },
+  settings: { name: '', lang: 'de', theme: 'auto', rate: 0.9, goal: 50, voice: '', lenient: true, sound: true },
 });
 
 let cache: State | null = null;
@@ -64,7 +164,7 @@ export function load(): State {
   if (cache) return cache;
   let s = fresh();
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(KEY_NOW());
     if (raw) {
       const parsed = JSON.parse(raw);
       s = { ...s, ...parsed, settings: { ...s.settings, ...(parsed.settings || {}) }, streak: { ...s.streak, ...(parsed.streak || {}) } };
@@ -79,7 +179,7 @@ export function load(): State {
 export function save(s: State = load()) {
   cache = s;
   try {
-    localStorage.setItem(KEY, JSON.stringify(s));
+    localStorage.setItem(KEY_NOW(), JSON.stringify(s));
   } catch {
     /* Speicher voll / blockiert */
   }
@@ -211,6 +311,7 @@ export function setting<K extends keyof State['settings']>(k: K, val: State['set
   update((s) => {
     s.settings[k] = val;
   });
+  if (k === 'name') updateProfile(profiles().active, { name: String(val) });
 }
 
 export function exportJson() {
@@ -221,7 +322,7 @@ export function importJson(text: string) {
   const parsed = JSON.parse(text);
   if (!parsed || parsed.v !== 1) throw new Error('format');
   cache = null;
-  localStorage.setItem(KEY, JSON.stringify(parsed));
+  localStorage.setItem(KEY_NOW(), JSON.stringify(parsed));
   cache = null;
   load();
   window.dispatchEvent(new CustomEvent('store'));
@@ -230,7 +331,7 @@ export function importJson(text: string) {
 export function resetAll() {
   cache = null;
   try {
-    localStorage.removeItem(KEY);
+    localStorage.removeItem(KEY_NOW());
   } catch {
     /* ignore */
   }

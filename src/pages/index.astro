@@ -14,7 +14,7 @@ const order = lessons.map((l) => l.id);
     <div class="hero-grid">
       <div>
         <span class="eyebrow" style="color:#ffd77a"><T de="Hoş geldin" ar="أهلاً وسهلاً" /></span>
-        <h1><bdi lang="tr" dir="ltr"><span data-bind="greet">Merhaba</span>, <span data-bind="name">Jalal</span>!</bdi> 👋</h1>
+        <h1><bdi lang="tr" dir="ltr" data-bind="greetline">Merhaba!</bdi> 👋</h1>
         <p>
           <T
             de="Deine eigene Türkisch-App – von den Buchstaben bis zu Passiv und Kausativ, mit Erklärungen, Aussprache und unbegrenzten Übungen."
@@ -102,8 +102,9 @@ const order = lessons.map((l) => l.id);
       const s = load();
       const set = (k: string, v: string) => document.querySelectorAll<HTMLElement>(`[data-bind="${k}"]`).forEach((e) => (e.textContent = v));
       const hr = new Date().getHours();
-      set('greet', hr < 11 ? 'Günaydın' : hr < 18 ? 'Merhaba' : 'İyi akşamlar');
-      set('name', (s.settings.name || 'Jalal').split(' ')[0]);
+      const greet = hr < 11 ? 'Günaydın' : hr < 18 ? 'Merhaba' : 'İyi akşamlar';
+      const first = (s.settings.name || '').split(' ')[0];
+      set('greetline', first ? `${greet}, ${first}!` : `${greet}!`);
       const tx = todayXp();
       set('today', String(tx));
       set('today2', String(tx));

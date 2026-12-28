@@ -18,7 +18,9 @@ Statisch, schnell, offline-fähig, kostenlos auf GitHub Pages (gleiches Prinzip 
 | 🎓 **Prüfung** | Niveautest A1/A2/B1 mit druckbarem Zertifikat |
 | 📄 **Spickzettel** | Alle Tabellen auf einer Seite (druckbar) |
 
-Lernstand liegt nur im Browser (localStorage). Sicherung/Wiederherstellung unter **Einstellungen**.
+Lernstand liegt nur im Browser (localStorage) – jeder Nutzer auf seinem Gerät hat automatisch seinen eigenen Stand.
+**Profile:** Teilen sich mehrere Personen ein Gerät, legt jede über das Symbol oben rechts ein eigenes Profil an (eigener Fortschritt, Karteikarten, Fehler, Zertifikate).
+Sicherung/Wiederherstellung des aktiven Profils unter **Einstellungen**.
 Auf dem Handy: Seite öffnen → Browser-Menü → **„Zum Startbildschirm hinzufügen“** → läuft wie eine App, auch offline.
 
 ## Pflege in 5 Zeilen

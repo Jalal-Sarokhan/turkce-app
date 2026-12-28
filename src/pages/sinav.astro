@@ -61,7 +61,7 @@ const counts = Object.fromEntries(levels.map((l) => [l.id, lessons.filter((x) =>
     import { getData } from '../scripts/data';
     import { drillItem, exampleItems, vocabItems, openSession } from '../scripts/session';
     import { generate, type Item } from '../scripts/generators';
-    import { load, update, today } from '../scripts/store';
+    import { load, update, today, profileKey } from '../scripts/store';
     import { shuffle, h } from '../scripts/ui';
 
     const cat = (it: Item) => (it.k === 'listen' || it.k === 'order' ? 'hören' : it.key?.startsWith('v:') ? 'wort' : 'gram');
@@ -96,13 +96,13 @@ const counts = Object.fromEntries(levels.map((l) => [l.id, lessons.filter((x) =>
       if (!r) return;
       document.getElementById('seal-lv')!.textContent = level;
       document.getElementById('cert-title')!.textContent = `Türkçe ${level} Seviyesi`;
-      document.getElementById('cert-name')!.textContent = s.settings.name || 'Jalal Sarokhan';
+      document.getElementById('cert-name')!.textContent = s.settings.name || '—';
       document.getElementById('cert-text')!.textContent = `kişisinin Türkçe ${LV_TXT[level]} seviye sınavını %${r.score} başarıyla tamamladığını belgeler.`;
       document.getElementById('cert-date')!.textContent = `Tarih: ${new Date(r.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
       const sc = document.getElementById('cert-scores')!;
       sc.innerHTML = '';
       const names: Record<string, string> = { hören: 'Dinleme', gram: 'Dilbilgisi', wort: 'Kelime' };
-      const p = parts || (JSON.parse(localStorage.getItem('turkce:cert:' + level) || 'null') as Record<string, [number, number]> | null) || {};
+      const p = parts || (JSON.parse(localStorage.getItem(profileKey('cert:' + level)) || 'null') as Record<string, [number, number]> | null) || {};
       for (const [k, [ok, n]] of Object.entries(p)) if (n) sc.append(h('div', {}, h('b', {}, `${ok}/${n}`), names[k]));
       sc.append(h('div', {}, h('b', {}, `%${r.score}`), 'Toplam'));
       document.getElementById('cert-area')!.hidden = false;
@@ -128,7 +128,7 @@ const counts = Object.fromEntries(levels.map((l) => [l.id, lessons.filter((x) =>
               const prev = s.tests[level];
               if (!prev || pct >= prev.score) {
                 s.tests[level] = { score: pct, date: today(), total: log.length };
-                try { localStorage.setItem('turkce:cert:' + level, JSON.stringify(parts)); } catch {}
+                try { localStorage.setItem(profileKey('cert:' + level), JSON.stringify(parts)); } catch {}
               }
             });
             if (pct >= 70) setTimeout(() => { document.querySelector('dialog.session-dialog')?.dispatchEvent(new Event('cancel')); showCert(level, parts); }, 2600);
