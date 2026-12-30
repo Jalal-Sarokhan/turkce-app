@@ -128,10 +128,13 @@ import T from '../components/T.astro';
         ? 'Dieser Browser unterstützt keine Sprachausgabe.'
         : vs.length
           ? `${vs.length} türkische Stimme(n) gefunden ✓`
-          : 'Keine türkische Stimme gefunden – Edge/Chrome nutzen oder in Windows „Einstellungen → Zeit & Sprache → Sprache → Türkçe“ hinzufügen.';
+          : speechSynthesis.getVoices().length
+            ? '⚠️ Keine türkische Stimme gefunden – die App liest deshalb nichts vor (eine deutsche/englische Stimme würde Türkisch falsch aussprechen). Lösung: Microsoft Edge öffnen (hat türkische Online-Stimmen „Emel“/„Ahmet“) oder in Windows „Einstellungen → Zeit & Sprache → Sprache → Türkçe → Optionen → Sprachausgabe“ installieren und den Browser neu starten. Am Handy: Einstellungen → Sprache → Text-in-Sprache → Türkisch herunterladen.'
+            : 'Stimmen werden geladen …';
     };
     fillVoices();
     setTimeout(fillVoices, 800);
+    speechSynthesis?.addEventListener?.('voiceschanged', fillVoices);
     $('voice').addEventListener('change', (e) => setting('voice', (e.target as HTMLSelectElement).value));
 
     $('export').addEventListener('click', () => {

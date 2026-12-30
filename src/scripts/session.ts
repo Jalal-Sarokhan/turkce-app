@@ -125,7 +125,9 @@ export function runSession(root: HTMLElement, items: Item[], opts: SessionOpts =
 
     if ('show' in item && item.show) {
       const row = h('div', { class: 'qshow' }, trSpan(item.show));
-      if (item.k !== 'listen' && !item.show.includes('___') && !/^(ben|sen|o|biz|siz|onlar|benim|senin|onun|bizim|sizin|onların) \+/.test(item.show)) row.append(speakBtn(item.show));
+      // Kein 🔊 bei Lücken, Bausteinen („ev + -de“) und fehlerhaften Sätzen – sonst wird Unsinn vorgelesen
+      const speakable = item.k !== 'listen' && !item.show.includes('___') && !item.show.includes('+') && !item.key?.startsWith('fix:');
+      if (speakable) row.append(speakBtn(item.show));
       card.append(row);
     }
     if ('showTxt' in item && item.showTxt) card.append(h('div', { class: 'qshow txt' }, t(item.showTxt)));
@@ -152,7 +154,7 @@ export function runSession(root: HTMLElement, items: Item[], opts: SessionOpts =
           b.classList.add('sel');
           b.setAttribute('aria-checked', 'true');
           check.disabled = false;
-          if (!item.optTxt) speak(o);
+          // Optionen NICHT vorlesen: Ablenker sind absichtlich falsche Formen
         });
         list.append(b);
       });
@@ -186,7 +188,12 @@ export function runSession(root: HTMLElement, items: Item[], opts: SessionOpts =
           try {
             toast({ de: 'Sprich jetzt …', ar: 'تكلّم الآن …' }, 1800);
             const alts = await listen();
-            if (alts[0]) { input.value = alts[0]; input.dispatchEvent(new Event('input')); }
+            if (!alts.length) { toast({ de: 'Nichts verstanden – bitte deutlich und etwas langsamer sprechen.', ar: 'لم أفهم – تكلّم بوضوح وببطء أكثر.' }); return; }
+            // Unter den Erkennungs-Alternativen die beste nehmen (richtig > Akzent > Tippfehler > erste)
+            const rank = { ok: 0, accent: 1, typo: 2, wrong: 3 } as const;
+            const best = alts.slice().sort((a, b) => rank[grade(a, item.accept) as keyof typeof rank] - rank[grade(b, item.accept) as keyof typeof rank])[0];
+            input.value = best;
+            input.dispatchEvent(new Event('input'));
           } catch { toast({ de: 'Mikrofon nicht verfügbar.', ar: 'الميكروفون غير متاح.' }); }
         } }, '🎤 ', t({ de: 'Sprechen', ar: 'تحدّث' })));
       }
@@ -288,7 +295,7 @@ export function runSession(root: HTMLElement, items: Item[], opts: SessionOpts =
       const enterNext = (e: KeyboardEvent) => { if (e.key === 'Enter') { e.preventDefault(); document.removeEventListener('keydown', enterNext); next(); } };
       setTimeout(() => document.addEventListener('keydown', enterNext), 50);
       cont.focus({ preventScroll: true });
-      if (ok && say && item.k !== 'listen') speak(say);
+      if (say && item.k !== 'listen') speak(say); // immer die RICHTIGE Form vorlesen
     });
   }
 

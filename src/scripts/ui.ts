@@ -54,23 +54,53 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
 export const ttsAvailable = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 export const trVoices = () => voices;
 
+/**
+ * Macht Lerntext vorlesbar: Endungs-Markierungen, Pfeile, Pluszeichen usw. würden sonst
+ * als „eksi“, „artı“, „eşittir“ … mitgesprochen.
+ */
+export function speakable(text: string) {
+  return plain(text)
+    .replace(/_{2,}/g, ' ')
+    .replace(/[→←⇒=+·/|•✓✗]/g, ', ')
+    .replace(/(^|[\s(,])[-–]+(?=\p{L})/gu, '$1') // „-de“ → „de“
+    .replace(/(\p{L})[-–]+(?=[\s,.)]|$)/gu, '$1') // „gel-“ → „gel“
+    .replace(/(\p{L})-(?=\p{L})/gu, '$1') // „ev-de“ → „evde“
+    .replace(/\s*[–—]\s*/g, ', ')
+    .replace(/[„“”"«»]/g, '')
+    .replace(/\s*,\s*(,\s*)+/g, ', ')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+,/g, ',')
+    .replace(/^[\s,]+|[\s,]+$/g, '')
+    .trim();
+}
+
+let ttsWarned = false;
 export function speak(text: string, rate?: number) {
   if (!ttsAvailable()) return toast({ de: 'Sprachausgabe wird von diesem Browser nicht unterstützt.', ar: 'المتصفح لا يدعم النطق.' });
+  loadVoices(); // Stimmen werden manchmal erst spät geladen
+  const all = speechSynthesis.getVoices();
+  // Es gibt Stimmen, aber keine türkische → der Browser würde Türkisch mit deutscher/englischer Aussprache vorlesen (= Unsinn). Dann lieber nicht sprechen.
+  if (all.length && !voices.length) {
+    if (!ttsWarned) {
+      ttsWarned = true;
+      toast({ de: 'Keine türkische Stimme installiert – deshalb kein Vorlesen. Lösung: Microsoft Edge nutzen (hat türkische Online-Stimmen) oder in Windows „Einstellungen → Zeit & Sprache → Sprache → Türkçe → Sprachausgabe“ installieren.', ar: 'لا يوجد صوت تركي مثبّت – لذلك لا يوجد نطق. الحل: استخدم متصفح Edge أو ثبّت اللغة التركية مع ميزة النطق في إعدادات ويندوز.' }, 9000);
+    }
+    return;
+  }
+  const say = speakable(text);
+  if (!say) return;
   const s = load().settings;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(plain(text).replace(/[·/]/g, ','));
+  const u = new SpeechSynthesisUtterance(say);
   u.lang = 'tr-TR';
   u.rate = rate ?? s.rate;
-  const v = voices.find((x) => x.name === s.voice) || voices.find((x) => /google|neural|online/i.test(x.name)) || voices[0];
-  if (v) u.voice = v;
-  speechSynthesis.speak(u);
-  if (!voices.length) {
-    // Ohne türkische Stimme liest der Browser mit Standardstimme – Hinweis einmal pro Sitzung
-    if (!sessionStorage.getItem('tts-hint')) {
-      sessionStorage.setItem('tts-hint', '1');
-      toast({ de: 'Keine türkische Stimme gefunden. Tipp: Microsoft Edge oder Chrome nutzen, bzw. unter Windows „Türkisch“ als Sprachpaket installieren.', ar: 'لم يتم العثور على صوت تركي. نصيحة: استخدم Edge أو Chrome أو ثبّت حزمة اللغة التركية.' }, 6000);
-    }
+  const v = voices.find((x) => x.name === s.voice) || voices.find((x) => /natural|neural|online|google/i.test(x.name)) || voices[0];
+  if (v) {
+    u.voice = v;
+    u.lang = v.lang;
   }
+  // Chrome verschluckt manchmal das Sprechen direkt nach cancel()
+  setTimeout(() => speechSynthesis.speak(u), 30);
 }
 
 /** Spracherkennung (Chrome/Edge). Gibt erkannte Alternativen zurück. */
@@ -82,7 +112,8 @@ export function listen(): Promise<string[]> {
     r.lang = 'tr-TR';
     r.maxAlternatives = 5;
     r.interimResults = false;
-    r.onresult = (e: any) => resolve([...e.results[0]].map((a: any) => a.transcript));
+    r.continuous = false;
+    r.onresult = (e: any) => resolve([...e.results[0]].map((a: any) => a.transcript.trim()).filter(Boolean));
     r.onerror = (e: any) => reject(e.error);
     r.onnomatch = () => resolve([]);
     r.start();
