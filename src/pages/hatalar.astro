@@ -68,6 +68,10 @@ const pitfalls = [
               <bdi lang="tr" dir="ltr" class="tr w">
                 {m.w}
               </bdi>
+              <span class="mean muted">
+                <span class="l-de">„{m.de}“</span>
+                <span class="l-ar" dir="rtl">«{m.ar}»</span>
+              </span>
               <span class="tr-wrap">
                 <bdi lang="tr" dir="ltr" class="tr r">
                   ✓ {m.a[0]}
@@ -91,7 +95,7 @@ const pitfalls = [
 
   <script>
     import { load, clearMistake } from '../scripts/store';
-    import { h, trSpan, speak } from '../scripts/ui';
+    import { h, trSpan, speak, t } from '../scripts/ui';
     const render = () => {
       const ms = Object.values(load().mistakes).sort((a, b) => b.n - a.n || b.ts - a.ts);
       const box = document.getElementById('own')!;
@@ -102,6 +106,7 @@ const pitfalls = [
         box.append(
           h('div', { class: 'mist' },
             h('span', { class: 'tiny' }, m.prompt),
+            m.sub ? h('span', { class: 'tiny muted' }, t(m.sub)) : null,
             m.given ? h('bdi', { lang: 'tr', dir: 'ltr', class: 'tr w' }, m.given) : null,
             h('span', { class: 'tr-wrap' }, trSpan('✓ ' + m.answer, 'r'), h('button', { type: 'button', class: 'speak', onclick: () => speak(m.answer) }, '🔊'),
               h('button', { type: 'button', class: 'btn ghost sm', title: 'Entfernen', onclick: () => clearMistake(m.answer) }, '✕')),

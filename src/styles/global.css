@@ -1722,8 +1722,18 @@ html[dir='rtl'] .hero::after {
   color: var(--ok);
   font-weight: 650;
 }
-.mist .why {
+.mist .why,
+.mist .mean {
   font-size: 0.88rem;
+}
+.hint-btn {
+  justify-self: start;
+  align-self: flex-start;
+}
+.why.hint {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--line-2);
 }
 .pitfall {
   display: flex;

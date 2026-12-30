@@ -5,7 +5,7 @@ import { pick, shuffle } from './ui';
 
 export type Item =
   | { k: 'choice'; prompt: Txt; show?: string; showTxt?: Txt; sub?: Txt; options: string[]; answer: number; why?: Txt; speak?: string; key?: string; src?: string; optTxt?: boolean }
-  | { k: 'type'; prompt: Txt; show?: string; showTxt?: Txt; sub?: Txt; accept: string[]; why?: Txt; speak?: string; key?: string; src?: string }
+  | { k: 'type'; prompt: Txt; show?: string; showTxt?: Txt; sub?: Txt; hint?: Txt; accept: string[]; why?: Txt; speak?: string; key?: string; src?: string }
   | { k: 'order'; prompt: Txt; sub: Txt; words: string[]; accept: string[]; speak: string; src?: string }
   | { k: 'listen'; prompt: Txt; speak: string; accept: string[]; sub?: Txt; src?: string };
 

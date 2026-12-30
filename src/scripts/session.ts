@@ -16,7 +16,18 @@ export function drillItem(d: Drill, src?: string): Item {
     case 'tr':
       return { k: 'type', prompt: { de: 'Übersetze ins Türkische', ar: 'ترجم إلى التركية' }, showTxt: { de: d.de, ar: d.ar }, accept: d.a, speak: d.a[0], src };
     case 'fix':
-      return { k: 'type', prompt: { de: 'Korrigiere den Satz', ar: 'صحّح الجملة' }, show: d.w, accept: d.a, why: d.why, speak: d.a[0], src, key: `fix:${d.w}` };
+      return {
+        k: 'type',
+        prompt: { de: 'Der Satz hat Fehler – schreib ihn richtig auf Türkisch', ar: 'في الجملة أخطاء – اكتبها صحيحة بالتركية' },
+        show: d.w,
+        sub: { de: `Gemeint ist: „${d.de}“`, ar: `المقصود: «${d.ar}»` },
+        hint: d.why,
+        accept: d.a,
+        why: d.why,
+        speak: d.a[0],
+        src,
+        key: `fix:${d.w}`,
+      };
   }
 }
 
@@ -164,6 +175,12 @@ export function runSession(root: HTMLElement, items: Item[], opts: SessionOpts =
         }
       });
       card.append(input, turkishKeys(input));
+      if (item.k === 'type' && item.hint) {
+        const hint = item.hint;
+        const hb = h('button', { type: 'button', class: 'btn ghost sm hint-btn' }, '💡 ', t({ de: 'Hinweis', ar: 'تلميح' }));
+        hb.addEventListener('click', () => hb.replaceWith(h('p', { class: 'why hint', html: mark(t(hint)) })));
+        card.append(hb);
+      }
       if (srAvailable() && item.k === 'type' && !item.show?.includes('___')) {
         card.append(h('button', { type: 'button', class: 'btn ghost sm mic', onclick: async () => {
           try {
@@ -241,7 +258,7 @@ export function runSession(root: HTMLElement, items: Item[], opts: SessionOpts =
         const given = getAnswer();
         wrongList.push({ item, given });
         const promptText = 'show' in item && item.show ? plain(item.show) : 'showTxt' in item && item.showTxt ? t(item.showTxt) : t(item.prompt);
-        logMistake({ prompt: promptText, answer: plain(correctText), given, lesson: item.src });
+        logMistake({ prompt: promptText, answer: plain(correctText), given, lesson: item.src, task: item.prompt, sub: item.sub });
         if (!retried.has(item)) {
           retried.add(item);
           queue.push(item);

@@ -24,6 +24,9 @@ export interface Mistake {
   answer: string;
   given: string;
   lesson?: string;
+  /** ursprüngliche Aufgabenstellung + Bedeutung, damit die Wiederholung verständlich bleibt */
+  task?: { de: string; ar: string };
+  sub?: { de: string; ar: string };
   n: number;
   ts: number;
 }

@@ -76,10 +76,24 @@ import { GEN_LABELS } from '../scripts/generators';
           return shuffle(scope.flatMap((l) => l.drills.filter((d) => d.t === 'tr').map((d) => drillItem(d, l.id)))).slice(0, 12);
         case 'mistakes': {
           const fixes = lessons.flatMap((l) => l.drills.filter((d) => d.t === 'fix').map((d) => drillItem(d, l.id)));
+          // Nur Fehler mit türkischer Antwort zum Eintippen (keine Bedeutungs-Antworten wie „Haus · بيت“)
+          const turkishAnswer = (a: string) => !!a.trim() && !/[؀-ۿ]/.test(a) && !a.includes(' · ');
           const own: Item[] = Object.values(s.mistakes)
+            .filter((m) => turkishAnswer(m.answer))
             .sort((a, b) => b.n - a.n)
             .slice(0, 8)
-            .map((m) => ({ k: 'type', prompt: { de: 'Das hattest du falsch – jetzt richtig:', ar: 'أخطأت في هذا – اكتبه الآن صحيحاً:' }, show: m.prompt, accept: [m.answer], speak: m.answer, key: `fix:${m.answer}`, src: m.lesson }));
+            .map((m) => ({
+              k: 'type',
+              prompt: m.task
+                ? { de: `Wiederholung: ${m.task.de}`, ar: `مراجعة: ${m.task.ar}` }
+                : { de: 'Das hattest du falsch – schreib die richtige türkische Antwort', ar: 'أخطأت في هذا – اكتب الإجابة التركية الصحيحة' },
+              show: m.task && (m.prompt === m.task.de || m.prompt === m.task.ar) ? undefined : m.prompt,
+              sub: m.sub,
+              accept: [m.answer],
+              speak: m.answer,
+              key: `fix:${m.answer}`,
+              src: m.lesson,
+            }));
           return shuffle([...own, ...shuffle(fixes).slice(0, 12 - Math.min(own.length, 6))]).slice(0, 14);
         }
       }

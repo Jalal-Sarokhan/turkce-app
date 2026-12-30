@@ -34,7 +34,8 @@ export type Drill =
   | { t: 'mc'; q: Txt; tr?: string; o: string[]; a: number; why?: Txt }
   | { t: 'fill'; s: string; a: string[]; de: string; ar: string; why?: Txt }
   | { t: 'tr'; de: string; ar: string; a: string[] }
-  | { t: 'fix'; w: string; a: string[]; why?: Txt };
+  /** Korrigiere den Satz: w = fehlerhafter Satz, de/ar = was gemeint ist (Pflicht, sonst unlösbar), a = richtige Fassungen */
+  | { t: 'fix'; w: string; de: string; ar: string; a: string[]; why?: Txt };
 
 /** Generatoren der Grammatik-Engine (src/lib/turkish.js) für unendliche Übungen */
 export type Gen =

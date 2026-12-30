@@ -79,6 +79,7 @@ const GENS = new Set(['numbers', 'ordinal', 'clock', 'copula', 'plural', 'case-d
       if (d.t === 'mc' && (d.a < 0 || d.a >= d.o.length)) errs.push(`${l.id} drill ${i}: Antwortindex`);
       if (d.t === 'fill' && !d.s.includes('___')) errs.push(`${l.id} drill ${i}: ___ fehlt`);
       if ((d.t === 'fill' || d.t === 'tr' || d.t === 'fix') && !d.a.length) errs.push(`${l.id} drill ${i}: keine Antwort`);
+      if (d.t === 'fix' && (!d.de?.trim() || !d.ar?.trim())) errs.push(`${l.id} drill ${i}: „Korrigiere den Satz“ ohne Bedeutung (de/ar)`);
     });
     (l.gen || []).forEach((g) => !GENS.has(g) && errs.push(`${l.id}: unbekannter Generator ${g}`));
   }
