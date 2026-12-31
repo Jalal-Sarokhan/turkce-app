@@ -256,7 +256,7 @@ export function runSession(root: HTMLElement, items: Item[], opts: SessionOpts =
         sound('ok');
         combo.textContent = streakInRow >= 3 ? `🔥 ${streakInRow}` : '';
         if (item.key?.startsWith('v:')) review(item.key, 2);
-        if (item.key?.startsWith('fix:')) clearMistake(correctText);
+        if (item.key?.startsWith('fix:')) { clearMistake(correctText); clearMistake(item.key.slice(4)); }
       } else {
         streakInRow = 0;
         combo.textContent = '';

@@ -52,6 +52,7 @@ import { GEN_LABELS } from '../scripts/generators';
     import { generate, GEN_LABELS, type Item } from '../scripts/generators';
     import { load } from '../scripts/store';
     import { shuffle } from '../scripts/ui';
+    import { normalize } from '../lib/turkish.js';
 
     async function build(mode: string, level?: string): Promise<Item[]> {
       const { lessons, vocab } = await getData();
@@ -75,26 +76,45 @@ import { GEN_LABELS } from '../scripts/generators';
         case 'translate':
           return shuffle(scope.flatMap((l) => l.drills.filter((d) => d.t === 'tr').map((d) => drillItem(d, l.id)))).slice(0, 12);
         case 'mistakes': {
-          const fixes = lessons.flatMap((l) => l.drills.filter((d) => d.t === 'fix').map((d) => drillItem(d, l.id)));
           // Nur Fehler mit türkischer Antwort zum Eintippen (keine Bedeutungs-Antworten wie „Haus · بيت“)
           const turkishAnswer = (a: string) => !!a.trim() && !/[؀-ۿ]/.test(a) && !a.includes(' · ');
+          // Gespeicherte Fehler mit der AKTUELLEN Aufgabe verknüpfen (Bedeutung, Hinweis, überarbeitete Fassung) –
+          // auch für Fehler, die vor einer Überarbeitung gespeichert wurden.
+          const n = (x: string) => normalize(x.replace(/[{}]/g, ''));
+          const all = lessons.flatMap((l) => l.drills.map((d) => ({ d, l })));
+          const findDrill = (m: (typeof s.mistakes)[string]) =>
+            all.find(({ d }) => d.t === 'fix' && (n(d.w) === n(m.prompt) || d.a.some((a) => n(a) === n(m.answer)))) ||
+            all.find(({ d }) => d.t === 'tr' && d.a.some((a) => n(a) === n(m.answer))) ||
+            all.find(({ d }) => d.t === 'fill' && n(d.s) === n(m.prompt));
+          const usedDrills = new Set<unknown>();
           const own: Item[] = Object.values(s.mistakes)
             .filter((m) => turkishAnswer(m.answer))
             .sort((a, b) => b.n - a.n)
-            .slice(0, 8)
-            .map((m) => ({
-              k: 'type',
-              prompt: m.task
-                ? { de: `Wiederholung: ${m.task.de}`, ar: `مراجعة: ${m.task.ar}` }
-                : { de: 'Das hattest du falsch – schreib die richtige türkische Antwort', ar: 'أخطأت في هذا – اكتب الإجابة التركية الصحيحة' },
-              show: m.task && (m.prompt === m.task.de || m.prompt === m.task.ar) ? undefined : m.prompt,
-              sub: m.sub,
-              accept: [m.answer],
-              speak: m.answer,
-              key: `fix:${m.answer}`,
-              src: m.lesson,
-            }));
-          return shuffle([...own, ...shuffle(fixes).slice(0, 12 - Math.min(own.length, 6))]).slice(0, 14);
+            .flatMap((m): Item[] => {
+              const hit = findDrill(m);
+              if (hit) {
+                usedDrills.add(hit.d);
+                const it = drillItem(hit.d, hit.l.id);
+                // Antwort-Schlüssel des gespeicherten Fehlers, damit er bei richtiger Antwort verschwindet
+                if (it.k === 'type') return [{ ...it, accept: [...new Set([...it.accept, m.answer])], key: `fix:${m.answer}` }];
+                return [it];
+              }
+              // Ohne Bedeutung wäre die Aufgabe unlösbar → nur behalten, wenn der Kontext gespeichert ist
+              if (!m.task && !m.sub) return [];
+              return [{
+                k: 'type',
+                prompt: m.task ? { de: `Wiederholung: ${m.task.de}`, ar: `مراجعة: ${m.task.ar}` } : { de: 'Wiederholung', ar: 'مراجعة' },
+                show: m.task && (m.prompt === m.task.de || m.prompt === m.task.ar) ? undefined : m.prompt,
+                sub: m.sub,
+                accept: [m.answer],
+                speak: m.answer,
+                key: `fix:${m.answer}`,
+                src: m.lesson,
+              }];
+            })
+            .slice(0, 8);
+          const rest = shuffle(lessons.flatMap((l) => l.drills.filter((d) => d.t === 'fix' && !usedDrills.has(d)).map((d) => drillItem(d, l.id))));
+          return shuffle([...own, ...rest.slice(0, 12 - Math.min(own.length, 6))]).slice(0, 14);
         }
       }
       return [];
